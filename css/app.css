@@ -85,7 +85,8 @@
 .pitem.open .pbody{display:block}
 .alc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 0 19px}
 .alc b{font-size:.8rem;font-weight:600;margin-right:2px}
-.actions{display:flex;justify-content:flex-end;align-items:center;margin-top:14px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;align-items:center;margin-top:14px}
+.actions .okmsg{margin-right:3px}
 
 /* ---- qué podrías correr ---- */
 .gamesec{margin-top:20px}
@@ -103,4 +104,31 @@ footer.src p{max-width:92ch;margin:0 0 10px}
 footer.src ul{margin:0;padding-left:18px;columns:2;column-gap:36px}
 @media (max-width:760px){footer.src ul{columns:1}}
 footer.src li{margin-bottom:4px;break-inside:avoid}
+.shell>.aviso{margin-top:20px}
 .errordatos{margin:20px 0 0;padding:12px 14px;border-radius:var(--r-5);background:var(--bad-soft);border-left:3px solid var(--bad);font-size:.88rem}
+
+/* ---- lista de compra para imprimir o PDF ---- */
+.impresion{display:none}
+@media print{
+  @page{margin:14mm}
+  body{background:var(--bg)}
+  body>*:not(.impresion){display:none!important}
+  .impresion{display:block;font-size:10.5pt;color:var(--ink)}
+  .impresion h1{font-size:16pt;margin-bottom:2px}
+  .impresion h2{font-size:10pt;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 4px}
+  .impresion .meta{color:var(--muted);margin:4px 0 12px;font-size:9.5pt}
+  .impresion table{width:100%;border-collapse:collapse}
+  .impresion th,.impresion td{text-align:left;vertical-align:top;padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}
+  .impresion thead th{font:600 8pt var(--mono);text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+  .impresion tbody th{font:500 8.5pt var(--mono);text-transform:uppercase;color:var(--muted);width:13%}
+  .impresion td small{display:block;font:8.5pt var(--mono);color:var(--muted)}
+  .impresion code{font:9pt var(--mono)}
+  .impresion .n{text-align:right;white-space:nowrap;font-family:var(--mono)}
+  .impresion .vacio{color:var(--muted)}
+  .impresion tfoot th{text-align:right;font-weight:600}
+  .impresion tfoot td,.impresion tfoot th{border-bottom:0}
+  .impresion ul{margin:0;padding-left:18px}
+  .impresion li{margin-bottom:3px}
+  .impresion li.bad{color:var(--bad)}.impresion li.warn{color:var(--warn)}
+  .impresion .url{font-family:var(--mono);word-break:break-all}
+}

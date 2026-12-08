@@ -9,7 +9,11 @@ Publicada en **https://dmore88.github.io/pc-clon-g/** (se actualiza sola con cad
 - Elige un preset o arma pieza por pieza desde la barra superior.
 - El diagrama isométrico se va llenando; los medidores y los chips de nivel muestran hasta dónde llega.
 - En **Configuración** abre cada pieza para ver su alcance, recomendaciones y el término de búsqueda para Amazon (en inglés, botón Copiar). Escribe el precio que encuentres.
-- **Copiar configuración** deja un resumen de texto con piezas, precios, total, avisos y niveles.
+- **Copiar configuración** deja un resumen de texto con piezas, precios, total, avisos, niveles y un enlace.
+- **Compartir** abre el menú del celular (WhatsApp, correo...) con ese resumen y el enlace; en el PC lo copia.
+- **Imprimir o PDF** arma una lista de compra de una página: piezas, términos de búsqueda, precios, compatibilidad, niveles y el enlace.
+
+El enlace guarda la configuración en la URL (después de `#`), sin servidor. Quien lo abre ve tu armado con un aviso; lo que tenía guardado en su navegador no cambia hasta que elige **Quedarme con esta**.
 
 Los precios de `data/precios.csv` se ven en cualquier dispositivo y no se editan en la app. Los que escribas a mano en la app (solo para piezas sin precio en el CSV) se guardan solo en ese navegador.
 
@@ -36,6 +40,8 @@ y entrar a http://localhost:8080. (Sin Node: `python3 -m http.server 8080`.)
 | `js/reglas.js` | Compatibilidad, recomendaciones, puntajes y niveles (funciones puras). |
 | `js/rig.js` | Diagrama isométrico. |
 | `js/datos.js`, `js/formato.js` | Carga de datos y formato COP. |
+| `js/precios.js` | Lectura y escritura de `precios.csv`. |
+| `js/compartir.js`, `js/imprimir.js` | Enlace para compartir y lista de compra para imprimir. |
 | `data/catalogo.json` | Piezas por categoría, con sus etiquetas de Alcance (`tags`). |
 | `data/niveles.json` | Niveles y umbrales. `marca` pone la rayita del nivel en el medidor. |
 | `data/presets.json` | Atajos que llenan las 8 piezas. |

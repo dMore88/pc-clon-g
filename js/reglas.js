@@ -160,7 +160,7 @@ export function totals(D, sel, prices) {
 }
 
 /* ============ resumen para copiar ============ */
-export function summaryText(D, sel, prices, budget) {
+export function summaryText(D, sel, prices, budget, url) {
   const ck = check(D, sel), s = scores(D, sel), L = ["CONFIGURACIÓN (" + presetName(D, sel) + ")"];
   D.CATS.forEach((cat) => {
     const o = cur(D, sel, cat.k);
@@ -178,5 +178,6 @@ export function summaryText(D, sel, prices, budget) {
     const st = goalState(s, lv);
     L.push("- " + lv.g + " · " + lv.s + ": " + st.lbl + (st.by ? " — " + st.by : ""));
   });
+  if (url) L.push("", "Ver en Clon PC: " + url);
   return L.join("\n");
 }

@@ -91,7 +91,42 @@ check(fijo.otro, 'las piezas sin precio en el CSV siguen con campo para escribir
 check(fijo.total === '$1.000', 'el total suma el precio de precios.csv');
 await pagina2.close();
 
-// 6. Sin errores de consola
+// 6. Abrir un enlace compartido no toca lo guardado hasta elegir "Quedarme con esta"
+const pagina3 = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+pagina3.on('pageerror', e => errores.push('pageerror: ' + e.message));
+await pagina3.goto(URL, { waitUntil: 'load' });
+await pagina3.evaluate(() => { localStorage.clear(); localStorage.setItem('armador3.sel', JSON.stringify({ board: 'b650m' })); });
+await pagina3.goto(URL + '#c=b550m.r5600.d4_16.rtx3050.nvme1t.matxc.w550.stock&t=1200000&p=r5600:450000', { waitUntil: 'load' });
+await pagina3.waitForSelector('html[data-listo]');
+const comp = await pagina3.evaluate(() => ({
+  aviso: !document.getElementById('compartido').hidden,
+  preset: document.getElementById('presetlab').textContent,
+  total: document.getElementById('total').textContent,
+  tope: document.getElementById('budget').value,
+  guardado: localStorage.getItem('armador3.sel'),
+}));
+check(comp.aviso && comp.preset === 'HD exigente', 'el enlace abre la configuración compartida con su aviso');
+check(comp.total === '$450.000' && comp.tope === '1.200.000', 'el enlace trae precios escritos y tope');
+check(comp.guardado === JSON.stringify({ board: 'b650m' }), 'ver un enlace no cambia lo guardado en el navegador');
+await pagina3.click('#quedarme');
+const adoptado = await pagina3.evaluate(() => ({ sel: JSON.parse(localStorage.getItem('armador3.sel')), hash: location.hash, aviso: !document.getElementById('compartido').hidden }));
+check(adoptado.sel.cpu === 'r5600' && adoptado.hash === '' && !adoptado.aviso, '"Quedarme con esta" la guarda y quita el aviso');
+
+// 7. Imprimir: solo se ve la lista de compra, con piezas, términos de búsqueda y enlace
+await pagina3.evaluate(() => { window.print = () => {}; });
+await pagina3.click('#print');
+await pagina3.emulateMedia({ media: 'print' });
+const imp = await pagina3.evaluate(() => ({
+  visible: getComputedStyle(document.getElementById('impresion')).display !== 'none',
+  oculta: getComputedStyle(document.querySelector('.topwrap')).display === 'none',
+  filas: document.querySelectorAll('#impresion tbody tr').length,
+  texto: document.getElementById('impresion').textContent,
+}));
+check(imp.visible && imp.oculta && imp.filas === 8, 'la vista de impresión muestra solo la lista de 8 piezas');
+check(imp.texto.includes('AMD Ryzen 5 5600 processor') && imp.texto.includes('$450.000') && imp.texto.includes('#c=b550m.r5600'), 'la lista trae término de búsqueda, precio y enlace');
+await pagina3.close();
+
+// 8. Sin errores de consola
 check(errores.length === 0, 'sin errores en consola' + (errores.length ? ': ' + errores.join(' | ') : ''));
 
 await browser.close();

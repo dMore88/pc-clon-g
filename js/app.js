@@ -3,6 +3,8 @@ import { cargarDatos } from "./datos.js";
 import { fmt, digits } from "./formato.js";
 import { emptySel, cur, check, tip, scores, goalState, gameState, presetName, totals, summaryText } from "./reglas.js";
 import { buildRig, paintRig } from "./rig.js";
+import { enlaceDe, leerEnlace } from "./compartir.js";
+import { htmlImpresion } from "./imprimir.js";
 
 /* ============ guardado en el navegador ============ */
 const LS = { s: "armador3.sel", p: "armador3.precios", b: "armador3.tope" };
@@ -28,6 +30,28 @@ function iniciar(D) {
   const todos = () => Object.assign({}, prices, fijos);
   let budget = load(LS.b, 1500000);
   let openp = {};
+
+  /* ---- configuración compartida por enlace ---- */
+  // Mientras se ve una configuración ajena no se guarda nada: lo de este navegador queda intacto
+  // hasta que la persona elija "Quedarme con esta".
+  const enlace = leerEnlace(D, location.hash);
+  let compartido = !!enlace;
+  function guardar(k, v) { if (!compartido) save(k, v); }
+  if (enlace) {
+    sel = Object.assign({}, EMPTY, enlace.sel);
+    Object.assign(prices, enlace.prices);
+    if (enlace.budget !== null) budget = enlace.budget;
+    $("compartido").hidden = false;
+  }
+  function quitarHash() { history.replaceState(null, "", location.pathname + location.search); }
+  $("quedarme").addEventListener("click", () => {
+    compartido = false;
+    save(LS.s, sel); save(LS.p, prices); save(LS.b, budget);
+    $("compartido").hidden = true; quitarHash();
+  });
+  $("volver").addEventListener("click", () => { quitarHash(); location.reload(); });
+  window.addEventListener("hashchange", () => { if (leerEnlace(D, location.hash)) location.reload(); });
+  const urlActual = () => location.origin + location.pathname + enlaceDe(D, sel, budget, prices);
   const C = (k) => cur(D, sel, k);
 
   /* ---- selectores de pieza ---- */
@@ -102,7 +126,7 @@ function iniciar(D) {
     const it = e.target.closest(".mi");
     if (it) {
       const k = it.closest(".pick").dataset.k;
-      sel[k] = it.dataset.id; openp[k] = true; save(LS.s, sel); closeMenus(null); render();
+      sel[k] = it.dataset.id; openp[k] = true; guardar(LS.s, sel); closeMenus(null); render();
     }
   });
   document.addEventListener("click", (e) => { if (!e.target.closest(".pick")) closeMenus(null); });
@@ -135,7 +159,7 @@ function iniciar(D) {
     const it = e.target.closest(".mi"); if (!it) return;
     const i = +it.dataset.p;
     sel = i < 0 ? Object.assign({}, EMPTY) : Object.assign({}, PRESETS[i].s);
-    save(LS.s, sel); openFromFlags(); closePreset(); render();
+    guardar(LS.s, sel); openFromFlags(); closePreset(); render();
   });
   document.addEventListener("click", (e) => { if (!e.target.closest("#presetdd")) closePreset(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePreset(); });
@@ -144,7 +168,7 @@ function iniciar(D) {
   const bEl = $("budget");
   bEl.value = budget ? fmt(budget) : "";
   bEl.addEventListener("input", () => {
-    const d = digits(bEl.value); budget = d ? parseInt(d, 10) : 0; bEl.value = d ? fmt(budget) : ""; save(LS.b, budget); render();
+    const d = digits(bEl.value); budget = d ? parseInt(d, 10) : 0; bEl.value = d ? fmt(budget) : ""; guardar(LS.b, budget); render();
   });
 
   /* ============ pintar ============ */
@@ -260,7 +284,7 @@ function iniciar(D) {
     const inp = e.target.closest("input[data-price]"); if (!inp) return;
     const id = inp.dataset.price, d = digits(inp.value), pos = inp.selectionStart;
     if (d) prices[id] = parseInt(d, 10); else delete prices[id];
-    save(LS.p, prices);
+    guardar(LS.p, prices);
     const before = inp.value.length; render();
     const again = document.querySelector('input[data-price="' + id + '"]');
     if (again) {
@@ -269,9 +293,28 @@ function iniciar(D) {
     }
   });
 
-  $("copy").addEventListener("click", () => {
+  /* ---- copiar, compartir e imprimir ---- */
+  function avisar(txt) {
     const tag = $("copied");
-    copyText(summaryText(D, sel, todos(), budget), () => { tag.hidden = false; setTimeout(() => { tag.hidden = true; }, 1800); });
+    tag.textContent = txt; tag.hidden = false;
+    clearTimeout(avisar.t); avisar.t = setTimeout(() => { tag.hidden = true; }, 1800);
+  }
+  $("copy").addEventListener("click", () => {
+    copyText(summaryText(D, sel, todos(), budget, urlActual()), () => avisar("Copiado"));
+  });
+  // En el celular abre el menú Compartir del sistema (WhatsApp, correo...). Si no existe, copia.
+  $("share").addEventListener("click", () => {
+    const texto = summaryText(D, sel, todos(), budget, urlActual());
+    if (navigator.share) {
+      navigator.share({ title: "Clon PC · " + presetName(D, sel), text: texto }).catch(() => { /* cancelado */ });
+    } else {
+      copyText(texto, () => avisar("Copiado con enlace"));
+    }
+  });
+  $("print").addEventListener("click", () => {
+    $("impresion").innerHTML = htmlImpresion(D, sel, todos(), budget, urlActual(),
+      new Date().toLocaleDateString("es-CO", { dateStyle: "long" }));
+    window.print();
   });
 
   openFromFlags();

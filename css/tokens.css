@@ -23,3 +23,5 @@
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#12171e;--surface:#1b212a;--surface2:#232a34;--ink:#e8eaee;--muted:#9aa4b2;--line:#303947;--line2:#434e5e;--accent:#8ea7ff;--accent-soft:#242f4c;--ok:#5cbf84;--ok-soft:#1b3326;--warn:#dda53f;--warn-soft:#352a12;--bad:#ef8278;--bad-soft:#3a201d;--sh:0 10px 30px rgba(0,0,0,.45)}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#12171e;--surface:#1b212a;--surface2:#232a34;--ink:#e8eaee;--muted:#9aa4b2;--line:#303947;--line2:#434e5e;--accent:#8ea7ff;--accent-soft:#242f4c;--ok:#5cbf84;--ok-soft:#1b3326;--warn:#dda53f;--warn-soft:#352a12;--bad:#ef8278;--bad-soft:#3a201d;--sh:0 10px 30px rgba(0,0,0,.45)}
+/* Al imprimir siempre se usa el tema claro, aunque la pantalla esté en oscuro. */
+@media print{:root,:root:not([data-theme=light]),:root[data-theme=dark]{color-scheme:light;--bg:#fff;--surface:#fff;--surface2:#f6f3eb;--ink:#1a212b;--muted:#5b6673;--line:#dad6ca;--line2:#c0baa9;--accent:#27418f;--accent-soft:#e4e9f7;--ok:#2c7a4c;--warn:#9d6a05;--bad:#ab3225}}

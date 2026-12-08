@@ -34,6 +34,10 @@
 
 <div class="shell">
 <p class="errordatos" id="errordatos" role="alert" hidden></p>
+<div class="aviso" id="compartido" role="status" hidden>
+  <p><b>Estás viendo una configuración compartida.</b> Lo que tenías guardado en este navegador sigue intacto.</p>
+  <div class="aviso-acc"><button type="button" class="btn sec" id="volver">Volver a la mía</button><button type="button" class="btn" id="quedarme">Quedarme con esta</button></div>
+</div>
 <div class="main">
   <section class="card">
     <h2>Armado</h2>
@@ -66,7 +70,7 @@
     <div class="plist" id="plist"></div>
     <div class="bbar"><i id="bfill" style="width:0%"></i></div>
     <p class="note-small" id="bnote"></p>
-    <div class="actions"><span class="okmsg" id="copied" hidden>Copiado</span><button class="btn" id="copy">Copiar configuración</button></div>
+    <div class="actions"><span class="okmsg" id="copied" role="status" hidden>Copiado</span><button type="button" class="btn sec" id="print">Imprimir o PDF</button><button type="button" class="btn sec" id="share">Compartir</button><button type="button" class="btn" id="copy">Copiar configuración</button></div>
   </section>
 </div>
 
@@ -77,7 +81,7 @@
 
 <footer class="src">
   <h3>Cómo leer esto</h3>
-  <p>Las columnas de potencia y alcance son mi estimación para ordenar las piezas entre sí, no pruebas medidas. Los umbrales sí vienen de requisitos publicados: RPCS3 pone al Ryzen 5 5600 con una RTX 2060 o RX 5600 XT y 16GB en su nivel recomendado, y el mod Football Life pide como recomendado un procesador tipo Ryzen 7 3700X con una gráfica tipo GTX 980. Para la Xbox Series S las fuentes no coinciden: una la ubica cerca de una RX 6600 y otra, de una GTX 1650 Super. Los vatios de fuente son los que recomienda el fabricante de cada gráfica junto a un Ryzen 5 o 7. Los nombres son genéricos, no modelos exactos de marca. Los precios que vienen de la lista de precios del proyecto se ven en cualquier dispositivo y no se editan aquí. Los que escribes a mano se guardan solo en este navegador: no pasan a otro dispositivo ni me llegan a mí. Para eso usa Copiar configuración y pégalo en el chat.</p>
+  <p>Las columnas de potencia y alcance son mi estimación para ordenar las piezas entre sí, no pruebas medidas. Los umbrales sí vienen de requisitos publicados: RPCS3 pone al Ryzen 5 5600 con una RTX 2060 o RX 5600 XT y 16GB en su nivel recomendado, y el mod Football Life pide como recomendado un procesador tipo Ryzen 7 3700X con una gráfica tipo GTX 980. Para la Xbox Series S las fuentes no coinciden: una la ubica cerca de una RX 6600 y otra, de una GTX 1650 Super. Los vatios de fuente son los que recomienda el fabricante de cada gráfica junto a un Ryzen 5 o 7. Los nombres son genéricos, no modelos exactos de marca. Los precios que vienen de la lista de precios del proyecto se ven en cualquier dispositivo y no se editan aquí. Los que escribes a mano se guardan solo en este navegador: no pasan a otro dispositivo ni me llegan a mí. Para eso usa Copiar configuración y pégalo en el chat. Compartir e Imprimir llevan un enlace que abre esta misma configuración; la configuración va en el enlace y no se guarda en ningún servidor.</p>
   <h3>Fuentes</h3>
   <ul>
     <li><a href="https://rpcs3.net/quickstart">RPCS3</a>, con sus requisitos 2026 en <a href="https://www.notebookcheck.net/Official-RPCS3-system-requirements-are-here.1268415.0.html">Notebookcheck</a> y <a href="https://www.dsogaming.com/news/playstation-3-emulator-rpcs3-gets-official-2026-pc-requirements/">DSOGaming</a></li>
@@ -89,5 +93,6 @@
   </ul>
 </footer>
 </div>
+<div class="impresion" id="impresion" aria-hidden="true"></div>
 </body>
 </html>

@@ -19,6 +19,7 @@ Estado actual: HTML, CSS y JS puros divididos en archivos, sin build ni framewor
 - Sin columna de precio usado y sin periféricos (control, teclado, cable).
 - Nada de nombrar juegos concretos en los niveles ni en los presets. Se habla de **grupos de consolas** y de **tipos de juego por exigencia**; los juegos van como ejemplos. (La lista "Qué podrías correr" sí nombra juegos y emuladores, a propósito.)
 - Los precios viven en `data/precios.csv` (COP, los escribe el usuario; la app solo los muestra). Mientras una pieza no tenga precio en el CSV, se puede escribir a mano y queda en `localStorage`. Para pasárselos a Claude existe el botón **Copiar configuración**.
+- Compartir sin servidor: la configuración viaja en el hash de la URL (`#c=...&t=...&p=...`, ver `js/compartir.js`). Al abrir un enlace no se guarda nada hasta que la persona elige "Quedarme con esta". También hay botón Compartir (menú del sistema en el celular) e Imprimir o PDF.
 - Sin indicador de "nivel" dentro de la tarjeta de configuración: los chips de nivel bajo el diagrama ya lo dicen.
 - Pocos puntos de color: selectores y menús sin puntos; el punto de estado vive solo junto al nombre de cada pieza en la configuración. En los menús las piezas problemáticas dicen "No compatible" o "Con reservas" en texto.
 
