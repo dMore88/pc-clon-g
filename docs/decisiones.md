@@ -1,0 +1,17 @@
+# Bitácora de decisiones
+
+Orden cronológico, diciembre de 2026.
+
+- **Camino elegido: PC armado.** Frente a un mini PC (CPU soldada, solo se mejora RAM y SSD) y una tablet (sin juegos de PC), el PC armado es el único que crece por piezas y reemplaza a la Series S a futuro. Ver `guia-pc.md`.
+- **Plataforma:** AM4 es barata pero está al final de su línea (techo Ryzen 7 5800X con DDR4). AM5 tiene más camino pero la DDR5 está cara por la escasez de memoria. La app deja elegir y avisa del techo en la sugerencia de la placa.
+- **Gráfica integrada como arranque:** los Ryzen 8600G y 8700G (Radeon 760M y 780M) permiten empezar sin tarjeta de video y dejar la ranura PCIe libre. Corren la tarjeta en PCIe x8.
+- **Precios a mano:** Claude no puede consultar Amazon, así que el usuario busca el término en inglés y escribe el precio. Se guarda en `localStorage`. Para compartirlo, **Copiar configuración**.
+- **Sin precio usado, sin periféricos, solo PC armado en la app.**
+- **De objetivos con nombre de juego a niveles.** Antes: chips "Retro", "Football Life", "PS3", "Series S". Ahora: seis niveles en dos ejes (emulación y juegos de PC), porque la emulación pesa sobre el procesador y los juegos de PC sobre la gráfica. Los ejemplos se dejan en la descripción, no como categorías.
+- **Nombres de nivel:** Clásicos, Era PS2, HD exigente / Ligeros, Medios, Nivel consola. "Era PS2" reemplazó a "128 bits".
+- **"Medios" fusiona** el mod de fútbol en ajustes recomendados (gráfica 36) con juegos modernos a 1080p medio (gráfica 42) usando el umbral más exigente.
+- **Presets como atajos**, no como objetivos. El selector muestra "Personalizado" al cambiar una pieza.
+- **Chips de nivel como resultado**, sin pedir clic para ver detalle: la descripción va en un botón aparte.
+- **Sin indicador de nivel en la tarjeta de configuración:** sería redundante con los chips.
+- **Escala 0-100 propia:** ordena piezas entre sí; los umbrales de cada nivel salen de requisitos publicados. No son mediciones.
+- **Stack:** pendiente. El prototipo es un solo HTML; se decide con Claude Code en la primera sesión.

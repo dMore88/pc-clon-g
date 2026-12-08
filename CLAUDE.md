@@ -1,0 +1,63 @@
+# Clon PC
+
+App personal para configurar un PC de bajo costo que hará de "consola" conectada al TV. El dueño del proyecto lo arma él mismo (DIY) y lo irá mejorando pieza por pieza. La app lo ayuda a elegir piezas, ver si encajan, estimar qué tan lejos llega y llevar la cuenta del presupuesto.
+
+Estado actual: un único `index.html` autocontenido (HTML, CSS y JS en línea, sin build, sin dependencias salvo Google Fonts). Es el prototipo aprobado; nació como un artefacto de Claude y se llevó a este repo.
+
+## Usuario y contexto
+
+- Habla español (Colombia). Toda la interfaz y los textos van en español.
+- Presupuesto: 1.000.000 COP como meta, hasta 1.500.000 COP. Precios en COP, sin decimales, formato `1.500.000`.
+- Compra en Amazon de EE. UU. Por eso cada pieza trae un término de búsqueda **en inglés** para copiar y pegar (no hay enlace a Amazon). Los precios los escribe él a mano porque Claude no puede consultar tiendas.
+- Uso ocasional del equipo: no pagar potencia que no va a usar.
+- Va conectado al TV por HDMI y se juega con un control de Xbox que ya tiene.
+- A futuro lejano, quiere reemplazar su Xbox Series S por este PC mejorando una pieza a la vez.
+
+## Decisiones tomadas (no reabrir sin que él lo pida)
+
+- Solo el camino "PC armado". Mini PC y tablet se evaluaron en `docs/guia-pc.md` y quedaron fuera de la app.
+- Sin columna de precio usado y sin periféricos (control, teclado, cable).
+- Nada de nombrar juegos concretos en los niveles ni en los presets. Se habla de **grupos de consolas** y de **tipos de juego por exigencia**; los juegos van como ejemplos. (La lista "Qué podrías correr" sí nombra juegos y emuladores, a propósito.)
+- Los precios se guardan solo en `localStorage` del navegador. Para pasárselos a Claude existe el botón **Copiar configuración**.
+- Sin indicador de "nivel" dentro de la tarjeta de configuración: los chips de nivel bajo el diagrama ya lo dicen.
+- Pocos puntos de color: selectores y menús sin puntos; el punto de estado vive solo junto al nombre de cada pieza en la configuración. En los menús las piezas problemáticas dicen "No compatible" o "Con reservas" en texto.
+
+## Modelo de datos (hoy dentro de `index.html`)
+
+Catálogo en arreglos: `BOARDS`, `CPUS`, `RAMS`, `GPUS`, `SSDS`, `CASES`, `PSUS`, `COOLS`. Cada opción lleva `id`, `n` (nombre), `mini` (descripción corta del menú), `sp` (ficha técnica), `pw` (etiqueta de potencia), `te` (término de búsqueda en inglés; vacío = no se compra) y campos propios según la categoría (socket, tipo de RAM, factor de forma, `cpu` y `gpu` en escala 0-100, vatios, largos, etc.). `TAGS` guarda las etiquetas cortas de "Alcance" por `id`.
+
+Escala 0-100: es **estimación propia** para ordenar piezas entre sí, no mediciones. Debe decirse en la interfaz (ya lo dice). La gráfica integrada de un procesador usa su campo `ig` como puntaje de gráfica cuando la gráfica elegida es "Ninguna, usar la integrada".
+
+## Niveles (umbrales mínimos, escala propia)
+
+| Eje | Nivel | Qué agrupa | Procesador | Gráfica | RAM |
+|---|---|---|---|---|---|
+| Emulación | Clásicos | 8, 16 y 32 bits, N64, PSP | 30 | 5 | 8 GB |
+| Emulación | Era PS2 | PS2, GameCube, Wii, Xbox original | 52 | 15 | 8 GB |
+| Emulación | HD exigente | PS3 en nivel recomendado | 62 | 40 | 16 GB |
+| Juegos de PC | Ligeros | indies, 2D, mods en ajustes bajos | 50 | 14 | 16 GB |
+| Juegos de PC | Medios | mods en ajustes recomendados, modernos a 1080p medio | 60 | 42 | 16 GB |
+| Juegos de PC | Nivel consola | lo que mueve una consola actual de gama de entrada | 62 | 50 | 16 GB |
+
+Estado de un nivel: **Cumple** si todo llega al umbral, **Justo** si está entre 85% y 100% en alguna medida y ninguna cae por debajo, **No alcanza** si algo queda bajo 85%. Los umbrales salen de requisitos publicados (RPCS3, el mod de fútbol Football Life, tablas de fuente de ASUS y NZXT); ver "Fuentes" al pie de la app.
+
+## Presets (atajos que llenan las 8 piezas)
+
+Ninguno, Clásicos, Era PS2, HD exigente, Nivel consola. El selector muestra "Personalizado" cuando las piezas no coinciden con ninguno. Resultado esperado de los chips por preset en `tests/smoke.js`.
+
+## Reglas de compatibilidad que la app ya valida
+
+Socket procesador-placa; BIOS de B450 con Ryzen 5000; tipo de RAM (DDR4/DDR5) y número de ranuras; módulo único = canal simple; procesador sin gráfica integrada y sin tarjeta; integrada muy básica; PCIe x8 en 8600G/8700G con tarjeta; factor de forma placa-caja; largo de la gráfica contra la caja; formato de fuente (SFX/ATX); vatios de la fuente contra la gráfica y el consumo total; ventilador incluido; altura del disipador contra la caja.
+
+## Diseño
+
+Referencia en Figma, ver `docs/figma.md`. Estilo: tarjetas claras sobre fondo beige, tipografías Archivo (títulos), Public Sans (texto) e IBM Plex Mono (datos), un solo acento azul, verde/ámbar/rojo solo para estado. Tema claro y oscuro por variables CSS. Diagrama isométrico en SVG con piezas fantasma punteadas que "caen" al elegirse.
+
+## Cómo trabajar aquí
+
+- Antes de cambiar el stack o la estructura, proponer opciones y esperar su visto bueno (ver `PROMPT_INICIAL.md`).
+- Cambios de comportamiento: correr `tests/smoke.js` antes y después.
+- Los datos del catálogo caducan (RAM y SSD están caros en 2026 por la demanda de IA). Si se agregan piezas, mantener `te` en inglés y la escala 0-100 coherente con las vecinas.
+- No inventar precios. Los precios los escribe el usuario.
+- Texto de interfaz en español, sin anglicismos innecesarios.
+- Respuestas al usuario: concisas y en español; si pide opinión, en pocas líneas.

@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clon PC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Manual técnico: papel cálido, tinta azul, pieza isométrica dentro de una caja translúcida. Barra de mando arriba, armado a la izquierda, piezas elegidas a la derecha. */
+:root{--bg:#f1efe8;--surface:#fffefa;--surface2:#f6f3eb;--ink:#1a212b;--muted:#5b6673;--line:#dad6ca;--line2:#c0baa9;--accent:#27418f;--accent-soft:#e4e9f7;--ok:#2c7a4c;--ok-soft:#e3f1e7;--warn:#9d6a05;--warn-soft:#f8eed6;--bad:#ab3225;--bad-soft:#f8e4e1;--display:"Archivo",system-ui,sans-serif;--body:"Public Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--sh:0 10px 30px rgba(26,33,43,.13)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#12171e;--surface:#1b212a;--surface2:#232a34;--ink:#e8eaee;--muted:#9aa4b2;--line:#303947;--line2:#434e5e;--accent:#8ea7ff;--accent-soft:#242f4c;--ok:#5cbf84;--ok-soft:#1b3326;--warn:#dda53f;--warn-soft:#352a12;--bad:#ef8278;--bad-soft:#3a201d;--sh:0 10px 30px rgba(0,0,0,.45)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#12171e;--surface:#1b212a;--surface2:#232a34;--ink:#e8eaee;--muted:#9aa4b2;--line:#303947;--line2:#434e5e;--accent:#8ea7ff;--accent-soft:#242f4c;--ok:#5cbf84;--ok-soft:#1b3326;--warn:#dda53f;--warn-soft:#352a12;--bad:#ef8278;--bad-soft:#3a201d;--sh:0 10px 30px rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance;letter-spacing:-.01em}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.shell{max-width:1660px;margin:0 auto;padding:0 20px}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* ---- barra de mando ---- */
+.topwrap{background:var(--surface);border-bottom:1px solid var(--line)}
+.row1{display:flex;gap:16px 26px;align-items:center;justify-content:space-between;padding:15px 0 12px}
+.brand h1{font-size:1.32rem;font-weight:800;line-height:1.1}
+.brand p{margin:2px 0 0;font-size:.8rem;color:var(--muted)}
+.presetdd{position:relative}
+.presetbtn{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:270px;font:600 .88rem var(--body);color:var(--ink);background:var(--surface2);border:1px solid var(--line2);border-radius:9px;padding:9px 11px;cursor:pointer}
+.presetbtn:hover,.presetbtn[aria-expanded=true]{border-color:var(--accent)}
+.presetbtn[aria-expanded=true]{background:var(--accent-soft)}
+.presetbtn .ch{flex:none;color:var(--muted)}
+.presetdd .menu{left:auto;right:0;width:400px}
+.lnk{font:600 .8rem var(--body);background:none;border:0;color:var(--accent);cursor:pointer;padding:4px 0;text-decoration:underline;text-underline-offset:3px}
+/* ---- selectores ---- */
+.picks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;padding:0 0 12px}
+@media (max-width:1400px){.picks{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:760px){.picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pick{position:relative}
+.pickbtn{width:100%;display:flex;align-items:center;gap:8px;text-align:left;font:inherit;color:inherit;background:var(--surface2);border:1px solid var(--line2);border-radius:9px;padding:7px 9px;cursor:pointer}
+.pickbtn:hover{border-color:var(--accent)}
+.pickbtn[aria-expanded=true]{border-color:var(--accent);background:var(--accent-soft)}
+.pickbtn .tx{min-width:0;flex:1}
+.pickbtn .k{display:block;font-family:var(--mono);font-size:.63rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
+.pickbtn .v{display:block;font-weight:600;font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pickbtn .v.empty{color:var(--muted);font-weight:500}
+.pickbtn .ch{flex:none;color:var(--muted)}
+.menu{position:absolute;z-index:40;top:calc(100% + 5px);left:0;width:390px;max-width:88vw;max-height:60vh;overflow:auto;background:var(--surface);border:1px solid var(--line2);border-radius:11px;box-shadow:var(--sh);padding:5px}
+.pick:nth-child(n+6) .menu,.pick:last-child .menu{left:auto;right:0}
+@media (max-width:1400px){.pick:nth-child(4n) .menu{left:auto;right:0}.pick:nth-child(n+6) .menu{left:0;right:auto}}
+.mi{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;border-radius:7px;padding:8px 9px;cursor:pointer}
+.mi:hover{background:var(--surface2)}
+.mi.on{background:var(--accent-soft)}
+.mi.b{opacity:.72}
+.mi.b .mn::after,.mi.w .mn::after{font-family:var(--mono);font-size:.63rem;font-weight:500;border-radius:4px;padding:1px 5px}
+.mi.b .mn::after{content:"No compatible";color:var(--bad);background:var(--bad-soft)}
+.mi.w .mn::after{content:"Con reservas";color:var(--warn);background:var(--warn-soft)}
+.mi .mn{font-weight:600;font-size:.86rem;display:flex;flex-wrap:wrap;gap:5px 8px;align-items:baseline}
+.mi .pw{font-family:var(--mono);font-size:.63rem;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:1px 4px}
+.mi .md{font-size:.78rem;color:var(--muted);line-height:1.38;margin-top:1px}
+/* ---- niveles (dentro de Armado) ---- */
+.goals{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px 10px;align-items:center;margin-top:14px}
+.goals>span{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{display:flex;align-items:center;gap:7px;font:600 .8rem var(--body);border:1px solid var(--line2);border-radius:999px;padding:5px 12px;background:var(--surface2);color:var(--ink)}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--line2)}
+.chip.ok{border-color:var(--ok);background:var(--ok-soft)}.chip.ok i{background:var(--ok)}
+.chip.warn{border-color:var(--warn);background:var(--warn-soft)}.chip.warn i{background:var(--warn)}
+.chip.bad{border-color:var(--bad);background:var(--bad-soft)}.chip.bad i{background:var(--bad)}
+.gdetail{display:none;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}
+.gdetail.open{display:grid}
+.gcard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface2)}
+.gcard h4{font:700 .86rem var(--display);margin:0 0 3px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.gcard p{margin:0;font-size:.8rem;color:var(--muted);line-height:1.4}
+.gcard .nd{font-family:var(--mono);font-size:.66rem;color:var(--muted);margin-top:6px;display:block}
+.gcard .vd{font-family:var(--mono);font-size:.66rem;font-weight:500;padding:1px 6px;border-radius:4px;white-space:nowrap}
+.vd.ok{color:var(--ok);background:var(--ok-soft)}.vd.warn{color:var(--warn);background:var(--warn-soft)}.vd.bad{color:var(--bad);background:var(--bad-soft)}
+</style>
+
+<div class="topwrap">
+<div class="shell">
+  <div class="row1">
+    <div class="brand">
+      <h1>Clon PC</h1>
+      <p>Define socket, memoria y tamaño.</p>
+    </div>
+    <div class="presetdd" id="presetdd">
+      <button type="button" class="presetbtn" id="presetbtn" aria-expanded="false" aria-haspopup="listbox"><span id="presetlab">Ninguno</span>
+        <svg class="ch" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><path d="M2 4l3.5 3.5L9 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+      <div class="menu" id="presetmenu" hidden></div>
+    </div>
+  </div>
+  <div class="picks" id="picks"></div>
+</div>
+</div>
+
+<style>
+/* ---- armado ---- */
+.main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(370px,.7fr);gap:20px;padding:20px 0 0;align-items:start}
+@media (max-width:1100px){.main{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:15px 16px}
+.card>h2{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;margin-bottom:10px}
+#rig{display:block;width:100%;height:auto;background:var(--surface2);border:1px solid var(--line);border-radius:10px}
+.rigbox{position:relative;max-width:800px;margin:0 auto}
+.money{position:absolute;top:12px;right:14px;display:flex;gap:22px;align-items:flex-start;text-align:right}
+.money label,.money small{display:block;font-size:.74rem;color:var(--muted);line-height:1.3}
+.money input{font:500 .95rem var(--mono);width:104px;text-align:right;padding:2px 0;border:0;border-bottom:1px dashed var(--line2);background:none;color:var(--ink);font-variant-numeric:tabular-nums}
+.money input:focus{outline:none;border-bottom-color:var(--accent)}
+.money .tot b{display:block;font:500 .95rem var(--mono);font-variant-numeric:tabular-nums;padding:2px 0}
+.money .tot b.over{color:var(--bad)}
+@media (max-width:620px){.money{position:static;justify-content:flex-end;margin:8px 0 0}}
+.pt{opacity:0;transform:translate(0,-18px);transition:opacity .4s ease,transform .45s cubic-bezier(.22,.9,.3,1)}
+.pt.on{opacity:1;transform:translate(0,0)}
+.gh{transition:opacity .3s ease}
+.gh.hide{opacity:0}
+.ghs{fill:none;stroke:var(--line2);stroke-width:1.3;stroke-dasharray:5 4}
+.axis{stroke:var(--line2);stroke-width:1;stroke-dasharray:3 3;opacity:.9}
+.lead{stroke:var(--line2);stroke-width:1}
+.lbl{font-family:var(--mono);font-size:10px;fill:var(--muted)}
+.lbl.on{fill:var(--ink)}
+.lbl.bad{fill:var(--bad)}
+.caseface{fill:var(--surface);opacity:.5;stroke:var(--line2);stroke-width:1.2;stroke-linejoin:round}
+.caseedge{stroke:var(--line2);stroke-width:1.2;fill:none}
+.caseedge.d{stroke-dasharray:5 4}
+/* medidores */
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media (max-width:620px){.meters{grid-template-columns:1fr}}
+.mh{display:flex;justify-content:space-between;align-items:baseline;font-size:.84rem;margin-bottom:5px;gap:8px}
+.mh b{font-weight:600}
+.mh span{font-family:var(--mono);font-size:.74rem;color:var(--muted);text-align:right}
+.track{position:relative;height:10px;background:var(--surface2);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.fill{height:100%;background:var(--accent);transition:width .4s ease}
+.tk{position:absolute;top:-3px;bottom:-3px;width:1.5px;background:var(--line2)}
+.tks{position:relative;height:14px;margin-top:3px}
+.tks em{position:absolute;font-family:var(--mono);font-size:.6rem;color:var(--muted);font-style:normal;white-space:nowrap}
+.tks em.l{transform:translateX(-100%);padding-right:5px}
+.tks em.r{padding-left:5px}
+.hintline{font-size:.78rem;color:var(--muted);margin:10px 0 0}
+/* ---- lista de piezas (desplegable) ---- */
+.plist{display:flex;flex-direction:column}
+.pitem{border-bottom:1px solid var(--line)}
+.pitem:last-child{border-bottom:none}
+.phead{display:grid;grid-template-columns:82px minmax(0,1fr);gap:0;padding:11px 0;cursor:pointer;border-radius:6px}
+.phead.static{cursor:default}
+.phead:hover:not(.static) .pn{color:var(--accent)}
+.phead:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.pk{font-family:var(--mono);font-size:.63rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding-top:5px}
+.pmain{min-width:0}
+.pline{display:flex;align-items:center;gap:9px}
+.st{width:10px;height:10px;border-radius:50%;flex:none;background:var(--line2);box-shadow:0 0 0 3px color-mix(in srgb,var(--line2) 35%,transparent)}
+.st.ok{background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 22%,transparent)}
+.st.warn{background:var(--warn);box-shadow:0 0 0 3px color-mix(in srgb,var(--warn) 24%,transparent)}
+.st.bad{background:var(--bad);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 22%,transparent)}
+.pn{font-weight:600;font-size:.92rem;flex:1;min-width:0}
+.pn.empty{color:var(--muted);font-weight:500}
+.pp{display:flex;align-items:center;gap:2px;font-family:var(--mono);font-size:.78rem;color:var(--muted);white-space:nowrap}
+.pp .cur{color:var(--ink)}
+.pp:has(input:placeholder-shown) .cur{display:none}
+.pp input{font:500 .78rem var(--mono);width:96px;text-align:right;border:0;border-bottom:1px dotted var(--line2);background:none;color:var(--ink);padding:1px 0;font-variant-numeric:tabular-nums}
+.pp input::placeholder{color:var(--muted)}
+.pp input:focus{outline:none;border-bottom:1px solid var(--accent)}
+.chv{flex:none;color:var(--muted);transition:transform .2s ease}
+.pitem.open .chv{transform:rotate(180deg)}
+.ps{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin:4px 0 0 19px;line-height:1.5}
+.pbody{display:none;padding:0 0 13px 82px}
+.pitem.open .pbody{display:block}
+.alc{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 0 19px}
+.alc b{font-size:.8rem;font-weight:600;margin-right:2px}
+.tag{font-size:.74rem;background:var(--surface2);border:1px solid var(--line);border-radius:5px;padding:2px 7px;color:var(--ink)}
+.msg{font-size:.81rem;line-height:1.42;margin:9px 0 0 19px;padding:7px 10px;border-radius:7px;border-left:3px solid}
+.msg.warn{background:var(--warn-soft);border-color:var(--warn)}
+.msg.bad{background:var(--bad-soft);border-color:var(--bad)}
+.info{display:grid;grid-template-columns:16px minmax(0,1fr);gap:9px;margin:10px 0 0 19px;padding:10px 12px;border-radius:9px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);font-size:.84rem;line-height:1.45}
+.info svg{margin-top:2px;color:var(--accent)}
+.copyrow{display:flex;align-items:stretch;gap:0;margin:10px 0 0 19px;border:1px solid var(--line2);border-radius:7px;background:var(--surface2);overflow:hidden}
+.copyrow code{flex:1;min-width:0;font-family:var(--mono);font-size:.76rem;padding:7px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.copyrow .cp{flex:none;font:600 .78rem var(--body);color:var(--accent);background:none;border:0;border-left:1px solid var(--line2);padding:0 13px;cursor:pointer}
+.copyrow .cp:hover{background:var(--accent-soft)}
+.actions{display:flex;justify-content:flex-end;align-items:center;margin-top:14px}
+.bbar{height:8px;background:var(--surface2);border:1px solid var(--line);border-radius:5px;margin-top:12px;overflow:hidden}
+.bbar i{display:block;height:100%;background:var(--ok);transition:width .4s ease}
+.bbar i.over{background:var(--bad)}
+.btn{font:600 .84rem var(--body);padding:9px 14px;border:1px solid var(--accent);border-radius:7px;background:var(--accent);color:#fff;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.okmsg{font-family:var(--mono);font-size:.72rem;color:var(--ok);margin-right:11px}
+.note-small{font-size:.78rem;color:var(--muted);margin:10px 0 0;line-height:1.45}
+.note-small:empty{display:none}
+</style>
+
+<div class="shell">
+<div class="main">
+  <section class="card">
+    <h2>Armado</h2>
+    <div class="rigbox">
+      <svg id="rig" viewBox="0 0 620 360" role="img" aria-labelledby="rigt"><title id="rigt">Vista isométrica del equipo con las piezas elegidas</title></svg>
+      <div class="money">
+        <div><label for="budget">Tope (COP)</label><input id="budget" type="text" inputmode="numeric"></div>
+        <div class="tot"><small id="totlab">Sin precios todavía</small><b id="total">—</b></div>
+      </div>
+    </div>
+    <div class="meters">
+      <div>
+        <div class="mh"><b>Procesador</b><span id="ml-cpu">Sin elegir</span></div>
+        <div class="track"><div class="fill" id="m-cpu" style="width:0%"></div><i class="tk" style="left:52%"></i><i class="tk" style="left:62%"></i></div>
+        <div class="tks"><em class="l" style="left:52%">Era PS2</em><em class="r" style="left:62%">HD exigente</em></div>
+      </div>
+      <div>
+        <div class="mh"><b>Tarjeta gráfica</b><span id="ml-gpu">Sin elegir</span></div>
+        <div class="track"><div class="fill" id="m-gpu" style="width:0%"></div><i class="tk" style="left:42%"></i><i class="tk" style="left:50%"></i></div>
+        <div class="tks"><em class="l" style="left:42%">Medios</em><em class="r" style="left:50%">Nivel consola</em></div>
+      </div>
+    </div>
+    <p class="hintline">Escala propia de 0 a 100, estimada para comparar piezas entre sí. No son mediciones.</p>
+    <div class="goals" id="goals"></div>
+    <div class="gdetail" id="gdetail"></div>
+  </section>
+
+  <section class="card">
+    <h2>Configuración</h2>
+    <div class="plist" id="plist"></div>
+    <div class="bbar"><i id="bfill" style="width:0%"></i></div>
+    <p class="note-small" id="bnote"></p>
+    <div class="actions"><span class="okmsg" id="copied" hidden>Copiado</span><button class="btn" id="copy">Copiar configuración</button></div>
+  </section>
+</div>
+
+<style>
+.gamesec{margin-top:20px}
+.gamegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 26px}
+@media (max-width:980px){.gamegrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.gamegrid{grid-template-columns:1fr}}
+.grow{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.86rem}
+.grow b{font-family:var(--mono);font-size:.7rem;font-weight:500;white-space:nowrap}
+.grow b.ok{color:var(--ok)}.grow b.warn{color:var(--warn)}.grow b.bad{color:var(--muted)}
+footer.src{margin:30px 0 0;padding:18px 0 46px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+footer.src h3{font-size:.76rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:7px}
+footer.src p{max-width:92ch;margin:0 0 10px}
+footer.src ul{margin:0;padding-left:18px;columns:2;column-gap:36px}
+@media (max-width:760px){footer.src ul{columns:1}}
+footer.src li{margin-bottom:4px;break-inside:avoid}
+</style>
+<section class="card gamesec">
+  <h2>Qué podrías correr con esta configuración</h2>
+  <div class="gamegrid" id="games"></div>
+</section>
+
+<footer class="src">
+  <h3>Cómo leer esto</h3>
+  <p>Las columnas de potencia y alcance son mi estimación para ordenar las piezas entre sí, no pruebas medidas. Los umbrales sí vienen de requisitos publicados: RPCS3 pone al Ryzen 5 5600 con una RTX 2060 o RX 5600 XT y 16GB en su nivel recomendado, y el mod Football Life pide como recomendado un procesador tipo Ryzen 7 3700X con una gráfica tipo GTX 980. Para la Xbox Series S las fuentes no coinciden: una la ubica cerca de una RX 6600 y otra, de una GTX 1650 Super. Los vatios de fuente son los que recomienda el fabricante de cada gráfica junto a un Ryzen 5 o 7. Los nombres son genéricos, no modelos exactos de marca. Los precios que escribes se guardan solo en este navegador: no pasan a otro dispositivo ni me llegan a mí. Para eso usa Copiar configuración y pégalo en el chat.</p>
+  <h3>Fuentes</h3>
+  <ul>
+    <li><a href="https://rpcs3.net/quickstart">RPCS3</a>, con sus requisitos 2026 en <a href="https://www.notebookcheck.net/Official-RPCS3-system-requirements-are-here.1268415.0.html">Notebookcheck</a> y <a href="https://www.dsogaming.com/news/playstation-3-emulator-rpcs3-gets-official-2026-pc-requirements/">DSOGaming</a></li>
+    <li><a href="https://www.pessmokepatch.com/p/requirements.html">Requisitos de Football Life</a></li>
+    <li><a href="https://dlcdnets.asus.com.cn/pub/ASUS/Accessory/Power_Supply/Manual/RECOMMENDED_PSU_TABLE.pdf">Fuentes recomendadas, ASUS</a> y <a href="https://support.nzxt.com/hc/en-us/articles/43422053619099-What-Power-Supply-do-I-need-for-my-build">NZXT</a></li>
+    <li><a href="https://www.tomshardware.com/pc-components/cpus/amd-ryzen-5-8600g-cpu-review/3">Tom's Hardware sobre la integrada del Ryzen 5 8600G</a></li>
+    <li><a href="https://www.digitalcitizen.life/ddr5-ram-prices-surge-in-2026-as-32gb-kits-reach-450-amid-global-memory-shortage/">Precios de RAM en la escasez de 2026</a> y <a href="https://www.pcgamer.com/hardware/memory/ram-and-storage-is-ridiculously-expensive-right-now-because-of-drumroll-ai-of-course-and-theres-little-reason-to-think-prices-will-drop-any-time-soon/">PC Gamer</a></li>
+    <li><a href="https://pg.asrock.com/general/news.asp?id=4723">ASRock sobre el BIOS para Ryzen 5000 en placas B450</a></li>
+  </ul>
+</footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+/* ============ catálogo ============ */
+var BOARDS=[
+ {id:"b450m",n:"B450M micro-ATX",socket:"AM4",ram:"DDR4",ff:"mATX",slots:4,bios:1,pw:"Básica",
+  mini:"AM4 · DDR4 · la más barata; casi siempre pide BIOS nuevo",
+  sp:"AM4 · DDR4 · micro-ATX · 4 ranuras · PCIe 3.0",
+  re:"Llega hasta <b>Ryzen 7 5800X</b>, pero casi siempre pide actualizar el BIOS primero.",te:"B450M micro ATX AM4 motherboard"},
+ {id:"b550m",n:"B550M micro-ATX",socket:"AM4",ram:"DDR4",ff:"mATX",slots:4,bios:0,pw:"Media",
+  mini:"AM4 · DDR4 · acepta Ryzen 5000 sin tocar nada",
+  sp:"AM4 · DDR4 · micro-ATX · 4 ranuras · PCIe 4.0",
+  re:"Llega hasta <b>Ryzen 7 5800X</b> sin tocar el BIOS. Fin de la línea AM4: no acepta Ryzen 7000 ni DDR5.",te:"B550M micro ATX AM4 motherboard"},
+ {id:"b550itx",n:"B550 mini-ITX",socket:"AM4",ram:"DDR4",ff:"ITX",slots:2,bios:0,pw:"Media",
+  mini:"AM4 · DDR4 · tamaño consola; solo 2 ranuras de RAM",
+  sp:"AM4 · DDR4 · mini-ITX · 2 ranuras · PCIe 4.0",
+  re:"La opción más parecida a una consola por tamaño. Con 2 ranuras, el tope práctico son 32GB.",te:"B550 mini ITX AM4 motherboard"},
+ {id:"a620m",n:"A620M micro-ATX",socket:"AM5",ram:"DDR5",ff:"mATX",slots:2,bios:0,pw:"Media",
+  mini:"AM5 · DDR5 · entrada a la plataforma nueva",
+  sp:"AM5 · DDR5 · micro-ATX · 2 ranuras · PCIe 4.0",
+  re:"Entrada a AM5. Acepta Ryzen 7000, 8000 y 9000, así que el camino de mejora es largo.",te:"A620M micro ATX AM5 motherboard"},
+ {id:"b650m",n:"B650M micro-ATX",socket:"AM5",ram:"DDR5",ff:"mATX",slots:4,bios:0,pw:"Alta",
+  mini:"AM5 · DDR5 · la que más años dura",
+  sp:"AM5 · DDR5 · micro-ATX · 4 ranuras · PCIe 4.0",
+  re:"Acepta desde un Ryzen 5 7600 hasta los Ryzen 9000. Es la placa que dura más años.",te:"B650M micro ATX AM5 motherboard"},
+ {id:"b760d4",n:"B760M DDR4 micro-ATX",socket:"LGA1700",ram:"DDR4",ff:"mATX",slots:4,bios:0,pw:"Media",
+  mini:"Intel · DDR4 · ahorra en memoria, socket descontinuado",
+  sp:"LGA1700 · DDR4 · micro-ATX · 4 ranuras · PCIe 4.0",
+  re:"Intel 12, 13 y 14 generación usando DDR4, que hoy cuesta menos que DDR5. Socket ya descontinuado.",te:"B760M DDR4 micro ATX LGA1700 motherboard"}
+];
+var CPUS=[
+ {id:"r5500",n:"Ryzen 5 5500",socket:"AM4",cpu:54,ig:0,igN:"",tdp:65,box:1,pw:"Básica",
+  mini:"6 núcleos · sin gráfica integrada · el más barato",
+  sp:"6 núcleos / 12 hilos · 65W · trae ventilador",
+  re:"Retro y PS2 sin problema. <b>No tiene gráfica integrada</b>: necesita tarjeta de video.",te:"AMD Ryzen 5 5500 processor"},
+ {id:"r5600",n:"Ryzen 5 5600",socket:"AM4",cpu:62,ig:0,igN:"",tdp:65,box:1,pw:"Media",
+  mini:"6 núcleos · sin integrada · nivel recomendado de RPCS3",
+  sp:"6 núcleos / 12 hilos · 65W · trae ventilador",
+  re:"Es el procesador que RPCS3 pone en su <b>nivel recomendado</b> para PS3. Sin gráfica integrada.",te:"AMD Ryzen 5 5600 processor"},
+ {id:"r5600g",n:"Ryzen 5 5600G",socket:"AM4",cpu:58,ig:12,igN:"Vega 7",tdp:65,box:1,pw:"Media",
+  mini:"6 núcleos · Vega 7 · arranca sin tarjeta de video",
+  sp:"6 núcleos / 12 hilos · Vega 7 integrada · 65W · trae ventilador",
+  re:"Arranca sin tarjeta de video. La Vega 7 da para <b>retro, PS2, GameCube y Wii</b>, y poco más.",te:"AMD Ryzen 5 5600G processor"},
+ {id:"r5700g",n:"Ryzen 7 5700G",socket:"AM4",cpu:65,ig:14,igN:"Vega 8",tdp:65,box:1,pw:"Media-alta",
+  mini:"8 núcleos · Vega 8 · más músculo para PS3",
+  sp:"8 núcleos / 16 hilos · Vega 8 integrada · 65W · trae ventilador",
+  re:"Ocho núcleos ayudan en PS3. La integrada sigue siendo apenas para emulación y juegos livianos.",te:"AMD Ryzen 7 5700G processor"},
+ {id:"r5700x",n:"Ryzen 7 5700X",socket:"AM4",cpu:70,ig:0,igN:"",tdp:65,box:0,pw:"Alta",
+  mini:"8 núcleos · sin integrada · sin ventilador incluido",
+  sp:"8 núcleos / 16 hilos · 65W · <b>sin ventilador en la caja</b>",
+  re:"Buen salto para PS3 sin subir el consumo. Hay que sumarle disipador y tarjeta de video.",te:"AMD Ryzen 7 5700X processor"},
+ {id:"r5800x",n:"Ryzen 7 5800X",socket:"AM4",cpu:74,ig:0,igN:"",tdp:105,box:0,pw:"Alta",
+  mini:"8 núcleos · tope de AM4 · sin ventilador incluido",
+  sp:"8 núcleos / 16 hilos · 105W · <b>sin ventilador en la caja</b>",
+  re:"Tope de lo que acepta una placa AM4. Pide disipador aparte y una fuente con margen.",te:"AMD Ryzen 7 5800X processor"},
+ {id:"r7600",n:"Ryzen 5 7600",socket:"AM5",cpu:78,ig:5,igN:"Radeon 2 CU",tdp:65,box:1,pw:"Alta",
+  mini:"6 núcleos · el más rápido por núcleo · integrada mínima",
+  sp:"6 núcleos / 12 hilos · integrada mínima · 65W · trae ventilador",
+  re:"El más rápido por núcleo de esta lista. Su integrada <b>solo da imagen</b>: casi exige tarjeta de video.",te:"AMD Ryzen 5 7600 processor"},
+ {id:"r8500g",n:"Ryzen 5 8500G",socket:"AM5",cpu:60,ig:16,igN:"Radeon 740M",tdp:65,box:1,pw:"Media",
+  mini:"6 núcleos híbridos · Radeon 740M · entrada a AM5",
+  sp:"6 núcleos híbridos · Radeon 740M · 65W · trae ventilador",
+  re:"Integrada decente y precio bajo dentro de AM5. Núcleos híbridos: rinde menos que un 8600G emulando.",te:"AMD Ryzen 5 8500G processor"},
+ {id:"r8600g",n:"Ryzen 5 8600G",socket:"AM5",cpu:72,ig:22,igN:"Radeon 760M",tdp:65,box:1,pw:"Alta",pcie8:1,
+  mini:"6 núcleos · Radeon 760M · la mejor integrada por precio",
+  sp:"6 núcleos / 12 hilos · Radeon 760M · 65W · trae ventilador",
+  re:"La integrada más capaz a este precio: <b>1080p en ajustes medios</b> y un 72% más que la del 5600G.",te:"AMD Ryzen 5 8600G processor"},
+ {id:"r8700g",n:"Ryzen 7 8700G",socket:"AM5",cpu:76,ig:25,igN:"Radeon 780M",tdp:65,box:1,pw:"Alta",pcie8:1,
+  mini:"8 núcleos · Radeon 780M · la integrada más fuerte",
+  sp:"8 núcleos / 16 hilos · Radeon 780M · 65W · trae ventilador",
+  re:"La integrada más fuerte que se compra suelta. Es lo más cerca de una <b>consola sin tarjeta de video</b>.",te:"AMD Ryzen 7 8700G processor"},
+ {id:"i12400f",n:"Core i5-12400F",socket:"LGA1700",cpu:60,ig:0,igN:"",tdp:65,box:1,pw:"Media",
+  mini:"6 núcleos · barato · la F es sin integrada",
+  sp:"6 núcleos / 12 hilos · 65W · trae ventilador",
+  re:"Barato y suficiente para PS2 y PS3 liviano. La <b>F</b> significa sin gráfica integrada.",te:"Intel Core i5-12400F processor"},
+ {id:"i13400",n:"Core i5-13400",socket:"LGA1700",cpu:68,ig:4,igN:"UHD 730",tdp:65,box:1,pw:"Media-alta",
+  mini:"10 núcleos · la UHD 730 solo da imagen",
+  sp:"10 núcleos / 16 hilos · UHD 730 · 65W · trae ventilador",
+  re:"Diez núcleos para emulación. La UHD 730 <b>solo da imagen</b>; no sirve para jugar.",te:"Intel Core i5-13400 processor"}
+];
+var RAMS=[
+ {id:"d4_8",n:"8GB DDR4 3200 (1x8)",type:"DDR4",gb:8,st:1,pw:"Baja",
+  mini:"1 módulo · canal simple · lo mínimo",
+  sp:"1 módulo · canal simple",re:"Lo mínimo. En canal simple la gráfica integrada pierde bastante.",te:"8GB DDR4 3200 desktop memory"},
+ {id:"d4_16",n:"16GB DDR4 3200 (2x8)",type:"DDR4",gb:16,st:2,pw:"Media",
+  mini:"2 módulos · doble canal · el punto justo",
+  sp:"2 módulos · doble canal",re:"El punto justo: es lo que piden RPCS3 y Football Life, y el <b>doble canal</b> ayuda a la integrada.",te:"16GB DDR4 3200 desktop memory kit 2x8GB"},
+ {id:"d4_32",n:"32GB DDR4 3200 (2x16)",type:"DDR4",gb:32,st:2,pw:"Alta",
+  mini:"2 módulos · más de lo necesario para emular",
+  sp:"2 módulos · doble canal",re:"Más de lo necesario para emular. Útil si dejas muchas cosas abiertas al tiempo.",te:"32GB DDR4 3200 desktop memory kit 2x16GB"},
+ {id:"d5_16",n:"16GB DDR5 5600 (2x8)",type:"DDR5",gb:16,st:2,pw:"Media-alta",
+  mini:"2 módulos · obligatoria en AM5 · cara hoy",
+  sp:"2 módulos · doble canal",re:"Obligatoria en AM5. Hoy es la pieza más castigada por la escasez de memoria.",te:"16GB DDR5 5600 desktop memory kit 2x8GB"},
+ {id:"d5_32",n:"32GB DDR5 6000 (2x16)",type:"DDR5",gb:32,st:2,pw:"Alta",
+  mini:"2 módulos · lo mejor para una integrada Radeon",
+  sp:"2 módulos · doble canal",re:"Lo mejor para una integrada Radeon 760M o 780M, y lo más caro de esta lista.",te:"32GB DDR5 6000 desktop memory kit 2x16GB"}
+];
+var GPUS=[
+ {id:"igpu",n:"Ninguna, usar la integrada",gpu:-1,w:0,psu:350,len:0,pw:"La del procesador",
+  mini:"Sin tarjeta · la ranura PCIe queda libre para después",
+  sp:"Deja la ranura PCIe libre",re:"Lo más barato hoy. La ranura queda lista para añadir tarjeta <b>cuando quieras</b>.",te:""},
+ {id:"gtx1650",n:"GTX 1650 4GB",gpu:28,w:75,psu:450,len:230,pw:"Baja",
+  mini:"4GB · 75W · primer salto sobre la integrada",
+  sp:"4GB · 75W · fuente 450W · sin conector extra",re:"Salto real sobre cualquier integrada. Con 4GB ya limita en juegos nuevos.",te:"GTX 1650 4GB graphics card"},
+ {id:"rx580",n:"RX 580 8GB (usada)",gpu:36,w:185,psu:550,len:240,pw:"Media",
+  mini:"8GB · usada · el nivel GTX 980 más barato",
+  sp:"8GB · 185W · fuente 550W",re:"La más barata que alcanza el nivel <b>GTX 980</b> que pide Football Life. Consume y calienta.",te:"RX 580 8GB graphics card"},
+ {id:"rtx3050",n:"RTX 3050 8GB",gpu:42,w:130,psu:550,len:230,pw:"Media",
+  mini:"8GB · nueva y fría · 1080p bajo a medio",
+  sp:"8GB · 130W · fuente 550W",re:"Nueva, fría y con 8GB. Juegos modernos en 1080p bajo a medio.",te:"RTX 3050 8GB graphics card"},
+ {id:"rx6600",n:"RX 6600 8GB",gpu:52,w:132,psu:550,len:220,pw:"Media-alta",
+  mini:"8GB · nivel Series S · mejor precio-rendimiento",
+  sp:"8GB · 132W · fuente 550W",re:"Una fuente la ubica <b>a la altura de la Xbox Series S</b>. Mejor precio-rendimiento de la lista.",te:"RX 6600 8GB graphics card"},
+ {id:"rx7600",n:"RX 7600 8GB",gpu:55,w:165,psu:550,len:240,pw:"Alta",
+  mini:"8GB · un poco por encima de la RX 6600",
+  sp:"8GB · 165W · fuente 550W",re:"Un poco por encima de la RX 6600, con arquitectura más nueva.",te:"RX 7600 8GB graphics card"},
+ {id:"rtx5060",n:"RTX 5060 8GB",gpu:62,w:145,psu:550,len:250,pw:"Alta",
+  mini:"8GB · supera la Series S con holgura",
+  sp:"8GB · 145W · fuente 550W",re:"Supera a la Series S con holgura. Es la que más alarga la vida del equipo.",te:"RTX 5060 8GB graphics card"}
+];
+var SSDS=[
+ {id:"sata480",n:"SSD SATA 480GB",pw:"Baja",mini:"SATA · lo más económico",
+  sp:"2,5 pulgadas · cable SATA",re:"La opción más económica. Arranca bien, copia más lento que un NVMe.",te:"480GB SATA SSD"},
+ {id:"nvme500",n:"SSD NVMe 500GB",pw:"Media",mini:"NVMe · alcanza para Windows y emuladores",
+  sp:"M.2 · PCIe",re:"Alcanza para Windows, emuladores y unos pocos juegos de PC.",te:"500GB NVMe M.2 SSD"},
+ {id:"nvme1t",n:"SSD NVMe 1TB",pw:"Media-alta",mini:"NVMe · cómodo con varias bibliotecas",
+  sp:"M.2 · PCIe",re:"El tamaño cómodo si vas a tener varias bibliotecas de emulador.",te:"1TB NVMe M.2 SSD"},
+ {id:"nvme2t",n:"SSD NVMe 2TB",pw:"Alta",mini:"NVMe · para no volver a pensar en espacio",
+  sp:"M.2 · PCIe",re:"Para no volver a pensar en espacio. Los SSD también subieron de precio este año.",te:"2TB NVMe M.2 SSD"}
+];
+var CASES=[
+ {id:"itx",n:"Mini-ITX tipo consola",fits:["ITX"],gmax:200,cmax:70,psu:"SFX",pw:"Compacta",
+  mini:"Solo mini-ITX · gráfica 200mm · pide fuente SFX",
+  sp:"Solo mini-ITX · gráfica hasta 200mm · disipador hasta 70mm · fuente SFX",
+  re:"Lo más parecido a una consola junto al TV. <b>Limita mucho</b> qué gráfica y qué disipador caben.",te:"mini ITX case"},
+ {id:"matxc",n:"Micro-ATX compacta",fits:["ITX","mATX"],gmax:250,cmax:155,psu:"ATX",pw:"Media",
+  mini:"mini-ITX y micro-ATX · gráfica hasta 250mm",
+  sp:"mini-ITX y micro-ATX · gráfica hasta 250mm · disipador hasta 155mm",
+  re:"El equilibrio: entra casi cualquier gráfica de esta lista y un disipador de torre.",te:"micro ATX case"},
+ {id:"matxt",n:"Micro-ATX torre",fits:["ITX","mATX"],gmax:330,cmax:160,psu:"ATX",pw:"Grande",
+  mini:"mini-ITX y micro-ATX · gráfica hasta 330mm",
+  sp:"mini-ITX y micro-ATX · gráfica hasta 330mm · disipador hasta 160mm",
+  re:"Más aire y espacio de sobra para cualquier mejora futura. Ocupa más al lado del TV.",te:"micro ATX mid tower case"},
+ {id:"atx",n:"ATX media torre",fits:["ITX","mATX","ATX"],gmax:360,cmax:165,psu:"ATX",pw:"Grande",
+  mini:"Cualquier placa · gráfica hasta 360mm",
+  sp:"Cualquier placa · gráfica hasta 360mm · disipador hasta 165mm",
+  re:"No limita nada. Es el que menos se parece a una consola.",te:"ATX mid tower case"}
+];
+var PSUS=[
+ {id:"sfx500",n:"Fuente SFX 500W",w:500,form:"SFX",pw:"Media",
+  mini:"SFX 500W · la que pide una caja mini-ITX",
+  sp:"Formato SFX · 500W · 80 Plus Bronze",re:"La que necesita una caja mini-ITX. Cuesta más que una ATX del mismo vataje.",te:"SFX 500W power supply"},
+ {id:"w450",n:"Fuente 450W Bronze",w:450,form:"ATX",pw:"Baja",
+  mini:"ATX 450W · solo integrada o GTX 1650",
+  sp:"Formato ATX · 450W · 80 Plus Bronze",re:"Solo para integrada o una GTX 1650. No deja margen de mejora.",te:"450W 80 Plus Bronze power supply"},
+ {id:"w550",n:"Fuente 550W Bronze",w:550,form:"ATX",pw:"Media",
+  mini:"ATX 550W · cubre todas las gráficas de la lista",
+  sp:"Formato ATX · 550W · 80 Plus Bronze",re:"Cubre todas las gráficas de esta lista. <b>El punto justo</b> para no comprarla dos veces.",te:"550W 80 Plus Bronze power supply"},
+ {id:"w650",n:"Fuente 650W Gold",w:650,form:"ATX",pw:"Alta",
+  mini:"ATX 650W · margen de sobra",
+  sp:"Formato ATX · 650W · 80 Plus Gold",re:"Margen de sobra incluso con un Ryzen 7 5800X y la gráfica más grande de aquí.",te:"650W 80 Plus Gold power supply"},
+ {id:"w750",n:"Fuente 750W Gold",w:750,form:"ATX",pw:"Muy alta",
+  mini:"ATX 750W · más de lo que este equipo pide",
+  sp:"Formato ATX · 750W · 80 Plus Gold",re:"Más de lo que este equipo va a pedir. Solo si piensas en una gráfica mucho mayor.",te:"750W 80 Plus Gold power supply"}
+];
+var COOLS=[
+ {id:"stock",n:"El que viene con el procesador",h:70,pw:"Básica",
+  mini:"Incluido · 70mm · no existe en 5700X ni 5800X",
+  sp:"Incluido en la caja · unos 70mm de alto",re:"Suficiente para los de 65W. <b>No existe</b> en el 5700X ni en el 5800X.",te:""},
+ {id:"low",n:"Disipador de bajo perfil",h:67,pw:"Media",
+  mini:"67mm · el único que cabe en mini-ITX",
+  sp:"67mm de alto · ventilador plano",re:"El único que cabe en una caja mini-ITX si no usas el del procesador.",te:"low profile CPU cooler AM4 AM5"},
+ {id:"tower",n:"Disipador de torre 120mm",h:155,pw:"Alta",
+  mini:"155mm · más fresco y mucho más silencioso",
+  sp:"155mm de alto · torre con ventilador de 120mm",re:"Mantiene fresco un 5800X y hace mucho menos ruido que el incluido.",te:"120mm CPU tower cooler AM4 AM5"}
+];
+var TAGS={
+ b450m:["Hasta Ryzen 7 5800X","Casi siempre pide BIOS nuevo"],
+ b550m:["Hasta Ryzen 7 5800X","PCIe 4.0","Fin de la línea AM4"],
+ b550itx:["Tamaño consola","Tope práctico 32GB"],
+ a620m:["Ryzen 7000 a 9000","Solo 2 ranuras de RAM"],
+ b650m:["Ryzen 5 7600 a Ryzen 9000","Mayor duración"],
+ b760d4:["Intel 12 a 14 gen","Usa DDR4","Socket descontinuado"],
+ r5500:["Retro y PS2","Sin integrada"],
+ r5600:["Nivel recomendado de PS3","Sin integrada"],
+ r5600g:["Retro, PS2, GameCube y Wii","Integrada Vega 7"],
+ r5700g:["8 núcleos para PS3","Integrada básica"],
+ r5700x:["Buen salto en PS3","Sin integrada","Sin disipador"],
+ r5800x:["Tope de AM4","Pide fuente con margen"],
+ r7600:["Rápido por núcleo","Su integrada solo da imagen"],
+ r8500g:["Radeon 740M","Núcleos híbridos"],
+ r8600g:["1080p medio en integrada","Mejor integrada por precio"],
+ r8700g:["La integrada más fuerte","Sin tarjeta de video"],
+ i12400f:["PS2 y PS3 liviano","Sin integrada"],
+ i13400:["10 núcleos","Su integrada solo da imagen"],
+ d4_8:["Lo mínimo","Canal simple"],
+ d4_16:["El punto justo","Doble canal"],
+ d4_32:["Más de lo necesario","Varias apps abiertas"],
+ d5_16:["Obligatoria en AM5","Cara hoy"],
+ d5_32:["Ideal para integrada Radeon","Lo más caro"],
+ igpu:["Lo más barato","Ranura libre para después"],
+ gtx1650:["Salto sobre la integrada","4GB se queda corto"],
+ rx580:["Nivel GTX 980","Usada","Consume y calienta"],
+ rtx3050:["1080p bajo a medio","Nueva y fría"],
+ rx6600:["Nivel consola actual","Mejor precio-rendimiento"],
+ rx7600:["Sobre la RX 6600","Arquitectura más nueva"],
+ rtx5060:["Supera la consola actual","Más años de vida"],
+ sata480:["Económico","Copia más lento"],
+ nvme500:["Windows y emuladores","Pocos juegos de PC"],
+ nvme1t:["Varias bibliotecas"],
+ nvme2t:["Espacio de sobra","Precio alto"],
+ itx:["Tamaño consola","Gráfica hasta 200mm","Disipador hasta 70mm"],
+ matxc:["El equilibrio","Gráfica hasta 250mm","Disipador hasta 155mm"],
+ matxt:["Más aire","Gráfica hasta 330mm"],
+ atx:["No limita nada","Poco parecida a consola"],
+ sfx500:["Para caja mini-ITX","Cuesta más"],
+ w450:["Integrada o GTX 1650","Sin margen de mejora"],
+ w550:["Cubre todas las gráficas","El punto justo"],
+ w650:["Margen de sobra","80 Plus Gold"],
+ w750:["Más de lo necesario"],
+ stock:["Hasta 65W","Suena","No existe en 5700X ni 5800X"],
+ low:["Bajo perfil 67mm","Cabe en mini-ITX"],
+ tower:["Más fresco","Mucho más silencioso"]
+};
+var CATS=[
+ {k:"board",t:"Placa",o:BOARDS},{k:"cpu",t:"Procesador",o:CPUS},{k:"ram",t:"Memoria",o:RAMS},
+ {k:"gpu",t:"Gráfica",o:GPUS},{k:"ssd",t:"Disco",o:SSDS},{k:"case",t:"Caja",o:CASES},
+ {k:"psu",t:"Fuente",o:PSUS},{k:"cool",t:"Disipador",o:COOLS}
+];
+var PRESETS=[
+ {n:"Clásicos",d:"Consolas de 8, 16 y 32 bits. Lo más barato.",
+  s:{board:"b550m",cpu:"r5600g",ram:"d4_16",gpu:"igpu",ssd:"nvme500",case:"matxc",psu:"w550",cool:"stock"}},
+ {n:"Era PS2",d:"PS2, GameCube y Wii, más juegos de PC ligeros.",
+  s:{board:"b550m",cpu:"r5600",ram:"d4_16",gpu:"gtx1650",ssd:"nvme500",case:"matxc",psu:"w550",cool:"stock"}},
+ {n:"HD exigente",d:"Emulación de PS3 y juegos de PC de nivel medio.",
+  s:{board:"b550m",cpu:"r5600",ram:"d4_16",gpu:"rtx3050",ssd:"nvme1t",case:"matxc",psu:"w550",cool:"stock"}},
+ {n:"Nivel consola",d:"Reemplazar una consola actual de gama de entrada.",
+  s:{board:"b550m",cpu:"r5700x",ram:"d4_16",gpu:"rx6600",ssd:"nvme1t",case:"matxt",psu:"w650",cool:"tower"}}
+];
+var EMPTY={board:null,cpu:null,ram:null,gpu:null,ssd:null,case:null,psu:null,cool:null};
+
+/* ============ estado ============ */
+var LS={s:"armador3.sel",p:"armador3.precios",b:"armador3.tope"};
+function load(k,f){try{var v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var sel=Object.assign({},EMPTY,load(LS.s,{}));
+var prices=load(LS.p,{});
+var budget=load(LS.b,1500000);
+function catOf(k){for(var i=0;i<CATS.length;i++)if(CATS[i].k===k)return CATS[i];return null}
+function cur(k){var c=catOf(k),id=sel[k];if(!id)return null;for(var i=0;i<c.o.length;i++)if(c.o[i].id===id)return c.o[i];return null}
+function fmt(n){return n.toLocaleString("es-CO",{maximumFractionDigits:0})}
+function digits(s){return String(s).replace(/[^0-9]/g,"")}
+
+/* ============ compatibilidad ============ */
+function check(){
+  var b=cur("board"),c=cur("cpu"),r=cur("ram"),g=cur("gpu"),cs=cur("case"),p=cur("psu"),cl=cur("cool");
+  var out=[],flags={},msgs={};
+  CATS.forEach(function(x){flags[x.k]=sel[x.k]?"ok":"none";msgs[x.k]=[]});
+  function add(lv,txt,keys){out.push({lv:lv,txt:txt,keys:keys});
+    keys.forEach(function(k){
+      msgs[k].push({lv:lv,txt:txt});
+      if(lv==="bad"||flags[k]!=="bad")flags[k]=lv;
+    });}
+  if(b&&c){
+    if(c.socket!==b.socket)add("bad","El <b>"+c.n+"</b> es socket "+c.socket+" y la "+b.n+" es "+b.socket+". No entra.",["cpu","board"]);
+    else if(b.bios&&/^Ryzen/.test(c.n))add("warn","Esta placa B450 puede necesitar un <b>BIOS actualizado</b> para el "+c.n+". Pregunta al vendedor si ya lo trae.",["board"]);
+  }
+  if(b&&r){
+    if(r.type!==b.ram)add("bad","La placa usa <b>"+b.ram+"</b> y escogiste "+r.type+". Son físicamente distintas.",["ram","board"]);
+    if(r.st>b.slots)add("bad","La placa solo tiene "+b.slots+" ranuras de RAM.",["ram","board"]);
+  }
+  if(r&&r.st===1)add("warn","Un solo módulo deja la RAM en <b>canal simple</b>. La gráfica integrada pierde bastante así.",["ram"]);
+  if(c&&g){
+    if(g.id==="igpu"&&c.ig===0)add("bad","El <b>"+c.n+"</b> no tiene gráfica integrada: sin tarjeta de video no vas a tener imagen.",["cpu","gpu"]);
+    else if(g.id==="igpu"&&c.ig<=5)add("warn","La integrada del "+c.n+" <b>solo da imagen</b>. Sirve para prender el equipo, no para jugar.",["gpu"]);
+    if(g.id!=="igpu"&&c.pcie8)add("warn","El "+c.n+" conecta la gráfica a <b>PCIe x8</b>, no x16. Se pierde un poco con tarjetas grandes.",["cpu"]);
+  }
+  if(b&&cs&&cs.fits.indexOf(b.ff)<0)add("bad","La caja <b>"+cs.n+"</b> solo acepta placas "+cs.fits.join(" y ")+", y la tuya es "+b.ff+".",["case","board"]);
+  if(g&&cs&&g.len>0){
+    if(g.len>cs.gmax)add("bad","La "+g.n+" mide unos "+g.len+"mm y esta caja admite hasta "+cs.gmax+"mm.",["gpu","case"]);
+    else if(g.len>cs.gmax-20)add("warn","La "+g.n+" entra <b>muy justa</b>: "+g.len+"mm de "+cs.gmax+"mm. Mide antes de comprar.",["gpu","case"]);
+  }
+  if(cs&&p){
+    if(cs.psu==="SFX"&&p.form==="ATX")add("bad","Una fuente ATX no entra en una caja mini-ITX. Necesitas una <b>SFX</b>.",["psu","case"]);
+    else if(cs.psu==="ATX"&&p.form==="SFX")add("warn","Una fuente SFX en caja ATX suele necesitar un <b>adaptador</b>. Revisa si viene incluido.",["psu"]);
+  }
+  var draw=(c?c.tdp:0)+(g?g.w:0)+70;
+  if(p&&g){
+    if(p.w<g.psu)add("bad","Para la "+g.n+" el fabricante recomienda <b>"+g.psu+"W</b> y escogiste "+p.w+"W.",["psu","gpu"]);
+    else if(c&&p.w<draw*1.3)add("warn","La fuente queda justa: el equipo pide unos <b>"+draw+"W</b> de pico y tienes "+p.w+"W.",["psu"]);
+  }
+  if(c&&cl&&cl.id==="stock"&&!c.box)add("bad","El <b>"+c.n+"</b> no trae ventilador en la caja. Hay que comprar disipador.",["cool","cpu"]);
+  if(cs&&cl&&cl.h>cs.cmax)add("bad","El "+cl.n.toLowerCase()+" mide "+cl.h+"mm y esta caja admite hasta "+cs.cmax+"mm.",["cool","case"]);
+  return {notes:out,flags:flags,msgs:msgs,draw:draw};
+}
+function tip(k){
+  var b=cur("board"),c=cur("cpu"),r=cur("ram"),g=cur("gpu"),cs=cur("case"),p=cur("psu"),cl=cur("cool"),s=cur("ssd");
+  if(k==="board"&&b){
+    if(b.socket==="AM4")return "AM4 ya no recibe procesadores nuevos: el techo es el Ryzen 7 5800X con DDR4. Después toca cambiar placa, procesador y RAM juntos.";
+    if(b.socket==="LGA1700")return "Socket descontinuado: el ahorro está en usar DDR4, no en mejoras futuras.";
+    if(b.slots===2)return "Con 2 ranuras, ampliar RAM después significa botar los módulos actuales. Compra de una vez la capacidad que quieras.";
+    return "AM5 sigue recibiendo procesadores nuevos: es la plataforma con más camino por delante.";
+  }
+  if(k==="cpu"&&c){
+    if(c.ig===0)return (g&&g.id!=="igpu")?null:"Sin integrada no hay imagen: la tarjeta de video deja de ser opcional.";
+    if(c.ig>=20)return "Con esta integrada puedes empezar sin tarjeta de video y añadirla solo si te quedas corto.";
+    if(!c.box)return "Súmale el disipador al presupuesto: no viene en la caja.";
+    return null;
+  }
+  if(k==="ram"&&r&&b){
+    if(r.gb===16&&b.slots===4)return "Con 4 ranuras puedes añadir otros 16GB después sin botar estos módulos.";
+    if(r.st===1)return "Dos módulos de 8GB cuestan casi lo mismo que uno de 8 y rinden bastante más en la integrada.";
+    return null;
+  }
+  if(k==="gpu"&&g){
+    if(g.id==="igpu")return "Esta es la mejora que más se va a notar después. Deja la fuente y la caja listas para recibirla.";
+    if(g.id==="rx580")return "Al ser usada, pídele al vendedor que la pruebe encendida antes de pagar.";
+    return null;
+  }
+  if(k==="ssd"&&s){
+    if(s.id==="sata480")return "Un NVMe de 500GB cuesta poco más y carga los juegos bastante más rápido.";
+    return null;
+  }
+  if(k==="case"&&cs){
+    if(cs.id==="itx")return "Mide la gráfica y el disipador contra la ficha de la caja antes de comprar: 200mm y 70mm se llenan rápido.";
+    if(cs.id==="atx")return "Si lo quieres junto al TV, una micro-ATX compacta hace lo mismo y ocupa bastante menos.";
+    return null;
+  }
+  if(k==="psu"&&p){
+    if(p.w<=450&&g&&g.id==="igpu")return "Si piensas añadir tarjeta de video después, una de 550W hoy te evita comprar fuente dos veces.";
+    if(p.w>=750)return "Con este equipo vas a usar menos de la mitad. Una de 650W rinde igual y cuesta menos.";
+    return null;
+  }
+  if(k==="cool"&&cl&&c){
+    if(cl.id==="stock"&&c.tdp>=105)return "El ventilador incluido se queda corto en un procesador de 105W. Un disipador de torre baja temperatura y ruido.";
+    if(cl.id==="stock")return "El incluido alcanza, pero suena. Un disipador de torre es la mejora más barata en comodidad.";
+    return null;
+  }
+  return null;
+}
+function scores(){
+  var c=cur("cpu"),g=cur("gpu"),r=cur("ram");
+  var gs=0;
+  if(g)gs=(g.id==="igpu")?(c?c.ig:0):g.gpu;
+  return {cpu:c?c.cpu:0,gpu:gs,ram:r?r.gb:0};
+}
+var LEVELS=[
+ {s:"Clásicos",g:"Emulación",ex:"NES, SNES, Mega Drive, PS1, N64 y PSP",need:{cpu:30,gpu:5,ram:8},
+  why:"Consolas de 8, 16 y 32 bits: casi cualquier procesador moderno las mueve."},
+ {s:"Era PS2",g:"Emulación",ex:"PS2, GameCube, Wii y Xbox original",need:{cpu:52,gpu:15,ram:8},
+  why:"Piden poca gráfica; lo que decide es el procesador."},
+ {s:"HD exigente",g:"Emulación",ex:"PS3 en nivel recomendado",need:{cpu:62,gpu:40,ram:16},
+  why:"El nivel recomendado oficial pide un Ryzen 5 5600, una RTX 2060 o RX 5600 XT y 16GB. Los juegos livianos corren con menos."},
+ {s:"Ligeros",g:"Juegos de PC",ex:"Indies, 2D y juegos con mods en ajustes bajos",need:{cpu:50,gpu:14,ram:16},
+  why:"Corren sin tarjeta de video dedicada si la integrada es decente."},
+ {s:"Medios",g:"Juegos de PC",ex:"Juegos con mods en ajustes recomendados y modernos a 1080p medio",need:{cpu:60,gpu:42,ram:16},
+  why:"Un mod de fútbol exigente pide un procesador tipo Ryzen 7 3700X y una gráfica tipo GTX 980; 1080p medio pide un poco más de gráfica."},
+ {s:"Nivel consola",g:"Juegos de PC",ex:"Lo que mueve una consola actual de gama de entrada",need:{cpu:62,gpu:50,ram:16},
+  why:"Una fuente ubica la Series S cerca de una RX 6600; otra, de una GTX 1650 Super."}
+];
+function goalState(s,gl){
+  var miss=[],tight=[];
+  function t(h,n,l){if(h>=n)return;if(h>=n*0.85)tight.push(l);else miss.push(l)}
+  t(s.cpu,gl.need.cpu,"procesador");t(s.gpu,gl.need.gpu,"gráfica");t(s.ram,gl.need.ram,"RAM");
+  if(miss.length)return{lv:"bad",lbl:"No alcanza",by:"Le falta "+miss.join(" y ")+"."};
+  if(tight.length)return{lv:"warn",lbl:"Justo",by:"Queda al límite en "+tight.join(" y ")+"."};
+  return{lv:"ok",lbl:"Cumple",by:""};
+}
+var GAMES=[
+ {n:"NES, SNES, Mega Drive, N64",c:25,g:3},{n:"PlayStation 1 y PSP",c:30,g:5},
+ {n:"PS2 en PCSX2",c:45,g:10},{n:"GameCube y Wii en Dolphin",c:45,g:10},
+ {n:"Xbox original en xemu",c:52,g:15},{n:"Football Life 27, ajustes bajos",c:50,g:14},
+ {n:"Football Life 27, recomendado",c:60,g:36},{n:"PS3 en RPCS3, nivel recomendado",c:62,g:40},
+ {n:"Juegos modernos 1080p medio",c:60,g:42},{n:"Nivel Xbox Series S o mejor",c:62,g:50}
+];
+
+/* ============ isométrico ============ */
+var K=0.866,OX=260,OY=130,NS="http://www.w3.org/2000/svg";
+function P(x,y,z){return [OX+(x-z)*K, OY+(x+z)*0.5-y]}
+function pl(pts){return pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1)}).join(" ")}
+function faces(x,y,z,w,h,d){return{
+  t:pl([P(x,y+h,z),P(x+w,y+h,z),P(x+w,y+h,z+d),P(x,y+h,z+d)]),
+  r:pl([P(x+w,y+h,z),P(x+w,y+h,z+d),P(x+w,y,z+d),P(x+w,y,z)]),
+  l:pl([P(x,y+h,z+d),P(x+w,y+h,z+d),P(x+w,y,z+d),P(x,y,z+d)])}}
+var TONE={
+ pcb:["#2f8259","#20674a","#17503a"],chip:["#5b6775","#46505d","#363f4a"],
+ metal:["#bcc3cc","#9aa3ae","#7c8690"],dark:["#3d4653","#2d3540","#222932"],gold:["#c7a24a","#a8853a","#87692c"]};
+var RIG={
+ board:{boxes:[[10,6,10,120,4,102],[20,10,98,80,2,6,"gold"]],tone:"pcb",lx:96,ly:200,ax:178,ay:177,anchor:"end"},
+ cpu:{boxes:[[24,10,24,24,6,24]],tone:"gold",lx:96,ly:130,ax:236,ay:150,anchor:"end"},
+ cool:{boxes:[[16,32,16,40,26,40]],tone:"metal",lx:96,ly:94,ax:222,ay:108,anchor:"end"},
+ ram:{boxes:[[66,10,20,5,28,64],[78,10,20,5,28,64]],tone:"dark",lx:424,ly:134,ax:316,ay:144,anchor:"start"},
+ ssd:{boxes:[[22,10,56,40,5,16]],tone:"metal",lx:96,ly:160,ax:214,ay:163,anchor:"end"},
+ gpu:{boxes:[[20,10,106,100,8,40]],tone:"dark",lx:96,ly:238,ax:150,ay:196,anchor:"end"},
+ psu:{boxes:[[150,0,96,58,44,68]],tone:"metal",lx:424,ly:199,ax:308,ay:209,anchor:"start"},
+ "case":{boxes:[],tone:"",lx:200,ly:16,ax:256,ay:29,anchor:"end"}
+};
+var ORDER=["board","cpu","cool","ssd","ram","gpu","psu"];
+var LBL={board:"Placa",cpu:"CPU",cool:"Disipador",ram:"RAM",ssd:"Disco",gpu:"Gráfica",psu:"Fuente","case":"Caja"};
+function el(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+function buildRig(){
+  var svg=document.getElementById("rig");
+  var CX0=-12,CZ0=-12,CX1=216,CZ1=172,CH=88;
+  var gCase=el("g",{});
+  gCase.appendChild(el("polygon",{"class":"caseface",points:pl([P(CX0,0,CZ0),P(CX1,0,CZ0),P(CX1,0,CZ1),P(CX0,0,CZ1)])}));
+  gCase.appendChild(el("polygon",{"class":"caseface",points:pl([P(CX0,0,CZ0),P(CX1,0,CZ0),P(CX1,CH,CZ0),P(CX0,CH,CZ0)])}));
+  gCase.appendChild(el("polygon",{"class":"caseface",points:pl([P(CX0,0,CZ0),P(CX0,0,CZ1),P(CX0,CH,CZ1),P(CX0,CH,CZ0)])}));
+  [[P(CX1,CH,CZ0),P(CX1,CH,CZ1)],[P(CX0,CH,CZ1),P(CX1,CH,CZ1)],[P(CX1,0,CZ1),P(CX1,CH,CZ1)]].forEach(function(s){
+    gCase.appendChild(el("line",{"class":"caseedge d",x1:s[0][0],y1:s[0][1],x2:s[1][0],y2:s[1][1]}));});
+  svg.appendChild(gCase);
+  var gParts=el("g",{});svg.appendChild(gParts);
+  var gLab=el("g",{});svg.appendChild(gLab);
+  ORDER.forEach(function(k){
+    var d=RIG[k],gh=el("g",{"class":"gh",id:"gh-"+k}),pt=el("g",{"class":"pt",id:"pt-"+k});
+    d.boxes.forEach(function(b){
+      var f=faces(b[0],b[1],b[2],b[3],b[4],b[5]),tn=TONE[b[6]||d.tone];
+      gh.appendChild(el("polygon",{"class":"ghs",points:f.t}));
+      gh.appendChild(el("polygon",{"class":"ghs",points:f.l}));
+      gh.appendChild(el("polygon",{"class":"ghs",points:f.r}));
+      pt.appendChild(el("polygon",{points:f.t,fill:tn[0]}));
+      pt.appendChild(el("polygon",{points:f.l,fill:tn[1]}));
+      pt.appendChild(el("polygon",{points:f.r,fill:tn[2]}));
+    });
+    if(k==="cool"){
+      for(var i=1;i<=5;i++){var yy=32+i*4.2;
+        pt.appendChild(el("line",{x1:P(16,yy,56)[0],y1:P(16,yy,56)[1],x2:P(56,yy,56)[0],y2:P(56,yy,56)[1],stroke:"#6f7984","stroke-width":"1"}));}
+      var a=P(36,32,36),b2=P(36,16,36);
+      gParts.appendChild(el("line",{"class":"axis",x1:a[0],y1:a[1],x2:b2[0],y2:b2[1]}));
+    }
+    if(k==="gpu"){
+      var fg=el("g",{transform:"matrix(0.866,0.5,-0.866,0.5,"+OX+","+(OY-18)+")"});
+      [48,95].forEach(function(fx){
+        fg.appendChild(el("circle",{cx:fx,cy:126,r:14,fill:"#1a2029"}));
+        fg.appendChild(el("circle",{cx:fx,cy:126,r:4.5,fill:"#4a545f"}));});
+      pt.appendChild(fg);
+    }
+    if(k==="psu"){
+      var pg=el("g",{transform:"matrix(0.866,0.5,-0.866,0.5,"+OX+","+(OY-44)+")"});
+      pg.appendChild(el("circle",{cx:179,cy:130,r:23,fill:"#78818c"}));
+      pg.appendChild(el("circle",{cx:179,cy:130,r:6,fill:"#aeb6c0"}));
+      pt.appendChild(pg);
+    }
+    gParts.appendChild(gh);gParts.appendChild(pt);
+  });
+  Object.keys(RIG).forEach(function(k){
+    var d=RIG[k];
+    gLab.appendChild(el("line",{"class":"lead",id:"ld-"+k,x1:d.lx+(d.anchor==="end"?4:-4),y1:d.ly+3,x2:d.ax,y2:d.ay}));
+    var t=el("text",{"class":"lbl",id:"lb-"+k,x:d.lx,y:d.ly+6,"text-anchor":d.anchor});
+    t.textContent=LBL[k];gLab.appendChild(t);
+  });
+}
+
+/* ============ interfaz ============ */
+var picksEl=document.getElementById("picks");
+CATS.forEach(function(cat){
+  var w=el2("div","pick");w.dataset.k=cat.k;
+  var mi="";
+  cat.o.forEach(function(o){
+    mi+='<button type="button" class="mi" data-id="'+o.id+'"><span class="mn">'+o.n+
+        '<span class="pw">'+o.pw+'</span></span><span class="md">'+o.mini+'</span></button>';
+  });
+  w.innerHTML='<button type="button" class="pickbtn" aria-expanded="false">'+
+    '<span class="tx"><span class="k">'+cat.t+'</span><span class="v empty">Sin elegir</span></span>'+
+    '<svg class="ch" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><path d="M2 4l3.5 3.5L9 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>'+
+    '<div class="menu" hidden>'+mi+'</div>';
+  picksEl.appendChild(w);
+});
+function el2(t,c){var e=document.createElement(t);if(c)e.className=c;return e}
+var goalsEl=document.getElementById("goals");
+["Emulación","Juegos de PC"].forEach(function(grp,gi){
+  var lab=el2("span");lab.textContent=grp;goalsEl.appendChild(lab);
+  var box=el2("div","chips");
+  LEVELS.forEach(function(lv,i){
+    if(lv.g!==grp)return;
+    var c=el2("div","chip");c.dataset.g=i;c.innerHTML='<i></i>'+lv.s;box.appendChild(c);
+  });
+  if(gi===1){var db=el2("button","lnk");db.type="button";db.id="gtoggle";db.textContent="Descripción";box.appendChild(db);}
+  goalsEl.appendChild(box);
+});
+buildRig();
+
+function closeMenus(except){
+  var ps=picksEl.querySelectorAll(".pick");
+  for(var i=0;i<ps.length;i++){
+    if(ps[i]===except)continue;
+    ps[i].querySelector(".menu").hidden=true;
+    ps[i].querySelector(".pickbtn").setAttribute("aria-expanded","false");
+  }
+}
+picksEl.addEventListener("click",function(e){
+  var pb=e.target.closest(".pickbtn");
+  if(pb){var pk=pb.parentNode,m=pk.querySelector(".menu"),open=!m.hidden;
+    closeMenus(pk);m.hidden=open;pb.setAttribute("aria-expanded",open?"false":"true");
+    if(!open)refreshMenu(pk);return;}
+  var it=e.target.closest(".mi");
+  if(it){var k=it.closest(".pick").dataset.k;
+    sel[k]=it.dataset.id;openp[k]=true;save(LS.s,sel);closeMenus(null);render();}
+});
+document.addEventListener("click",function(e){if(!e.target.closest(".pick"))closeMenus(null)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeMenus(null)});
+function refreshMenu(pk){
+  var k=pk.dataset.k,items=pk.querySelectorAll(".mi"),old=sel[k];
+  for(var i=0;i<items.length;i++){
+    var id=items[i].dataset.id;
+    sel[k]=id;var f=check().flags[k];
+    items[i].classList.toggle("w",f==="warn");
+    items[i].classList.toggle("b",f==="bad");
+    items[i].classList.toggle("on",old===id);
+  }
+  sel[k]=old;
+}
+document.getElementById("gtoggle").addEventListener("click",function(){
+  var d=document.getElementById("gdetail"),o=d.classList.toggle("open");
+  this.textContent=o?"Ocultar descripción":"Descripción";
+});
+var openp={};
+function openFromFlags(){
+  var ck=check();openp={};
+  CATS.forEach(function(c){if(ck.flags[c.k]==="warn"||ck.flags[c.k]==="bad")openp[c.k]=true});
+  if(!Object.keys(openp).length&&sel.board)openp.board=true;
+}
+var pBtn=document.getElementById("presetbtn"),pMenu=document.getElementById("presetmenu");
+(function(){
+  var h='<button type="button" class="mi" data-p="-1"><span class="mn">Ninguno</span><span class="md">Empezar desde cero.</span></button>';
+  PRESETS.forEach(function(p,i){h+='<button type="button" class="mi" data-p="'+i+'"><span class="mn">'+p.n+'</span><span class="md">'+p.d+'</span></button>'});
+  pMenu.innerHTML=h;
+})();
+function closePreset(){pMenu.hidden=true;pBtn.setAttribute("aria-expanded","false")}
+pBtn.addEventListener("click",function(){
+  var open=!pMenu.hidden;closeMenus(null);
+  if(open){closePreset();return}
+  pMenu.hidden=false;pBtn.setAttribute("aria-expanded","true");
+});
+pMenu.addEventListener("click",function(e){
+  var it=e.target.closest(".mi");if(!it)return;
+  var i=+it.dataset.p;
+  sel=i<0?Object.assign({},EMPTY):Object.assign({},PRESETS[i].s);
+  save(LS.s,sel);openFromFlags();closePreset();render();
+});
+document.addEventListener("click",function(e){if(!e.target.closest("#presetdd"))closePreset()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closePreset()});
+var bEl=document.getElementById("budget");
+bEl.value=budget?fmt(budget):"";
+bEl.addEventListener("input",function(){
+  var d=digits(bEl.value);budget=d?parseInt(d,10):0;bEl.value=d?fmt(budget):"";save(LS.b,budget);render();});
+
+/* ============ pintar ============ */
+var CHEV='<svg class="chv" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><path d="M2 4l3.5 3.5L9 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+var INFO='<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4M8 4.8v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+var FLAGTXT={ok:"Compatible",warn:"Con reservas",bad:"No compatible",none:"Sin elegir"};
+function presetName(){
+  var any=CATS.some(function(c){return sel[c.k]});
+  if(!any)return "Ninguno";
+  for(var i=0;i<PRESETS.length;i++){
+    if(CATS.every(function(c){return sel[c.k]===PRESETS[i].s[c.k]}))return PRESETS[i].n;
+  }
+  return "Personalizado";
+}
+function render(){
+  var ck=check(),s=scores();
+  var c=cur("cpu"),g=cur("gpu");
+
+  CATS.forEach(function(cat){
+    var pk=picksEl.querySelector('.pick[data-k="'+cat.k+'"]'),o=cur(cat.k);
+    var v=pk.querySelector(".v");
+    v.textContent=o?o.n:"Sin elegir";v.classList.toggle("empty",!o);
+    if(!pk.querySelector(".menu").hidden)refreshMenu(pk);
+  });
+
+  ORDER.forEach(function(k){
+    var on=!!sel[k];
+    if(k==="gpu"&&g&&g.id==="igpu")on=false;
+    if(k==="cpu"&&!sel.cpu)on=false;
+    document.getElementById("pt-"+k).classList.toggle("on",on);
+    document.getElementById("gh-"+k).classList.toggle("hide",on);
+  });
+  Object.keys(RIG).forEach(function(k){
+    var lb=document.getElementById("lb-"+k),f=ck.flags[k];
+    lb.setAttribute("class","lbl"+(f==="bad"?" bad":(sel[k]?" on":"")));
+    if(k==="gpu")lb.textContent=(g&&g.id==="igpu")?"Ranura libre":"Gráfica";
+  });
+
+  document.getElementById("m-cpu").style.width=Math.min(100,s.cpu)+"%";
+  document.getElementById("m-gpu").style.width=Math.min(100,s.gpu)+"%";
+  document.getElementById("ml-cpu").textContent=c?(s.cpu+" / 100 · "+c.n):"Sin elegir";
+  document.getElementById("ml-gpu").textContent=g?(s.gpu+" / 100 · "+(g.id==="igpu"?(c?(c.igN||"sin integrada"):"integrada"):g.n)):"Sin elegir";
+
+  var gh="",chipEls=goalsEl.querySelectorAll(".chip");
+  LEVELS.forEach(function(lv,i){
+    var st=goalState(s,lv);
+    chipEls[i].className="chip "+st.lv;
+    gh+='<div class="gcard"><h4>'+lv.s+'<span class="vd '+st.lv+'">'+st.lbl+'</span></h4><p>'+lv.ex+'.</p><p>'+
+        (st.by?'<b>'+st.by+'</b> ':'')+lv.why+'</p><span class="nd">Procesador '+lv.need.cpu+' · Gráfica '+lv.need.gpu+' · RAM '+lv.need.ram+'GB</span></div>';
+  });
+  document.getElementById("gdetail").innerHTML=gh;
+
+  var rows="",total=0,missing=0;
+  CATS.forEach(function(cat){
+    var o=cur(cat.k);
+    if(!o){rows+='<div class="pitem"><div class="phead static"><span class="pk">'+cat.t+'</span><div class="pmain"><div class="pline"><i class="st"></i><span class="pn empty">Sin elegir</span></div></div></div></div>';return}
+    var f=ck.flags[cat.k],isOpen=!!openp[cat.k];
+    var pr=prices[o.id],needs=!!o.te;
+    if(needs){if(pr)total+=pr;else missing++}
+    var price=needs?'<label class="pp"><span class="cur">$</span><input type="text" inputmode="numeric" data-price="'+o.id+
+      '" placeholder="sin precio" aria-label="Precio de '+o.n+'" value="'+(pr?fmt(pr):"")+'"></label>':'<span class="pp">incluido</span>';
+    var h='<div class="pitem'+(isOpen?" open":"")+'" data-k="'+cat.k+'"><div class="phead" role="button" tabindex="0" aria-expanded="'+isOpen+'">'+
+      '<span class="pk">'+cat.t+'</span><div class="pmain"><div class="pline"><i class="st '+f+'" role="img" aria-label="'+FLAGTXT[f]+'" title="'+FLAGTXT[f]+'"></i>'+
+      '<span class="pn">'+o.n+'</span>'+price+CHEV+'</div><div class="ps">'+o.sp+'</div></div></div><div class="pbody">';
+    h+='<div class="alc"><b>Alcance</b>'+(TAGS[o.id]||[]).map(function(t){return '<span class="tag">'+t+'</span>'}).join("")+'</div>';
+    ck.msgs[cat.k].forEach(function(m){h+='<div class="msg '+m.lv+'">'+m.txt+'</div>'});
+    var tp=tip(cat.k);
+    if(tp)h+='<div class="info">'+INFO+'<span>'+tp+'</span></div>';
+    if(needs)h+='<div class="copyrow"><code title="'+o.te+'">'+o.te+'</code><button type="button" class="cp" data-copy="'+o.te+'">Copiar</button></div>';
+    rows+=h+'</div></div>';
+  });
+  document.getElementById("plist").innerHTML=rows;
+
+  var tEl=document.getElementById("total");
+  tEl.textContent=total?"$"+fmt(total):"—";
+  tEl.classList.toggle("over",budget>0&&total>budget);
+  document.getElementById("totlab").textContent=total?(missing?("Faltan "+missing+" precio"+(missing>1?"s":"")):"Total de las 8 piezas"):"Sin precios todavía";
+  var pct=budget>0?Math.min(100,Math.round(total/budget*100)):0;
+  var bf=document.getElementById("bfill");bf.style.width=pct+"%";
+  bf.classList.toggle("over",budget>0&&total>budget);
+  var bn=document.getElementById("bnote");
+  if(!total)bn.textContent="";
+  else if(budget>0&&total>budget)bn.textContent="Te pasas por $"+fmt(total-budget)+" del tope"+(missing?", y aún faltan precios.":".");
+  else if(budget>0)bn.textContent="Te quedan $"+fmt(budget-total)+" del tope"+(missing?", pero aún faltan precios.":".");
+  else bn.textContent="";
+
+  var cols=[[],[],[]];
+  GAMES.forEach(function(ga,i){
+    var ok=s.cpu>=ga.c&&s.gpu>=ga.g;
+    var near=!ok&&s.cpu>=ga.c*0.85&&s.gpu>=ga.g*0.85;
+    var lv=ok?"ok":(near?"warn":"bad"),lbl=ok?"Sí":(near?"Justo":"No");
+    cols[i%3].push('<div class="grow"><span>'+ga.n+'</span><b class="'+lv+'">'+lbl+'</b></div>');
+  });
+  document.getElementById("games").innerHTML=cols.map(function(c2){return "<div>"+c2.join("")+"</div>"}).join("");
+
+  var pn=presetName();
+  document.getElementById("presetlab").textContent=pn;
+  var pis=pMenu.querySelectorAll(".mi");
+  for(var pi=0;pi<pis.length;pi++){
+    var idx=+pis[pi].dataset.p;
+    pis[pi].classList.toggle("on",idx<0?pn==="Ninguno":PRESETS[idx].n===pn);
+  }
+}
+
+function copyText(txt,done){
+  function fb(){var ta=document.createElement("textarea");ta.value=txt;
+    ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done()}catch(e){}document.body.removeChild(ta);}
+  try{navigator.clipboard.writeText(txt).then(done,fb)}catch(e){fb()}
+}
+var plistEl=document.getElementById("plist");
+function togglePiece(hd){var k=hd.parentNode.dataset.k;openp[k]=!openp[k];render();
+  var again=plistEl.querySelector('.pitem[data-k="'+k+'"] .phead');if(again)again.focus();}
+plistEl.addEventListener("click",function(e){
+  if(e.target.closest("input,.pp"))return;
+  var cp=e.target.closest(".cp");
+  if(cp){copyText(cp.dataset.copy,function(){cp.textContent="Copiado";setTimeout(function(){cp.textContent="Copiar"},1400)});return}
+  var hd=e.target.closest(".phead");
+  if(hd&&!hd.classList.contains("static"))togglePiece(hd);
+});
+plistEl.addEventListener("keydown",function(e){
+  if(e.target.closest("input,.pp"))return;
+  if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("phead")){e.preventDefault();togglePiece(e.target)}
+});
+
+document.getElementById("plist").addEventListener("input",function(e){
+  var inp=e.target.closest("input[data-price]");if(!inp)return;
+  var id=inp.dataset.price,d=digits(inp.value),pos=inp.selectionStart;
+  if(d){prices[id]=parseInt(d,10)}else{delete prices[id]}
+  save(LS.p,prices);
+  var before=inp.value.length;render();
+  var again=document.querySelector('input[data-price="'+id+'"]');
+  if(again){again.focus();var dl=again.value.length-before;
+    try{again.setSelectionRange(pos+dl,pos+dl)}catch(err){}}
+});
+document.getElementById("plist").addEventListener("keydown",function(e){
+  if(e.key==="Enter"&&e.target.closest("input[data-price]"))e.preventDefault();});
+
+function summaryText(){
+  var ck=check(),s=scores(),L=["CONFIGURACIÓN ("+presetName()+")"],total=0,missing=0;
+  CATS.forEach(function(cat){
+    var o=cur(cat.k);
+    if(!o){L.push("- "+cat.t+": sin elegir");return}
+    var pr=prices[o.id];if(o.te){if(pr)total+=pr;else missing++}
+    L.push("- "+cat.t+": "+o.n+" — "+(o.te?(pr?"$"+fmt(pr):"sin precio"):"incluido"));
+  });
+  L.push("","Total: "+(total?"$"+fmt(total):"—")+(missing?" (faltan "+missing+" precios)":"")+" · tope $"+fmt(budget));
+  L.push("Potencia: procesador "+s.cpu+"/100, gráfica "+s.gpu+"/100, RAM "+s.ram+"GB","","COMPATIBILIDAD");
+  if(!ck.notes.length)L.push("- [ok] Todo encaja.");
+  ck.notes.forEach(function(n){L.push("- ["+n.lv+"] "+n.txt.replace(/<[^>]+>/g,""))});
+  L.push("","NIVELES");
+  LEVELS.forEach(function(lv){var st=goalState(s,lv);L.push("- "+lv.g+" · "+lv.s+": "+st.lbl+(st.by?" — "+st.by:""))});
+  return L.join("\n");
+}
+document.getElementById("copy").addEventListener("click",function(){
+  var tag=document.getElementById("copied");
+  copyText(summaryText(),function(){tag.hidden=false;setTimeout(function(){tag.hidden=true},1800)});
+});
+openFromFlags();
+render();
+})();
+</script>
+</body>
+</html>
