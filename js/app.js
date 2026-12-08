@@ -22,7 +22,10 @@ function iniciar(D) {
   const { CATS, PRESETS, LEVELS, GAMES } = D;
   const EMPTY = emptySel(D);
   let sel = Object.assign({}, EMPTY, load(LS.s, {}));
+  // Precios: los de data/precios.csv mandan; los escritos en la app quedan solo en este navegador.
+  const fijos = D.PRECIOS;
   const prices = load(LS.p, {});
+  const todos = () => Object.assign({}, prices, fijos);
   let budget = load(LS.b, 1500000);
   let openp = {};
   const C = (k) => cur(D, sel, k);
@@ -178,9 +181,11 @@ function iniciar(D) {
       const o = C(cat.k);
       if (!o) { rows += '<div class="pitem"><div class="phead static"><span class="pk">' + cat.t + '</span><div class="pmain"><div class="pline"><i class="st"></i><span class="pn empty">Sin elegir</span></div></div></div></div>'; return; }
       const f = ck.flags[cat.k], isOpen = !!openp[cat.k];
-      const pr = prices[o.id], needs = !!o.te;
-      const price = needs ? '<label class="pp"><span class="cur">$</span><input type="text" inputmode="numeric" data-price="' + o.id +
-        '" placeholder="sin precio" aria-label="Precio de ' + o.n + '" value="' + (pr ? fmt(pr) : "") + '"></label>' : '<span class="pp">incluido</span>';
+      const pr = prices[o.id], needs = !!o.te, fijo = fijos[o.id];
+      const price = !needs ? '<span class="pp">incluido</span>'
+        : fijo ? '<span class="pp fijo" title="Precio de data/precios.csv">$' + fmt(fijo) + "</span>"
+        : '<label class="pp"><span class="cur">$</span><input type="text" inputmode="numeric" data-price="' + o.id +
+          '" placeholder="sin precio" aria-label="Precio de ' + o.n + '" value="' + (pr ? fmt(pr) : "") + '"></label>';
       let h2 = '<div class="pitem' + (isOpen ? " open" : "") + '" data-k="' + cat.k + '"><div class="phead" role="button" tabindex="0" aria-expanded="' + isOpen + '">' +
         '<span class="pk">' + cat.t + '</span><div class="pmain"><div class="pline"><i class="st ' + f + '" role="img" aria-label="' + FLAGTXT[f] + '" title="' + FLAGTXT[f] + '"></i>' +
         '<span class="pn">' + o.n + "</span>" + price + CHEV + '</div><div class="ps">' + o.sp + '</div></div></div><div class="pbody">';
@@ -193,7 +198,7 @@ function iniciar(D) {
     });
     $("plist").innerHTML = rows;
 
-    const { total, missing } = totals(D, sel, prices);
+    const { total, missing } = totals(D, sel, todos());
     const tEl = $("total");
     tEl.textContent = total ? "$" + fmt(total) : "—";
     tEl.classList.toggle("over", budget > 0 && total > budget);
@@ -266,7 +271,7 @@ function iniciar(D) {
 
   $("copy").addEventListener("click", () => {
     const tag = $("copied");
-    copyText(summaryText(D, sel, prices, budget), () => { tag.hidden = false; setTimeout(() => { tag.hidden = true; }, 1800); });
+    copyText(summaryText(D, sel, todos(), budget), () => { tag.hidden = false; setTimeout(() => { tag.hidden = true; }, 1800); });
   });
 
   openFromFlags();

@@ -10,7 +10,8 @@ Orden sugerido; el dueño del proyecto decide la prioridad.
 - [x] Prueba de humo en cada cambio (`tests/smoke.js`).
 
 ## Datos y precios
-- [ ] Precios desde `data/precios.csv` en COP, editados por el dueño; la app solo los muestra.
+- [x] Precios desde `data/precios.csv` en COP, editados por el dueño; la app solo los muestra.
+- [ ] Llenar los precios de `data/precios.csv`.
 - [ ] Compartir una configuración: enlace con la configuración en la URL, botón Compartir del celular y lista para imprimir o PDF.
 - [ ] Exportar e importar la configuración y los precios en JSON, para usarla en otro dispositivo.
 - [ ] Aviso visible de "datos al día de" con la fecha de revisión del catálogo.

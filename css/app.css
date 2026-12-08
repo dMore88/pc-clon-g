@@ -73,6 +73,7 @@
 .pn.empty{color:var(--muted);font-weight:500}
 .pp{display:flex;align-items:center;gap:2px;font-family:var(--mono);font-size:.78rem;color:var(--muted);white-space:nowrap}
 .pp .cur{color:var(--ink)}
+.pp.fijo{color:var(--ink);font-weight:500}
 .pp:has(input:placeholder-shown) .cur{display:none}
 .pp input{font:500 .78rem var(--mono);width:96px;text-align:right;border:0;border-bottom:1px dotted var(--line2);background:none;color:var(--ink);padding:1px 0;font-variant-numeric:tabular-nums}
 .pp input::placeholder{color:var(--muted)}

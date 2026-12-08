@@ -69,7 +69,29 @@ await page.click('.pitem[data-k="cpu"] .phead .pn');
 const abierto2 = await page.evaluate(() => document.querySelector('.pitem[data-k="cpu"]').classList.contains('open'));
 check(abierto !== abierto2, 'hacer clic en la pieza abre o cierra el desplegable');
 
-// 5. Sin errores de consola
+// 5. Precio fijo desde precios.csv (lista de prueba servida solo a esta página)
+const pagina2 = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+pagina2.on('pageerror', e => errores.push('pageerror: ' + e.message));
+await pagina2.route('**/data/precios.csv', r => r.fulfill({ contentType: 'text/csv',
+  body: 'id,categoria,nombre,busqueda,precio_cop,fecha\nr5600g,Procesador,Ryzen 5 5600G,x,"1.000",\n' }));
+await pagina2.goto(URL, { waitUntil: 'load' });
+await pagina2.evaluate(() => localStorage.clear());
+await pagina2.reload({ waitUntil: 'load' });
+await pagina2.waitForSelector('html[data-listo]');
+await pagina2.click('#presetbtn');
+await pagina2.click('#presetmenu .mi[data-p="0"]');
+const fijo = await pagina2.evaluate(() => ({
+  txt: document.querySelector('.pitem[data-k="cpu"] .pp.fijo')?.textContent,
+  campo: !!document.querySelector('.pitem[data-k="cpu"] input[data-price]'),
+  otro: !!document.querySelector('.pitem[data-k="board"] input[data-price]'),
+  total: document.getElementById('total').textContent,
+}));
+check(fijo.txt === '$1.000' && !fijo.campo, 'el precio de precios.csv se muestra fijo, sin campo para escribir');
+check(fijo.otro, 'las piezas sin precio en el CSV siguen con campo para escribir');
+check(fijo.total === '$1.000', 'el total suma el precio de precios.csv');
+await pagina2.close();
+
+// 6. Sin errores de consola
 check(errores.length === 0, 'sin errores en consola' + (errores.length ? ': ' + errores.join(' | ') : ''));
 
 await browser.close();

@@ -90,3 +90,27 @@ test("datos: ids únicos, términos de búsqueda en texto y escala 0-100", () =>
   }
   for (const p of D.PRESETS) for (const c of D.CATS) assert.ok(ids.has(p.s[c.k]), p.n + " usa una pieza que no existe: " + p.s[c.k]);
 });
+
+/* ============ precios.csv ============ */
+import { leerCSV, preciosDesdeCSV, escribirCSV } from "../js/precios.js";
+
+test("CSV: comillas, comas dentro del nombre y precios con o sin puntos", () => {
+  assert.deepEqual(leerCSV('a,"b, c","d ""e"""\r\n1,2,3\n'), [["a", "b, c", 'd "e"'], ["1", "2", "3"]]);
+  const csv = "id,categoria,nombre,busqueda,precio_cop,fecha\n" +
+    'r5600,Procesador,"Ryzen 5, 5600",x,1.250.000,2026-12\nb550m,Placa,B550M,x,480000,\nd4_16,Memoria,16GB,x,,\n';
+  assert.deepEqual(preciosDesdeCSV(csv), { r5600: 1250000, b550m: 480000 });
+});
+
+test("CSV: escribir y volver a leer da lo mismo", () => {
+  const filas = [{ id: "igpu", categoria: "Gráfica", nombre: "Ninguna, usar la integrada", busqueda: "", precio_cop: "", fecha: "" }];
+  assert.equal(preciosDesdeCSV(escribirCSV(filas)).igpu, undefined);
+  assert.deepEqual(leerCSV(escribirCSV(filas))[1], ["igpu", "Gráfica", "Ninguna, usar la integrada", "", "", ""]);
+});
+
+test("data/precios.csv tiene cada pieza que se compra, sin ids de más", () => {
+  const filas = leerCSV(readFileSync(new URL("../data/precios.csv", import.meta.url), "utf8"));
+  assert.deepEqual(filas[0], ["id", "categoria", "nombre", "busqueda", "precio_cop", "fecha"]);
+  const enCSV = filas.slice(1).map((f) => f[0]).sort();
+  const compra = D.CATS.flatMap((c) => c.piezas.filter((o) => o.te).map((o) => o.id)).sort();
+  assert.deepEqual(enCSV, compra, "corre npm run plantilla para ponerlo al día");
+});
