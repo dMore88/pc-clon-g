@@ -1,0 +1,25 @@
+/* Tokens de diseño. Todo color, tipografía, radio y sombra sale de aquí.
+   Un tema nuevo (por ejemplo PS1) solo redefine estas variables. */
+:root{
+  /* superficies y tinta */
+  --bg:#f1efe8;--surface:#fffefa;--surface2:#f6f3eb;
+  --ink:#1a212b;--muted:#5b6673;--line:#dad6ca;--line2:#c0baa9;
+  /* acento único */
+  --accent:#27418f;--accent-soft:#e4e9f7;--on-accent:#fff;
+  /* estado */
+  --ok:#2c7a4c;--ok-soft:#e3f1e7;--warn:#9d6a05;--warn-soft:#f8eed6;--bad:#ab3225;--bad-soft:#f8e4e1;
+  /* tipografías */
+  --display:"Archivo",system-ui,sans-serif;--body:"Public Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;
+  /* radios (de menor a mayor) */
+  --r-1:4px;--r-2:5px;--r-3:6px;--r-4:7px;--r-5:9px;--r-6:10px;--r-7:11px;--r-8:13px;--r-pill:999px;
+  /* sombra de menús */
+  --sh:0 10px 30px rgba(26,33,43,.13);
+  /* piezas del diagrama: cara superior, izquierda, derecha */
+  --pcb-1:#2f8259;--pcb-2:#20674a;--pcb-3:#17503a;
+  --metal-1:#bcc3cc;--metal-2:#9aa3ae;--metal-3:#7c8690;
+  --dark-1:#3d4653;--dark-2:#2d3540;--dark-3:#222932;
+  --gold-1:#c7a24a;--gold-2:#a8853a;--gold-3:#87692c;
+  --fin:#6f7984;--fan:#1a2029;--fan-hub:#4a545f;--psu-fan:#78818c;--psu-hub:#aeb6c0;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#12171e;--surface:#1b212a;--surface2:#232a34;--ink:#e8eaee;--muted:#9aa4b2;--line:#303947;--line2:#434e5e;--accent:#8ea7ff;--accent-soft:#242f4c;--ok:#5cbf84;--ok-soft:#1b3326;--warn:#dda53f;--warn-soft:#352a12;--bad:#ef8278;--bad-soft:#3a201d;--sh:0 10px 30px rgba(0,0,0,.45)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#12171e;--surface:#1b212a;--surface2:#232a34;--ink:#e8eaee;--muted:#9aa4b2;--line:#303947;--line2:#434e5e;--accent:#8ea7ff;--accent-soft:#242f4c;--ok:#5cbf84;--ok-soft:#1b3326;--warn:#dda53f;--warn-soft:#352a12;--bad:#ef8278;--bad-soft:#3a201d;--sh:0 10px 30px rgba(0,0,0,.45)}

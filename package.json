@@ -1,0 +1,14 @@
+{
+  "name": "pc-clon-g",
+  "private": true,
+  "type": "module",
+  "description": "Configurador de un PC económico que hace de consola en el TV",
+  "scripts": {
+    "start": "node scripts/servidor.js",
+    "test": "node --test tests/*.test.js",
+    "smoke": "node tests/smoke.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
+  }
+}

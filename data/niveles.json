@@ -1,0 +1,72 @@
+[
+  {
+    "s": "Clásicos",
+    "g": "Emulación",
+    "ex": "NES, SNES, Mega Drive, PS1, N64 y PSP",
+    "need": {
+      "cpu": 30,
+      "gpu": 5,
+      "ram": 8
+    },
+    "why": "Consolas de 8, 16 y 32 bits: casi cualquier procesador moderno las mueve."
+  },
+  {
+    "s": "Era PS2",
+    "g": "Emulación",
+    "ex": "PS2, GameCube, Wii y Xbox original",
+    "need": {
+      "cpu": 52,
+      "gpu": 15,
+      "ram": 8
+    },
+    "why": "Piden poca gráfica; lo que decide es el procesador.",
+    "marca": "cpu"
+  },
+  {
+    "s": "HD exigente",
+    "g": "Emulación",
+    "ex": "PS3 en nivel recomendado",
+    "need": {
+      "cpu": 62,
+      "gpu": 40,
+      "ram": 16
+    },
+    "why": "El nivel recomendado oficial pide un Ryzen 5 5600, una RTX 2060 o RX 5600 XT y 16GB. Los juegos livianos corren con menos.",
+    "marca": "cpu"
+  },
+  {
+    "s": "Ligeros",
+    "g": "Juegos de PC",
+    "ex": "Indies, 2D y juegos con mods en ajustes bajos",
+    "need": {
+      "cpu": 50,
+      "gpu": 14,
+      "ram": 16
+    },
+    "why": "Corren sin tarjeta de video dedicada si la integrada es decente."
+  },
+  {
+    "s": "Medios",
+    "g": "Juegos de PC",
+    "ex": "Juegos con mods en ajustes recomendados y modernos a 1080p medio",
+    "need": {
+      "cpu": 60,
+      "gpu": 42,
+      "ram": 16
+    },
+    "why": "Un mod de fútbol exigente pide un procesador tipo Ryzen 7 3700X y una gráfica tipo GTX 980; 1080p medio pide un poco más de gráfica.",
+    "marca": "gpu"
+  },
+  {
+    "s": "Nivel consola",
+    "g": "Juegos de PC",
+    "ex": "Lo que mueve una consola actual de gama de entrada",
+    "need": {
+      "cpu": 62,
+      "gpu": 50,
+      "ram": 16
+    },
+    "why": "Una fuente ubica la Series S cerca de una RX 6600; otra, de una GTX 1650 Super.",
+    "marca": "gpu"
+  }
+]

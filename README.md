@@ -2,9 +2,9 @@
 
 App personal para configurar un PC de bajo costo que hace de consola en el TV: eliges placa, procesador, memoria, gráfica, disco, caja, fuente y disipador, ves si encajan, qué tan lejos llega (emulación y juegos de PC) y llevas la cuenta del presupuesto en COP.
 
-## Cómo se usa
+Publicada en **https://dmore88.github.io/pc-clon-g/** (se actualiza sola con cada push a `main`).
 
-Abre `index.html` en el navegador. No necesita servidor ni instalación.
+## Cómo se usa
 
 - Elige un preset o arma pieza por pieza desde la barra superior.
 - El diagrama isométrico se va llenando; los medidores y los chips de nivel muestran hasta dónde llega.
@@ -13,28 +13,51 @@ Abre `index.html` en el navegador. No necesita servidor ni instalación.
 
 Los precios se guardan solo en el navegador donde los escribes.
 
-## Contenido
+## Abrirla en tu PC
+
+La app carga sus datos desde `data/`, así que no funciona con doble clic sobre `index.html`. Hay que abrirla con un servidor local:
+
+```bash
+npm start
+```
+
+y entrar a http://localhost:8080. (Sin Node: `python3 -m http.server 8080`.)
+
+## Estructura
 
 | Ruta | Qué es |
 |---|---|
-| `index.html` | La app (HTML, CSS y JS en línea). |
-| `CLAUDE.md` | Contexto y decisiones para Claude Code. |
-| `PROMPT_INICIAL.md` | Prompt para arrancar la primera sesión. |
-| `ROADMAP.md` | Pendientes y ideas. |
-| `docs/guia-pc.md` | Por qué un PC armado frente a mini PC o tablet. |
-| `docs/figma.md` | Referencia de diseño. |
-| `docs/decisiones.md` | Bitácora de decisiones. |
-| `tests/smoke.js` | Prueba de humo con Playwright. |
+| `index.html` | Estructura de la página. |
+| `css/tokens.css` | Colores, tipografías, radios y sombras. Un tema nuevo solo cambia este archivo. |
+| `css/base.css` | Reglas generales. |
+| `css/componentes.css` | Botones, menús, chips, medidores, avisos. |
+| `css/app.css` | Distribución de la página y el diagrama. |
+| `js/app.js` | Interfaz: estado, eventos y pintado. |
+| `js/reglas.js` | Compatibilidad, recomendaciones, puntajes y niveles (funciones puras). |
+| `js/rig.js` | Diagrama isométrico. |
+| `js/datos.js`, `js/formato.js` | Carga de datos y formato COP. |
+| `data/catalogo.json` | Piezas por categoría, con sus etiquetas de Alcance (`tags`). |
+| `data/niveles.json` | Niveles y umbrales. `marca` pone la rayita del nivel en el medidor. |
+| `data/presets.json` | Atajos que llenan las 8 piezas. |
+| `data/juegos.json` | Lista de "Qué podrías correr". |
+| `tests/` | Pruebas de reglas (`npm test`) y prueba de humo en navegador (`npm run smoke`). |
+| `scripts/servidor.js` | Servidor local sin dependencias. |
+| `CLAUDE.md`, `ROADMAP.md`, `docs/` | Contexto, pendientes, guía y decisiones. |
+
+## Actualizar el catálogo
+
+Edita los JSON de `data/` y corre `npm test`: revisa que los ids no se repitan, que los presets usen piezas que existen y que la escala esté entre 0 y 100. Luego haz push.
 
 ## Pruebas
 
 ```bash
-npm install --no-save playwright
+npm install
 npx playwright install chromium
-node tests/smoke.js
+npm test
+npm run smoke
 ```
 
-La prueba abre `index.html`, recorre los presets, revisa el estado esperado de cada nivel, una combinación incompatible y que no haya errores en consola.
+`npm test` revisa las reglas y los datos sin navegador. `npm run smoke` abre la app, recorre los presets, revisa el estado esperado de cada nivel, una combinación incompatible y que no haya errores en consola.
 
 ## Datos al día de
 

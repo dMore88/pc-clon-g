@@ -1,0 +1,58 @@
+[
+  {
+    "n": "Clásicos",
+    "d": "Consolas de 8, 16 y 32 bits. Lo más barato.",
+    "s": {
+      "board": "b550m",
+      "cpu": "r5600g",
+      "ram": "d4_16",
+      "gpu": "igpu",
+      "ssd": "nvme500",
+      "case": "matxc",
+      "psu": "w550",
+      "cool": "stock"
+    }
+  },
+  {
+    "n": "Era PS2",
+    "d": "PS2, GameCube y Wii, más juegos de PC ligeros.",
+    "s": {
+      "board": "b550m",
+      "cpu": "r5600",
+      "ram": "d4_16",
+      "gpu": "gtx1650",
+      "ssd": "nvme500",
+      "case": "matxc",
+      "psu": "w550",
+      "cool": "stock"
+    }
+  },
+  {
+    "n": "HD exigente",
+    "d": "Emulación de PS3 y juegos de PC de nivel medio.",
+    "s": {
+      "board": "b550m",
+      "cpu": "r5600",
+      "ram": "d4_16",
+      "gpu": "rtx3050",
+      "ssd": "nvme1t",
+      "case": "matxc",
+      "psu": "w550",
+      "cool": "stock"
+    }
+  },
+  {
+    "n": "Nivel consola",
+    "d": "Reemplazar una consola actual de gama de entrada.",
+    "s": {
+      "board": "b550m",
+      "cpu": "r5700x",
+      "ram": "d4_16",
+      "gpu": "rx6600",
+      "ssd": "nvme1t",
+      "case": "matxt",
+      "psu": "w650",
+      "cool": "tower"
+    }
+  }
+]

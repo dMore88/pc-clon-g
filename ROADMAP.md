@@ -3,13 +3,15 @@
 Orden sugerido; el dueño del proyecto decide la prioridad.
 
 ## Base técnica
-- [ ] Decidir stack y estructura (ver `PROMPT_INICIAL.md`).
-- [ ] Separar estilos, lógica y catálogo sin cambiar comportamiento.
-- [ ] Catálogo, `TAGS`, `LEVELS` y `PRESETS` como datos aparte.
-- [ ] Publicar en GitHub Pages.
-- [ ] Prueba de humo en cada cambio (`tests/smoke.js`).
+- [x] Decidir stack y estructura (ver `PROMPT_INICIAL.md`).
+- [x] Separar estilos, lógica y catálogo sin cambiar comportamiento.
+- [x] Catálogo, `TAGS`, `LEVELS` y `PRESETS` como datos aparte.
+- [x] Publicar en GitHub Pages.
+- [x] Prueba de humo en cada cambio (`tests/smoke.js`).
 
 ## Datos y precios
+- [ ] Precios desde `data/precios.csv` en COP, editados por el dueño; la app solo los muestra.
+- [ ] Compartir una configuración: enlace con la configuración en la URL, botón Compartir del celular y lista para imprimir o PDF.
 - [ ] Exportar e importar la configuración y los precios en JSON, para usarla en otro dispositivo.
 - [ ] Aviso visible de "datos al día de" con la fecha de revisión del catálogo.
 - [ ] Revisar el catálogo: RAM y SSD cambian de precio y disponibilidad con frecuencia.
@@ -20,6 +22,10 @@ Orden sugerido; el dueño del proyecto decide la prioridad.
 - [ ] Recuperar un preset "sin tarjeta de video" (Ryzen 7 8700G con DDR5) si se quiere un atajo aparte.
 - [ ] Historial de versiones de una configuración (comparar dos armados).
 - [ ] Vista para imprimir o compartir la lista de compra.
+
+## Interfaz
+- [ ] Tema visual PS1 sobre los tokens de `css/tokens.css`.
+- [ ] Escala 0-100 anclada a un benchmark público citado (propuesta, sin decidir).
 
 ## Ideas descartadas por ahora
 - Columna de precio usado.

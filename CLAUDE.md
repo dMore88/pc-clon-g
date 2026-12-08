@@ -2,7 +2,7 @@
 
 App personal para configurar un PC de bajo costo que hará de "consola" conectada al TV. El dueño del proyecto lo arma él mismo (DIY) y lo irá mejorando pieza por pieza. La app lo ayuda a elegir piezas, ver si encajan, estimar qué tan lejos llega y llevar la cuenta del presupuesto.
 
-Estado actual: un único `index.html` autocontenido (HTML, CSS y JS en línea, sin build, sin dependencias salvo Google Fonts). Es el prototipo aprobado; nació como un artefacto de Claude y se llevó a este repo.
+Estado actual: HTML, CSS y JS puros divididos en archivos, sin build ni framework (stack decidido en diciembre de 2026, ver `docs/decisiones.md`). Sistema propio de tokens (`css/tokens.css`) y componentes (`css/componentes.css`). Datos en `data/*.json`. Publicada en GitHub Pages desde `main`: https://dmore88.github.io/pc-clon-g/ (repo `dMore88/pc-clon-g`). Necesita servidor local para abrirse (`npm start`).
 
 ## Usuario y contexto
 
@@ -22,9 +22,9 @@ Estado actual: un único `index.html` autocontenido (HTML, CSS y JS en línea, s
 - Sin indicador de "nivel" dentro de la tarjeta de configuración: los chips de nivel bajo el diagrama ya lo dicen.
 - Pocos puntos de color: selectores y menús sin puntos; el punto de estado vive solo junto al nombre de cada pieza en la configuración. En los menús las piezas problemáticas dicen "No compatible" o "Con reservas" en texto.
 
-## Modelo de datos (hoy dentro de `index.html`)
+## Modelo de datos (`data/`)
 
-Catálogo en arreglos: `BOARDS`, `CPUS`, `RAMS`, `GPUS`, `SSDS`, `CASES`, `PSUS`, `COOLS`. Cada opción lleva `id`, `n` (nombre), `mini` (descripción corta del menú), `sp` (ficha técnica), `pw` (etiqueta de potencia), `te` (término de búsqueda en inglés; vacío = no se compra) y campos propios según la categoría (socket, tipo de RAM, factor de forma, `cpu` y `gpu` en escala 0-100, vatios, largos, etc.). `TAGS` guarda las etiquetas cortas de "Alcance" por `id`.
+`catalogo.json` tiene `categorias` (board, cpu, ram, gpu, ssd, case, psu, cool), cada una con sus `piezas`. Cada pieza lleva `id`, `n` (nombre), `mini` (descripción corta del menú), `sp` (ficha técnica), `pw` (etiqueta de potencia), `te` (término de búsqueda en inglés; vacío = no se compra), `tags` (etiquetas cortas de "Alcance") y campos propios según la categoría (socket, tipo de RAM, factor de forma, `cpu` y `gpu` en escala 0-100, vatios, largos, etc.). `niveles.json` guarda los niveles y umbrales (`marca` = en qué medidor se dibuja su rayita), `presets.json` los atajos y `juegos.json` la lista "Qué podrías correr". Las reglas que usan esos campos viven en `js/reglas.js`.
 
 Escala 0-100: es **estimación propia** para ordenar piezas entre sí, no mediciones. Debe decirse en la interfaz (ya lo dice). La gráfica integrada de un procesador usa su campo `ig` como puntaje de gráfica cuando la gráfica elegida es "Ninguna, usar la integrada".
 
@@ -43,7 +43,7 @@ Estado de un nivel: **Cumple** si todo llega al umbral, **Justo** si está entre
 
 ## Presets (atajos que llenan las 8 piezas)
 
-Ninguno, Clásicos, Era PS2, HD exigente, Nivel consola. El selector muestra "Personalizado" cuando las piezas no coinciden con ninguno. Resultado esperado de los chips por preset en `tests/smoke.js`.
+Ninguno, Clásicos, Era PS2, HD exigente, Nivel consola. El selector muestra "Personalizado" cuando las piezas no coinciden con ninguno. Resultado esperado de los chips por preset en `tests/smoke.js` y `tests/reglas.test.js`.
 
 ## Reglas de compatibilidad que la app ya valida
 
@@ -56,7 +56,8 @@ Referencia en Figma, ver `docs/figma.md`. Estilo: tarjetas claras sobre fondo be
 ## Cómo trabajar aquí
 
 - Antes de cambiar el stack o la estructura, proponer opciones y esperar su visto bueno (ver `PROMPT_INICIAL.md`).
-- Cambios de comportamiento: correr `tests/smoke.js` antes y después.
+- Cambios de comportamiento: correr `npm test` y `npm run smoke` antes y después.
+- Colores, tipografías, radios y sombras solo como variables de `css/tokens.css`; los componentes no llevan valores sueltos.
 - Los datos del catálogo caducan (RAM y SSD están caros en 2026 por la demanda de IA). Si se agregan piezas, mantener `te` en inglés y la escala 0-100 coherente con las vecinas.
 - No inventar precios. Los precios los escribe el usuario.
 - Texto de interfaz en español, sin anglicismos innecesarios.

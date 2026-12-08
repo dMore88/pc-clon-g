@@ -14,4 +14,9 @@ Orden cronológico, diciembre de 2026.
 - **Chips de nivel como resultado**, sin pedir clic para ver detalle: la descripción va en un botón aparte.
 - **Sin indicador de nivel en la tarjeta de configuración:** sería redundante con los chips.
 - **Escala 0-100 propia:** ordena piezas entre sí; los umbrales de cada nivel salen de requisitos publicados. No son mediciones.
-- **Stack:** pendiente. El prototipo es un solo HTML; se decide con Claude Code en la primera sesión.
+- **Stack:** HTML, CSS y JS puros divididos en archivos, sin build ni framework. Se descartó React + shadcn/ui: para una app pequeña, un sistema propio de tokens y componentes basta y el tema PS1 se hará cambiando tokens.
+- **Datos aparte:** catálogo, niveles, presets y juegos en `data/*.json`, versionados en el repo. Las etiquetas de Alcance viven dentro de cada pieza (`tags`).
+- **Publicación:** repo público `dMore88/pc-clon-g` con GitHub Pages desde `main`.
+- **Precios:** en COP directo, en un CSV del repo que la app solo lee (pendiente). Sin API de precios: no hay una pública y gratis para Amazon.
+- **Compartir:** enlace con la configuración en la URL, Compartir del celular y vista para imprimir (pendiente).
+- **Rediseño:** look and feel PS1, al final, como tema.

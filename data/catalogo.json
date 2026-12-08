@@ -1,0 +1,844 @@
+{
+  "revisado": "2026-12",
+  "categorias": [
+    {
+      "k": "board",
+      "t": "Placa",
+      "piezas": [
+        {
+          "id": "b450m",
+          "n": "B450M micro-ATX",
+          "socket": "AM4",
+          "ram": "DDR4",
+          "ff": "mATX",
+          "slots": 4,
+          "bios": 1,
+          "pw": "Básica",
+          "mini": "AM4 · DDR4 · la más barata; casi siempre pide BIOS nuevo",
+          "sp": "AM4 · DDR4 · micro-ATX · 4 ranuras · PCIe 3.0",
+          "re": "Llega hasta <b>Ryzen 7 5800X</b>, pero casi siempre pide actualizar el BIOS primero.",
+          "te": "B450M micro ATX AM4 motherboard",
+          "tags": [
+            "Hasta Ryzen 7 5800X",
+            "Casi siempre pide BIOS nuevo"
+          ]
+        },
+        {
+          "id": "b550m",
+          "n": "B550M micro-ATX",
+          "socket": "AM4",
+          "ram": "DDR4",
+          "ff": "mATX",
+          "slots": 4,
+          "bios": 0,
+          "pw": "Media",
+          "mini": "AM4 · DDR4 · acepta Ryzen 5000 sin tocar nada",
+          "sp": "AM4 · DDR4 · micro-ATX · 4 ranuras · PCIe 4.0",
+          "re": "Llega hasta <b>Ryzen 7 5800X</b> sin tocar el BIOS. Fin de la línea AM4: no acepta Ryzen 7000 ni DDR5.",
+          "te": "B550M micro ATX AM4 motherboard",
+          "tags": [
+            "Hasta Ryzen 7 5800X",
+            "PCIe 4.0",
+            "Fin de la línea AM4"
+          ]
+        },
+        {
+          "id": "b550itx",
+          "n": "B550 mini-ITX",
+          "socket": "AM4",
+          "ram": "DDR4",
+          "ff": "ITX",
+          "slots": 2,
+          "bios": 0,
+          "pw": "Media",
+          "mini": "AM4 · DDR4 · tamaño consola; solo 2 ranuras de RAM",
+          "sp": "AM4 · DDR4 · mini-ITX · 2 ranuras · PCIe 4.0",
+          "re": "La opción más parecida a una consola por tamaño. Con 2 ranuras, el tope práctico son 32GB.",
+          "te": "B550 mini ITX AM4 motherboard",
+          "tags": [
+            "Tamaño consola",
+            "Tope práctico 32GB"
+          ]
+        },
+        {
+          "id": "a620m",
+          "n": "A620M micro-ATX",
+          "socket": "AM5",
+          "ram": "DDR5",
+          "ff": "mATX",
+          "slots": 2,
+          "bios": 0,
+          "pw": "Media",
+          "mini": "AM5 · DDR5 · entrada a la plataforma nueva",
+          "sp": "AM5 · DDR5 · micro-ATX · 2 ranuras · PCIe 4.0",
+          "re": "Entrada a AM5. Acepta Ryzen 7000, 8000 y 9000, así que el camino de mejora es largo.",
+          "te": "A620M micro ATX AM5 motherboard",
+          "tags": [
+            "Ryzen 7000 a 9000",
+            "Solo 2 ranuras de RAM"
+          ]
+        },
+        {
+          "id": "b650m",
+          "n": "B650M micro-ATX",
+          "socket": "AM5",
+          "ram": "DDR5",
+          "ff": "mATX",
+          "slots": 4,
+          "bios": 0,
+          "pw": "Alta",
+          "mini": "AM5 · DDR5 · la que más años dura",
+          "sp": "AM5 · DDR5 · micro-ATX · 4 ranuras · PCIe 4.0",
+          "re": "Acepta desde un Ryzen 5 7600 hasta los Ryzen 9000. Es la placa que dura más años.",
+          "te": "B650M micro ATX AM5 motherboard",
+          "tags": [
+            "Ryzen 5 7600 a Ryzen 9000",
+            "Mayor duración"
+          ]
+        },
+        {
+          "id": "b760d4",
+          "n": "B760M DDR4 micro-ATX",
+          "socket": "LGA1700",
+          "ram": "DDR4",
+          "ff": "mATX",
+          "slots": 4,
+          "bios": 0,
+          "pw": "Media",
+          "mini": "Intel · DDR4 · ahorra en memoria, socket descontinuado",
+          "sp": "LGA1700 · DDR4 · micro-ATX · 4 ranuras · PCIe 4.0",
+          "re": "Intel 12, 13 y 14 generación usando DDR4, que hoy cuesta menos que DDR5. Socket ya descontinuado.",
+          "te": "B760M DDR4 micro ATX LGA1700 motherboard",
+          "tags": [
+            "Intel 12 a 14 gen",
+            "Usa DDR4",
+            "Socket descontinuado"
+          ]
+        }
+      ]
+    },
+    {
+      "k": "cpu",
+      "t": "Procesador",
+      "piezas": [
+        {
+          "id": "r5500",
+          "n": "Ryzen 5 5500",
+          "socket": "AM4",
+          "cpu": 54,
+          "ig": 0,
+          "igN": "",
+          "tdp": 65,
+          "box": 1,
+          "pw": "Básica",
+          "mini": "6 núcleos · sin gráfica integrada · el más barato",
+          "sp": "6 núcleos / 12 hilos · 65W · trae ventilador",
+          "re": "Retro y PS2 sin problema. <b>No tiene gráfica integrada</b>: necesita tarjeta de video.",
+          "te": "AMD Ryzen 5 5500 processor",
+          "tags": [
+            "Retro y PS2",
+            "Sin integrada"
+          ]
+        },
+        {
+          "id": "r5600",
+          "n": "Ryzen 5 5600",
+          "socket": "AM4",
+          "cpu": 62,
+          "ig": 0,
+          "igN": "",
+          "tdp": 65,
+          "box": 1,
+          "pw": "Media",
+          "mini": "6 núcleos · sin integrada · nivel recomendado de RPCS3",
+          "sp": "6 núcleos / 12 hilos · 65W · trae ventilador",
+          "re": "Es el procesador que RPCS3 pone en su <b>nivel recomendado</b> para PS3. Sin gráfica integrada.",
+          "te": "AMD Ryzen 5 5600 processor",
+          "tags": [
+            "Nivel recomendado de PS3",
+            "Sin integrada"
+          ]
+        },
+        {
+          "id": "r5600g",
+          "n": "Ryzen 5 5600G",
+          "socket": "AM4",
+          "cpu": 58,
+          "ig": 12,
+          "igN": "Vega 7",
+          "tdp": 65,
+          "box": 1,
+          "pw": "Media",
+          "mini": "6 núcleos · Vega 7 · arranca sin tarjeta de video",
+          "sp": "6 núcleos / 12 hilos · Vega 7 integrada · 65W · trae ventilador",
+          "re": "Arranca sin tarjeta de video. La Vega 7 da para <b>retro, PS2, GameCube y Wii</b>, y poco más.",
+          "te": "AMD Ryzen 5 5600G processor",
+          "tags": [
+            "Retro, PS2, GameCube y Wii",
+            "Integrada Vega 7"
+          ]
+        },
+        {
+          "id": "r5700g",
+          "n": "Ryzen 7 5700G",
+          "socket": "AM4",
+          "cpu": 65,
+          "ig": 14,
+          "igN": "Vega 8",
+          "tdp": 65,
+          "box": 1,
+          "pw": "Media-alta",
+          "mini": "8 núcleos · Vega 8 · más músculo para PS3",
+          "sp": "8 núcleos / 16 hilos · Vega 8 integrada · 65W · trae ventilador",
+          "re": "Ocho núcleos ayudan en PS3. La integrada sigue siendo apenas para emulación y juegos livianos.",
+          "te": "AMD Ryzen 7 5700G processor",
+          "tags": [
+            "8 núcleos para PS3",
+            "Integrada básica"
+          ]
+        },
+        {
+          "id": "r5700x",
+          "n": "Ryzen 7 5700X",
+          "socket": "AM4",
+          "cpu": 70,
+          "ig": 0,
+          "igN": "",
+          "tdp": 65,
+          "box": 0,
+          "pw": "Alta",
+          "mini": "8 núcleos · sin integrada · sin ventilador incluido",
+          "sp": "8 núcleos / 16 hilos · 65W · <b>sin ventilador en la caja</b>",
+          "re": "Buen salto para PS3 sin subir el consumo. Hay que sumarle disipador y tarjeta de video.",
+          "te": "AMD Ryzen 7 5700X processor",
+          "tags": [
+            "Buen salto en PS3",
+            "Sin integrada",
+            "Sin disipador"
+          ]
+        },
+        {
+          "id": "r5800x",
+          "n": "Ryzen 7 5800X",
+          "socket": "AM4",
+          "cpu": 74,
+          "ig": 0,
+          "igN": "",
+          "tdp": 105,
+          "box": 0,
+          "pw": "Alta",
+          "mini": "8 núcleos · tope de AM4 · sin ventilador incluido",
+          "sp": "8 núcleos / 16 hilos · 105W · <b>sin ventilador en la caja</b>",
+          "re": "Tope de lo que acepta una placa AM4. Pide disipador aparte y una fuente con margen.",
+          "te": "AMD Ryzen 7 5800X processor",
+          "tags": [
+            "Tope de AM4",
+            "Pide fuente con margen"
+          ]
+        },
+        {
+          "id": "r7600",
+          "n": "Ryzen 5 7600",
+          "socket": "AM5",
+          "cpu": 78,
+          "ig": 5,
+          "igN": "Radeon 2 CU",
+          "tdp": 65,
+          "box": 1,
+          "pw": "Alta",
+          "mini": "6 núcleos · el más rápido por núcleo · integrada mínima",
+          "sp": "6 núcleos / 12 hilos · integrada mínima · 65W · trae ventilador",
+          "re": "El más rápido por núcleo de esta lista. Su integrada <b>solo da imagen</b>: casi exige tarjeta de video.",
+          "te": "AMD Ryzen 5 7600 processor",
+          "tags": [
+            "Rápido por núcleo",
+            "Su integrada solo da imagen"
+          ]
+        },
+        {
+          "id": "r8500g",
+          "n": "Ryzen 5 8500G",
+          "socket": "AM5",
+          "cpu": 60,
+          "ig": 16,
+          "igN": "Radeon 740M",
+          "tdp": 65,
+          "box": 1,
+          "pw": "Media",
+          "mini": "6 núcleos híbridos · Radeon 740M · entrada a AM5",
+          "sp": "6 núcleos híbridos · Radeon 740M · 65W · trae ventilador",
+          "re": "Integrada decente y precio bajo dentro de AM5. Núcleos híbridos: rinde menos que un 8600G emulando.",
+          "te": "AMD Ryzen 5 8500G processor",
+          "tags": [
+            "Radeon 740M",
+            "Núcleos híbridos"
+          ]
+        },
+        {
+          "id": "r8600g",
+          "n": "Ryzen 5 8600G",
+          "socket": "AM5",
+          "cpu": 72,
+          "ig": 22,
+          "igN": "Radeon 760M",
+          "tdp": 65,
+          "box": 1,
+          "pw": "Alta",
+          "pcie8": 1,
+          "mini": "6 núcleos · Radeon 760M · la mejor integrada por precio",
+          "sp": "6 núcleos / 12 hilos · Radeon 760M · 65W · trae ventilador",
+          "re": "La integrada más capaz a este precio: <b>1080p en ajustes medios</b> y un 72% más que la del 5600G.",
+          "te": "AMD Ryzen 5 8600G processor",
+          "tags": [
+            "1080p medio en integrada",
+            "Mejor integrada por precio"
+          ]
+        },
+        {
+          "id": "r8700g",
+          "n": "Ryzen 7 8700G",
+          "socket": "AM5",
+          "cpu": 76,
+          "ig": 25,
+          "igN": "Radeon 780M",
+          "tdp": 65,
+          "box": 1,
+          "pw": "Alta",
+          "pcie8": 1,
+          "mini": "8 núcleos · Radeon 780M · la integrada más fuerte",
+          "sp": "8 núcleos / 16 hilos · Radeon 780M · 65W · trae ventilador",
+          "re": "La integrada más fuerte que se compra suelta. Es lo más cerca de una <b>consola sin tarjeta de video</b>.",
+          "te": "AMD Ryzen 7 8700G processor",
+          "tags": [
+            "La integrada más fuerte",
+            "Sin tarjeta de video"
+          ]
+        },
+        {
+          "id": "i12400f",
+          "n": "Core i5-12400F",
+          "socket": "LGA1700",
+          "cpu": 60,
+          "ig": 0,
+          "igN": "",
+          "tdp": 65,
+          "box": 1,
+          "pw": "Media",
+          "mini": "6 núcleos · barato · la F es sin integrada",
+          "sp": "6 núcleos / 12 hilos · 65W · trae ventilador",
+          "re": "Barato y suficiente para PS2 y PS3 liviano. La <b>F</b> significa sin gráfica integrada.",
+          "te": "Intel Core i5-12400F processor",
+          "tags": [
+            "PS2 y PS3 liviano",
+            "Sin integrada"
+          ]
+        },
+        {
+          "id": "i13400",
+          "n": "Core i5-13400",
+          "socket": "LGA1700",
+          "cpu": 68,
+          "ig": 4,
+          "igN": "UHD 730",
+          "tdp": 65,
+          "box": 1,
+          "pw": "Media-alta",
+          "mini": "10 núcleos · la UHD 730 solo da imagen",
+          "sp": "10 núcleos / 16 hilos · UHD 730 · 65W · trae ventilador",
+          "re": "Diez núcleos para emulación. La UHD 730 <b>solo da imagen</b>; no sirve para jugar.",
+          "te": "Intel Core i5-13400 processor",
+          "tags": [
+            "10 núcleos",
+            "Su integrada solo da imagen"
+          ]
+        }
+      ]
+    },
+    {
+      "k": "ram",
+      "t": "Memoria",
+      "piezas": [
+        {
+          "id": "d4_8",
+          "n": "8GB DDR4 3200 (1x8)",
+          "type": "DDR4",
+          "gb": 8,
+          "st": 1,
+          "pw": "Baja",
+          "mini": "1 módulo · canal simple · lo mínimo",
+          "sp": "1 módulo · canal simple",
+          "re": "Lo mínimo. En canal simple la gráfica integrada pierde bastante.",
+          "te": "8GB DDR4 3200 desktop memory",
+          "tags": [
+            "Lo mínimo",
+            "Canal simple"
+          ]
+        },
+        {
+          "id": "d4_16",
+          "n": "16GB DDR4 3200 (2x8)",
+          "type": "DDR4",
+          "gb": 16,
+          "st": 2,
+          "pw": "Media",
+          "mini": "2 módulos · doble canal · el punto justo",
+          "sp": "2 módulos · doble canal",
+          "re": "El punto justo: es lo que piden RPCS3 y Football Life, y el <b>doble canal</b> ayuda a la integrada.",
+          "te": "16GB DDR4 3200 desktop memory kit 2x8GB",
+          "tags": [
+            "El punto justo",
+            "Doble canal"
+          ]
+        },
+        {
+          "id": "d4_32",
+          "n": "32GB DDR4 3200 (2x16)",
+          "type": "DDR4",
+          "gb": 32,
+          "st": 2,
+          "pw": "Alta",
+          "mini": "2 módulos · más de lo necesario para emular",
+          "sp": "2 módulos · doble canal",
+          "re": "Más de lo necesario para emular. Útil si dejas muchas cosas abiertas al tiempo.",
+          "te": "32GB DDR4 3200 desktop memory kit 2x16GB",
+          "tags": [
+            "Más de lo necesario",
+            "Varias apps abiertas"
+          ]
+        },
+        {
+          "id": "d5_16",
+          "n": "16GB DDR5 5600 (2x8)",
+          "type": "DDR5",
+          "gb": 16,
+          "st": 2,
+          "pw": "Media-alta",
+          "mini": "2 módulos · obligatoria en AM5 · cara hoy",
+          "sp": "2 módulos · doble canal",
+          "re": "Obligatoria en AM5. Hoy es la pieza más castigada por la escasez de memoria.",
+          "te": "16GB DDR5 5600 desktop memory kit 2x8GB",
+          "tags": [
+            "Obligatoria en AM5",
+            "Cara hoy"
+          ]
+        },
+        {
+          "id": "d5_32",
+          "n": "32GB DDR5 6000 (2x16)",
+          "type": "DDR5",
+          "gb": 32,
+          "st": 2,
+          "pw": "Alta",
+          "mini": "2 módulos · lo mejor para una integrada Radeon",
+          "sp": "2 módulos · doble canal",
+          "re": "Lo mejor para una integrada Radeon 760M o 780M, y lo más caro de esta lista.",
+          "te": "32GB DDR5 6000 desktop memory kit 2x16GB",
+          "tags": [
+            "Ideal para integrada Radeon",
+            "Lo más caro"
+          ]
+        }
+      ]
+    },
+    {
+      "k": "gpu",
+      "t": "Gráfica",
+      "piezas": [
+        {
+          "id": "igpu",
+          "n": "Ninguna, usar la integrada",
+          "gpu": -1,
+          "w": 0,
+          "psu": 350,
+          "len": 0,
+          "pw": "La del procesador",
+          "mini": "Sin tarjeta · la ranura PCIe queda libre para después",
+          "sp": "Deja la ranura PCIe libre",
+          "re": "Lo más barato hoy. La ranura queda lista para añadir tarjeta <b>cuando quieras</b>.",
+          "te": "",
+          "tags": [
+            "Lo más barato",
+            "Ranura libre para después"
+          ]
+        },
+        {
+          "id": "gtx1650",
+          "n": "GTX 1650 4GB",
+          "gpu": 28,
+          "w": 75,
+          "psu": 450,
+          "len": 230,
+          "pw": "Baja",
+          "mini": "4GB · 75W · primer salto sobre la integrada",
+          "sp": "4GB · 75W · fuente 450W · sin conector extra",
+          "re": "Salto real sobre cualquier integrada. Con 4GB ya limita en juegos nuevos.",
+          "te": "GTX 1650 4GB graphics card",
+          "tags": [
+            "Salto sobre la integrada",
+            "4GB se queda corto"
+          ]
+        },
+        {
+          "id": "rx580",
+          "n": "RX 580 8GB (usada)",
+          "gpu": 36,
+          "w": 185,
+          "psu": 550,
+          "len": 240,
+          "pw": "Media",
+          "mini": "8GB · usada · el nivel GTX 980 más barato",
+          "sp": "8GB · 185W · fuente 550W",
+          "re": "La más barata que alcanza el nivel <b>GTX 980</b> que pide Football Life. Consume y calienta.",
+          "te": "RX 580 8GB graphics card",
+          "tags": [
+            "Nivel GTX 980",
+            "Usada",
+            "Consume y calienta"
+          ]
+        },
+        {
+          "id": "rtx3050",
+          "n": "RTX 3050 8GB",
+          "gpu": 42,
+          "w": 130,
+          "psu": 550,
+          "len": 230,
+          "pw": "Media",
+          "mini": "8GB · nueva y fría · 1080p bajo a medio",
+          "sp": "8GB · 130W · fuente 550W",
+          "re": "Nueva, fría y con 8GB. Juegos modernos en 1080p bajo a medio.",
+          "te": "RTX 3050 8GB graphics card",
+          "tags": [
+            "1080p bajo a medio",
+            "Nueva y fría"
+          ]
+        },
+        {
+          "id": "rx6600",
+          "n": "RX 6600 8GB",
+          "gpu": 52,
+          "w": 132,
+          "psu": 550,
+          "len": 220,
+          "pw": "Media-alta",
+          "mini": "8GB · nivel Series S · mejor precio-rendimiento",
+          "sp": "8GB · 132W · fuente 550W",
+          "re": "Una fuente la ubica <b>a la altura de la Xbox Series S</b>. Mejor precio-rendimiento de la lista.",
+          "te": "RX 6600 8GB graphics card",
+          "tags": [
+            "Nivel consola actual",
+            "Mejor precio-rendimiento"
+          ]
+        },
+        {
+          "id": "rx7600",
+          "n": "RX 7600 8GB",
+          "gpu": 55,
+          "w": 165,
+          "psu": 550,
+          "len": 240,
+          "pw": "Alta",
+          "mini": "8GB · un poco por encima de la RX 6600",
+          "sp": "8GB · 165W · fuente 550W",
+          "re": "Un poco por encima de la RX 6600, con arquitectura más nueva.",
+          "te": "RX 7600 8GB graphics card",
+          "tags": [
+            "Sobre la RX 6600",
+            "Arquitectura más nueva"
+          ]
+        },
+        {
+          "id": "rtx5060",
+          "n": "RTX 5060 8GB",
+          "gpu": 62,
+          "w": 145,
+          "psu": 550,
+          "len": 250,
+          "pw": "Alta",
+          "mini": "8GB · supera la Series S con holgura",
+          "sp": "8GB · 145W · fuente 550W",
+          "re": "Supera a la Series S con holgura. Es la que más alarga la vida del equipo.",
+          "te": "RTX 5060 8GB graphics card",
+          "tags": [
+            "Supera la consola actual",
+            "Más años de vida"
+          ]
+        }
+      ]
+    },
+    {
+      "k": "ssd",
+      "t": "Disco",
+      "piezas": [
+        {
+          "id": "sata480",
+          "n": "SSD SATA 480GB",
+          "pw": "Baja",
+          "mini": "SATA · lo más económico",
+          "sp": "2,5 pulgadas · cable SATA",
+          "re": "La opción más económica. Arranca bien, copia más lento que un NVMe.",
+          "te": "480GB SATA SSD",
+          "tags": [
+            "Económico",
+            "Copia más lento"
+          ]
+        },
+        {
+          "id": "nvme500",
+          "n": "SSD NVMe 500GB",
+          "pw": "Media",
+          "mini": "NVMe · alcanza para Windows y emuladores",
+          "sp": "M.2 · PCIe",
+          "re": "Alcanza para Windows, emuladores y unos pocos juegos de PC.",
+          "te": "500GB NVMe M.2 SSD",
+          "tags": [
+            "Windows y emuladores",
+            "Pocos juegos de PC"
+          ]
+        },
+        {
+          "id": "nvme1t",
+          "n": "SSD NVMe 1TB",
+          "pw": "Media-alta",
+          "mini": "NVMe · cómodo con varias bibliotecas",
+          "sp": "M.2 · PCIe",
+          "re": "El tamaño cómodo si vas a tener varias bibliotecas de emulador.",
+          "te": "1TB NVMe M.2 SSD",
+          "tags": [
+            "Varias bibliotecas"
+          ]
+        },
+        {
+          "id": "nvme2t",
+          "n": "SSD NVMe 2TB",
+          "pw": "Alta",
+          "mini": "NVMe · para no volver a pensar en espacio",
+          "sp": "M.2 · PCIe",
+          "re": "Para no volver a pensar en espacio. Los SSD también subieron de precio este año.",
+          "te": "2TB NVMe M.2 SSD",
+          "tags": [
+            "Espacio de sobra",
+            "Precio alto"
+          ]
+        }
+      ]
+    },
+    {
+      "k": "case",
+      "t": "Caja",
+      "piezas": [
+        {
+          "id": "itx",
+          "n": "Mini-ITX tipo consola",
+          "fits": [
+            "ITX"
+          ],
+          "gmax": 200,
+          "cmax": 70,
+          "psu": "SFX",
+          "pw": "Compacta",
+          "mini": "Solo mini-ITX · gráfica 200mm · pide fuente SFX",
+          "sp": "Solo mini-ITX · gráfica hasta 200mm · disipador hasta 70mm · fuente SFX",
+          "re": "Lo más parecido a una consola junto al TV. <b>Limita mucho</b> qué gráfica y qué disipador caben.",
+          "te": "mini ITX case",
+          "tags": [
+            "Tamaño consola",
+            "Gráfica hasta 200mm",
+            "Disipador hasta 70mm"
+          ]
+        },
+        {
+          "id": "matxc",
+          "n": "Micro-ATX compacta",
+          "fits": [
+            "ITX",
+            "mATX"
+          ],
+          "gmax": 250,
+          "cmax": 155,
+          "psu": "ATX",
+          "pw": "Media",
+          "mini": "mini-ITX y micro-ATX · gráfica hasta 250mm",
+          "sp": "mini-ITX y micro-ATX · gráfica hasta 250mm · disipador hasta 155mm",
+          "re": "El equilibrio: entra casi cualquier gráfica de esta lista y un disipador de torre.",
+          "te": "micro ATX case",
+          "tags": [
+            "El equilibrio",
+            "Gráfica hasta 250mm",
+            "Disipador hasta 155mm"
+          ]
+        },
+        {
+          "id": "matxt",
+          "n": "Micro-ATX torre",
+          "fits": [
+            "ITX",
+            "mATX"
+          ],
+          "gmax": 330,
+          "cmax": 160,
+          "psu": "ATX",
+          "pw": "Grande",
+          "mini": "mini-ITX y micro-ATX · gráfica hasta 330mm",
+          "sp": "mini-ITX y micro-ATX · gráfica hasta 330mm · disipador hasta 160mm",
+          "re": "Más aire y espacio de sobra para cualquier mejora futura. Ocupa más al lado del TV.",
+          "te": "micro ATX mid tower case",
+          "tags": [
+            "Más aire",
+            "Gráfica hasta 330mm"
+          ]
+        },
+        {
+          "id": "atx",
+          "n": "ATX media torre",
+          "fits": [
+            "ITX",
+            "mATX",
+            "ATX"
+          ],
+          "gmax": 360,
+          "cmax": 165,
+          "psu": "ATX",
+          "pw": "Grande",
+          "mini": "Cualquier placa · gráfica hasta 360mm",
+          "sp": "Cualquier placa · gráfica hasta 360mm · disipador hasta 165mm",
+          "re": "No limita nada. Es el que menos se parece a una consola.",
+          "te": "ATX mid tower case",
+          "tags": [
+            "No limita nada",
+            "Poco parecida a consola"
+          ]
+        }
+      ]
+    },
+    {
+      "k": "psu",
+      "t": "Fuente",
+      "piezas": [
+        {
+          "id": "sfx500",
+          "n": "Fuente SFX 500W",
+          "w": 500,
+          "form": "SFX",
+          "pw": "Media",
+          "mini": "SFX 500W · la que pide una caja mini-ITX",
+          "sp": "Formato SFX · 500W · 80 Plus Bronze",
+          "re": "La que necesita una caja mini-ITX. Cuesta más que una ATX del mismo vataje.",
+          "te": "SFX 500W power supply",
+          "tags": [
+            "Para caja mini-ITX",
+            "Cuesta más"
+          ]
+        },
+        {
+          "id": "w450",
+          "n": "Fuente 450W Bronze",
+          "w": 450,
+          "form": "ATX",
+          "pw": "Baja",
+          "mini": "ATX 450W · solo integrada o GTX 1650",
+          "sp": "Formato ATX · 450W · 80 Plus Bronze",
+          "re": "Solo para integrada o una GTX 1650. No deja margen de mejora.",
+          "te": "450W 80 Plus Bronze power supply",
+          "tags": [
+            "Integrada o GTX 1650",
+            "Sin margen de mejora"
+          ]
+        },
+        {
+          "id": "w550",
+          "n": "Fuente 550W Bronze",
+          "w": 550,
+          "form": "ATX",
+          "pw": "Media",
+          "mini": "ATX 550W · cubre todas las gráficas de la lista",
+          "sp": "Formato ATX · 550W · 80 Plus Bronze",
+          "re": "Cubre todas las gráficas de esta lista. <b>El punto justo</b> para no comprarla dos veces.",
+          "te": "550W 80 Plus Bronze power supply",
+          "tags": [
+            "Cubre todas las gráficas",
+            "El punto justo"
+          ]
+        },
+        {
+          "id": "w650",
+          "n": "Fuente 650W Gold",
+          "w": 650,
+          "form": "ATX",
+          "pw": "Alta",
+          "mini": "ATX 650W · margen de sobra",
+          "sp": "Formato ATX · 650W · 80 Plus Gold",
+          "re": "Margen de sobra incluso con un Ryzen 7 5800X y la gráfica más grande de aquí.",
+          "te": "650W 80 Plus Gold power supply",
+          "tags": [
+            "Margen de sobra",
+            "80 Plus Gold"
+          ]
+        },
+        {
+          "id": "w750",
+          "n": "Fuente 750W Gold",
+          "w": 750,
+          "form": "ATX",
+          "pw": "Muy alta",
+          "mini": "ATX 750W · más de lo que este equipo pide",
+          "sp": "Formato ATX · 750W · 80 Plus Gold",
+          "re": "Más de lo que este equipo va a pedir. Solo si piensas en una gráfica mucho mayor.",
+          "te": "750W 80 Plus Gold power supply",
+          "tags": [
+            "Más de lo necesario"
+          ]
+        }
+      ]
+    },
+    {
+      "k": "cool",
+      "t": "Disipador",
+      "piezas": [
+        {
+          "id": "stock",
+          "n": "El que viene con el procesador",
+          "h": 70,
+          "pw": "Básica",
+          "mini": "Incluido · 70mm · no existe en 5700X ni 5800X",
+          "sp": "Incluido en la caja · unos 70mm de alto",
+          "re": "Suficiente para los de 65W. <b>No existe</b> en el 5700X ni en el 5800X.",
+          "te": "",
+          "tags": [
+            "Hasta 65W",
+            "Suena",
+            "No existe en 5700X ni 5800X"
+          ]
+        },
+        {
+          "id": "low",
+          "n": "Disipador de bajo perfil",
+          "h": 67,
+          "pw": "Media",
+          "mini": "67mm · el único que cabe en mini-ITX",
+          "sp": "67mm de alto · ventilador plano",
+          "re": "El único que cabe en una caja mini-ITX si no usas el del procesador.",
+          "te": "low profile CPU cooler AM4 AM5",
+          "tags": [
+            "Bajo perfil 67mm",
+            "Cabe en mini-ITX"
+          ]
+        },
+        {
+          "id": "tower",
+          "n": "Disipador de torre 120mm",
+          "h": 155,
+          "pw": "Alta",
+          "mini": "155mm · más fresco y mucho más silencioso",
+          "sp": "155mm de alto · torre con ventilador de 120mm",
+          "re": "Mantiene fresco un 5800X y hace mucho menos ruido que el incluido.",
+          "te": "120mm CPU tower cooler AM4 AM5",
+          "tags": [
+            "Más fresco",
+            "Mucho más silencioso"
+          ]
+        }
+      ]
+    }
+  ]
+}
