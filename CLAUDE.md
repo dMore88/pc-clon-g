@@ -34,8 +34,8 @@ Escala 0-100: es **estimación propia** para ordenar piezas entre sí, no medici
 | Eje | Nivel | Qué agrupa | Procesador | Gráfica | RAM |
 |---|---|---|---|---|---|
 | Emulación | Clásicos | 8, 16 y 32 bits, N64, PSP | 30 | 5 | 8 GB |
-| Emulación | Era PS2 | PS2, GameCube, Wii, Xbox original | 52 | 15 | 8 GB |
-| Emulación | HD exigente | PS3 en nivel recomendado | 62 | 40 | 16 GB |
+| Emulación | Era PS2 | PS2, GameCube, Wii | 45 | 10 | 8 GB |
+| Emulación | HD exigente | PS3 en nivel recomendado, Xbox original | 62 | 40 | 16 GB |
 | Juegos de PC | Ligeros | indies, 2D, mods en ajustes bajos | 50 | 14 | 16 GB |
 | Juegos de PC | Medios | mods en ajustes recomendados, modernos a 1080p medio | 60 | 42 | 16 GB |
 | Juegos de PC | Nivel consola | lo que mueve una consola actual de gama de entrada | 62 | 50 | 16 GB |

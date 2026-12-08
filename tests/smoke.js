@@ -6,7 +6,7 @@ import { crearServidor } from "../scripts/servidor.js";
 // Orden de los chips: Clásicos, Era PS2, HD exigente, Ligeros, Medios, Nivel consola
 const ESPERADO = {
   '-1': { preset: 'Ninguno',        chips: ['bad', 'bad', 'bad', 'bad', 'bad', 'bad'] },
-  '0':  { preset: 'Clásicos',       chips: ['ok', 'bad', 'bad', 'warn', 'bad', 'bad'] },
+  '0':  { preset: 'Clásicos',       chips: ['ok', 'ok', 'bad', 'warn', 'bad', 'bad'] },
   '1':  { preset: 'Era PS2',        chips: ['ok', 'ok', 'bad', 'ok', 'bad', 'bad'] },
   '2':  { preset: 'HD exigente',    chips: ['ok', 'ok', 'ok', 'ok', 'ok', 'bad'] },
   '3':  { preset: 'Nivel consola',  chips: ['ok', 'ok', 'ok', 'ok', 'ok', 'ok'] },

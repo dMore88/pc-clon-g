@@ -13,10 +13,10 @@
   {
     "s": "Era PS2",
     "g": "Emulación",
-    "ex": "PS2, GameCube, Wii y Xbox original",
+    "ex": "PS2, GameCube y Wii",
     "need": {
-      "cpu": 52,
-      "gpu": 15,
+      "cpu": 45,
+      "gpu": 10,
       "ram": 8
     },
     "why": "Piden poca gráfica; lo que decide es el procesador.",
@@ -25,13 +25,13 @@
   {
     "s": "HD exigente",
     "g": "Emulación",
-    "ex": "PS3 en nivel recomendado",
+    "ex": "PS3 en nivel recomendado y Xbox original",
     "need": {
       "cpu": 62,
       "gpu": 40,
       "ram": 16
     },
-    "why": "El nivel recomendado oficial pide un Ryzen 5 5600, una RTX 2060 o RX 5600 XT y 16GB. Los juegos livianos corren con menos.",
+    "why": "El nivel recomendado oficial pide un Ryzen 5 5600, una RTX 2060 o RX 5600 XT y 16GB. Los juegos livianos corren con menos. El Xbox original pide menos que PS3, pero bastante más que PS2.",
     "marca": "cpu"
   },
   {

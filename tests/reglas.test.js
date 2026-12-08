@@ -15,7 +15,7 @@ const nivelesDe = (sel) => D.LEVELS.map((l) => goalState(scores(D, sel), l).lv);
 
 test("cada preset da los niveles esperados y no tiene piezas incompatibles", () => {
   const esperado = {
-    "Clásicos": ["ok", "bad", "bad", "warn", "bad", "bad"],
+    "Clásicos": ["ok", "ok", "bad", "warn", "bad", "bad"],
     "Era PS2": ["ok", "ok", "bad", "ok", "bad", "bad"],
     "HD exigente": ["ok", "ok", "ok", "ok", "ok", "bad"],
     "Nivel consola": ["ok", "ok", "ok", "ok", "ok", "ok"],

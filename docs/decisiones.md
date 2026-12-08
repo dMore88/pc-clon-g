@@ -20,3 +20,4 @@ Orden cronológico, diciembre de 2026.
 - **Precios:** en COP directo, en un CSV del repo que la app solo lee (pendiente). Sin API de precios: no hay una pública y gratis para Amazon.
 - **Compartir:** enlace con la configuración en la URL, Compartir del celular y vista para imprimir (pendiente).
 - **Rediseño:** look and feel PS1, al final, como tema.
+- **Xbox original pasa de Era PS2 a HD exigente.** Era PS2 tomaba su umbral (procesador 52, gráfica 15) solo por el Xbox original; ahora usa el de PS2 y GameCube/Wii (45 y 10). El Ryzen 5 5600G con integrada pasa a cumplir Era PS2. El Xbox original sigue con su propia fila en "Qué podrías correr".

@@ -19,7 +19,7 @@ Orden sugerido; el dueño del proyecto decide la prioridad.
 - [ ] Piezas nuevas: más procesadores AM5 y Intel, otras tarjetas de video.
 
 ## Producto
-- [ ] Ver si el nivel "Clásicos" debería dejar fuera el Xbox original (hoy el Ryzen 5 5600G con integrada queda justo en Era PS2 por esa sola razón).
+- [x] Sacar el Xbox original de Era PS2 (lo subía a 52/15 y dejaba al Ryzen 5 5600G con integrada en No alcanza). Pasó a HD exigente.
 - [ ] Recuperar un preset "sin tarjeta de video" (Ryzen 7 8700G con DDR5) si se quiere un atajo aparte.
 - [ ] Historial de versiones de una configuración (comparar dos armados).
 - [x] Vista para imprimir o compartir la lista de compra.
