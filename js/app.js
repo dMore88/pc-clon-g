@@ -121,6 +121,8 @@ function iniciar(D) {
   });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") { cerrarPop(); closePreset(); cancelarPresu(); } });
   addEventListener("resize", () => { if (abierta && !esHoja()) cerrarPop(); });
+  // las ventanas flotantes van fijas a la página: si se desplaza una columna, se cierran
+  document.querySelectorAll(".centro,.der").forEach((z) => z.addEventListener("scroll", () => { if (abierta && !esHoja()) cerrarPop(); }, { passive: true }));
 
   // escala y ayuda
   document.querySelectorAll(".ib[data-pop=escala]").forEach((b) => {

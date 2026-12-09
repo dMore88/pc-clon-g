@@ -7,6 +7,14 @@
 .izq .ayuda{margin-top:auto}
 .centro{display:flex;flex-direction:column;gap:30px}
 .der{display:flex;flex-direction:column;gap:20px}
+/* en escritorio la página no se desplaza: solo la columna derecha (y el centro si no cabe) */
+@media (min-width:1100px){
+  html,body{height:100%;overflow:hidden}
+  .app{height:100vh;grid-template-rows:minmax(0,1fr);align-items:stretch}
+  .izq{height:auto}
+  .centro,.der{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--color-line-strong) transparent}
+  .der{margin-right:-12px;padding-right:12px}
+}
 
 /* ---- marca ---- */
 .marca h1{font:var(--font-size-heading-xl)/1 var(--font-heading);letter-spacing:var(--letter-spacing-wider)}
