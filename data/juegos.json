@@ -1,51 +1,61 @@
 [
   {
     "n": "NES, SNES, Mega Drive, N64",
+    "nivel": "Clásicos",
     "c": 25,
     "g": 3
   },
   {
     "n": "PlayStation 1 y PSP",
+    "nivel": "Clásicos",
     "c": 30,
     "g": 5
   },
   {
     "n": "PS2 en PCSX2",
+    "nivel": "Era PS2",
     "c": 45,
     "g": 10
   },
   {
     "n": "GameCube y Wii en Dolphin",
+    "nivel": "Era PS2",
     "c": 45,
     "g": 10
   },
   {
     "n": "Xbox original en xemu",
+    "nivel": "HD exigente",
     "c": 52,
     "g": 15
   },
   {
-    "n": "Football Life 27, ajustes bajos",
-    "c": 50,
-    "g": 14
-  },
-  {
-    "n": "Football Life 27, recomendado",
-    "c": 60,
-    "g": 36
-  },
-  {
-    "n": "PS3 en RPCS3, nivel recomendado",
+    "n": "PS3 en RPCS3",
+    "nivel": "HD exigente",
     "c": 62,
     "g": 40
   },
   {
-    "n": "Juegos modernos 1080p medio",
+    "n": "Football Life en ajustes bajos",
+    "nivel": "Ligeros",
+    "c": 50,
+    "g": 14
+  },
+  {
+    "n": "Football Life recomendado",
+    "nivel": "Medios",
+    "c": 60,
+    "g": 36
+  },
+  {
+    "n": "Juegos modernos a 1080p medio",
+    "nivel": "Medios",
     "c": 60,
     "g": 42
   },
   {
-    "n": "Nivel Xbox Series S o mejor",
+    "n": "Lo que corre una Series S",
+    "nivel": "Nivel consola",
     "c": 62,
     "g": 50
   }

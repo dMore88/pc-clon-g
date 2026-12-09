@@ -114,3 +114,8 @@ test("data/precios.csv tiene cada pieza que se compra, sin ids de más", () => {
   const compra = D.CATS.flatMap((c) => c.piezas.filter((o) => o.te).map((o) => o.id)).sort();
   assert.deepEqual(enCSV, compra, "corre npm run plantilla para ponerlo al día");
 });
+
+test("cada juego de la lista va bajo un nivel que existe", () => {
+  const niveles = new Set(D.LEVELS.map((l) => l.s));
+  for (const g of D.GAMES) assert.ok(niveles.has(g.nivel), g.n);
+});

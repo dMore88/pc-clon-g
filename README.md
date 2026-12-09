@@ -9,7 +9,7 @@ Publicada en **https://dmore88.github.io/pc-clon-g/** (se actualiza sola con cad
 Tres zonas en horizontal (en el celular, una columna):
 
 - **Izquierda:** medidores de procesador y gráfica. El ícono ⓘ explica la escala; el botón **?** de abajo abre "Cómo leer esto" y las fuentes.
-- **Centro:** presupuesto (se edita con el lápiz) y total, el diagrama isométrico, los chips de nivel y la lista "Con esta configuración funciona" (lo que no corre se ve apagado).
+- **Centro:** presupuesto (se edita con el lápiz) y total, el diagrama isométrico y los seis niveles en columnas, cada uno con sus emuladores y juegos de ejemplo debajo (lo que no corre se ve apagado).
 - **Derecha:** el preset y las 8 piezas. El **ícono** de cada pieza abre el selector; su color dice el estado (verde encaja, ámbar con reservas, rojo no encaja, gris sin elegir). La **segunda línea** abre la ficha: precio, ficha técnica, término de búsqueda para Amazon (en inglés, se selecciona para copiar) y avisos.
 - **Copiar configuración** deja en el portapapeles un resumen de texto con piezas, precios, total, avisos y niveles.
 
@@ -43,7 +43,7 @@ y entrar a http://localhost:8080. (Sin Node: `python3 -m http.server 8080`.)
 | `data/catalogo.json` | Piezas por categoría, con sus etiquetas de Alcance (`tags`). |
 | `data/niveles.json` | Niveles y umbrales. `marca` pone la rayita del nivel en el medidor. |
 | `data/presets.json` | Atajos que llenan las 8 piezas. |
-| `data/juegos.json` | Lista de "Qué podrías correr". |
+| `data/juegos.json` | Emuladores y juegos de ejemplo; `nivel` dice bajo qué chip van. |
 | `data/precios.csv` | Precios en COP, uno por pieza que se compra. |
 | `tests/` | Pruebas de reglas (`npm test`) y prueba de humo en navegador (`npm run smoke`). |
 | `scripts/servidor.js` | Servidor local sin dependencias. |

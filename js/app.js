@@ -52,15 +52,18 @@ function iniciar(D) {
   const goalsEl = $("goals");
   [...new Set(LEVELS.map((l) => l.g))].forEach((grp, gi, grupos) => {
     const lab = el2("span"); lab.textContent = grp; goalsEl.appendChild(lab);
-    const box = el2("div", "chips");
+    const box = el2("div", "lvcols");
     LEVELS.forEach((lv, i) => {
       if (lv.g !== grp) return;
-      const c = el2("span", "chip"); c.dataset.g = i; c.textContent = lv.s; box.appendChild(c);
+      const col = el2("div", "lvcol");
+      const c = el2("span", "chip"); c.dataset.g = i; c.textContent = lv.s; col.appendChild(c);
+      const ul = el2("ul", "glist"); ul.dataset.nivel = lv.s; col.appendChild(ul);
+      box.appendChild(col);
     });
-    if (gi === grupos.length - 1) {
-      const db = el2("button", "lnk"); db.type = "button"; db.id = "gtoggle"; db.textContent = "Descripción"; box.appendChild(db);
-    }
     goalsEl.appendChild(box);
+    if (gi === grupos.length - 1) {
+      const db = el2("button", "lnk gtoggle"); db.type = "button"; db.id = "gtoggle"; db.textContent = "Descripción"; goalsEl.appendChild(db);
+    }
   });
   $("gtoggle").addEventListener("click", function () {
     const o = $("gdetail").classList.toggle("open");
@@ -250,7 +253,7 @@ function iniciar(D) {
       const linea1 = '<div class="pl1"><span class="pk">' + esc(cat.t) + '</span><span class="pn' + (o ? "" : " empty") + '">' + (o ? esc(o.n) : "Sin elegir") + "</span>" +
         (o ? '<span class="pp num">' + precioTxt(o) + "</span>" : "") + "</div>";
       const linea2 = o
-        ? '<button type="button" class="pl2" data-k="' + cat.k + '" aria-haspopup="dialog" aria-expanded="false" aria-label="Ver ficha de ' + esc(o.n) + '">' + icono("info-box") + '<span class="ps">' + esc(o.sp) + "</span></button>"
+        ? '<button type="button" class="pl2" data-k="' + cat.k + '" aria-haspopup="dialog" aria-expanded="false" aria-label="Ver ficha de ' + esc(o.n) + '">' + icono("info-box") + '<span class="ps" title="' + esc(o.sp) + '">' + esc(o.sp) + "</span></button>"
         : '<span class="pl2 static"><span class="ps">Elige con el ícono</span></span>';
       rows += '<div class="pitem" data-k="' + cat.k + '"><div class="ptx">' + linea1 + linea2 + "</div>" + tile + "</div>";
     });
@@ -263,10 +266,12 @@ function iniciar(D) {
     $("totlab").textContent = total && missing ? "Total · faltan " + missing : "Total";
     tEl.title = budget > 0 && total > budget ? "Te pasas por $" + fmt(total - budget) : "";
 
-    $("games").innerHTML = GAMES.map((ga) => {
-      const st = gameState(s, ga);
-      return '<span class="g ' + st.lv + '" title="' + st.lbl + '">' + ga.n + "</span>";
-    }).join("");
+    goalsEl.querySelectorAll(".glist").forEach((ul) => {
+      ul.innerHTML = GAMES.filter((ga) => ga.nivel === ul.dataset.nivel).map((ga) => {
+        const st = gameState(s, ga);
+        return '<li class="g ' + st.lv + '" title="' + st.lbl + '">' + esc(ga.n) + "</li>";
+      }).join("");
+    });
 
     const pn = presetName(D, sel);
     $("presetlab").textContent = pn;

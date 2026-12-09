@@ -1,7 +1,7 @@
 /* Componentes reutilizables. Solo usan tokens. */
 
 /* ---- íconos ---- */
-.ic{width:16px;height:16px;flex:none;display:block}
+.ic{width:18px;height:18px;flex:none;display:block}
 .pic{width:32px;height:32px;display:block}
 
 /* ---- botones ---- */
@@ -11,7 +11,7 @@
 .btn-ic:hover,.btn-ic[aria-expanded=true]{border-color:var(--color-accent)}
 /* botón de ícono pequeño, sin caja */
 .ib{display:inline-grid;place-items:center;padding:0;background:none;border:0;color:var(--color-text-muted);cursor:pointer;vertical-align:middle}
-.ib .ic{width:14px;height:14px}
+.ib .ic{width:18px;height:18px}
 .ib:hover,.ib[aria-expanded=true],.ib.on{color:var(--color-accent)}
 
 /* ---- desplegable de presets ---- */
@@ -80,7 +80,7 @@
 .pop a{text-underline-offset:3px}
 .pop-scroll{display:flex;flex-direction:column;gap:10px;overflow:auto;max-height:min(70vh,520px);padding-right:4px}
 .fila{display:flex;align-items:flex-start;gap:6px}
-.fila .ic{width:14px;height:14px;margin-top:2px;color:var(--color-text-inverse-muted)}
+.fila .ic{width:18px;height:18px;margin-top:2px;color:var(--color-text-inverse-muted)}
 .fila.bad .ic{color:var(--color-bad)}
 .fila.warn .ic{color:var(--color-text-inverse)}
 .termino{user-select:all;word-break:break-word}

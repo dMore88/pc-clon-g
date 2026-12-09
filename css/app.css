@@ -1,12 +1,12 @@
 /* Distribución de la página y piezas propias de Clon PC. */
 
 /* ---- tres zonas en horizontal ---- */
-.app{display:grid;grid-template-columns:340px minmax(0,1fr) 420px;gap:40px;max-width:1600px;margin:0 auto;padding:20px;min-height:100vh;align-items:start}
+.app{display:grid;grid-template-columns:340px minmax(0,1fr) 350px;gap:40px;max-width:1600px;margin:0 auto;padding:20px;min-height:100vh;align-items:start}
 .zona{min-width:0}
 .izq{position:sticky;top:20px;height:calc(100vh - 40px);display:flex;flex-direction:column;gap:30px}
 .izq .ayuda{margin-top:auto}
 .centro{display:flex;flex-direction:column;gap:30px}
-.der{display:flex;flex-direction:column;gap:10px}
+.der{display:flex;flex-direction:column;gap:20px}
 
 /* ---- marca ---- */
 .marca h1{font:var(--font-size-heading-xl)/1 var(--font-heading);letter-spacing:var(--letter-spacing-wider)}
@@ -45,14 +45,16 @@
 .caseedge.d{stroke-dasharray:5 4}
 
 /* ---- niveles ---- */
-.goals{display:grid;grid-template-columns:100px minmax(0,1fr);gap:10px 20px;align-items:center}
+.goals{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.lvcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 20px;margin-bottom:12px}
+.lvcol{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+.glist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.gtoggle{justify-self:start}
 .goals>span{font-size:var(--font-size-sm);letter-spacing:var(--letter-spacing-wide);text-transform:uppercase;color:var(--color-text-muted)}
 .gdetail{display:none;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:-16px}
 .gdetail.open{display:grid}
 
 /* ---- lo que corre ---- */
-.games h2{font-size:var(--font-size-md);line-height:var(--line-height-md-tight);margin-bottom:10px}
-.gamegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px}
 .g{font-size:var(--font-size-xs);line-height:var(--line-height-xs);letter-spacing:var(--letter-spacing-wide)}
 .g.warn{color:var(--color-warn)}
 .g.bad{color:var(--color-line)}
@@ -62,19 +64,20 @@
 .cfg-head h2{font:var(--font-size-heading-sm)/1 var(--font-heading);text-transform:uppercase;color:var(--color-text-muted)}
 .presetdd{position:relative}
 .plist{display:flex;flex-direction:column}
-.pitem{display:flex;align-items:center;gap:20px;padding:10px 0;border-bottom:1px solid var(--color-line)}
+.pitem{display:flex;align-items:center;gap:20px;padding:20px 0;border-bottom:1px solid var(--color-line)}
 .ptx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right}
 .pl1{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:2px 10px;line-height:var(--line-height-md-tight)}
 .pk{text-transform:uppercase;letter-spacing:var(--letter-spacing-wide);color:var(--color-text-muted)}
 .pn{letter-spacing:var(--letter-spacing-wide)}
 .pn.empty{color:var(--color-text-muted)}
-.pl2{display:block;max-width:100%;padding:0;background:none;border:0;font-size:var(--font-size-sm);line-height:var(--line-height-sm-tight);text-align:right;color:var(--color-text-muted);cursor:pointer}
-.pl2 .ic{display:inline-block;width:14px;height:14px;margin-right:5px;vertical-align:-2px}
+.pl2{display:flex;align-items:center;gap:5px;max-width:min(100%,263px);padding:0;background:none;border:0;font-size:var(--font-size-sm);line-height:var(--line-height-sm-tight);text-align:right;color:var(--color-text-muted);cursor:pointer}
+.pl2 .ic{width:18px;height:18px}
+.pl2 .ps{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pl2:hover,.pl2[aria-expanded=true]{color:var(--color-text)}
 .pl2[aria-expanded=true] .ic{color:var(--color-accent)}
 .pl2.static{cursor:default}
 .pl2.static:hover{color:var(--color-text-muted)}
-.actions{display:flex;justify-content:flex-end;padding-top:10px}
+.actions{display:flex;justify-content:flex-end}
 
 /* ---- contenido de las ventanas ---- */
 .ficha-n{display:flex;align-items:center;gap:10px;font-size:var(--font-size-lg);line-height:var(--line-height-lg);color:var(--color-text-inverse)}
@@ -106,15 +109,14 @@
   .plist{order:9;grid-column:1/-1;margin-top:-18px}
   .actions{order:10;grid-column:1/-1;padding-top:0}
   .actions .btn{width:100%}
-  .games{order:11;grid-column:1/-1}
-  .gamegrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:699px){
   .marca h1{font-size:var(--font-size-heading-lg)}
   /* en pantallas chicas el diagrama va sin etiquetas: la lista ya dice qué es cada pieza */
   .lbl,.lead{display:none}
-  .goals{grid-template-columns:minmax(0,1fr);gap:6px}
-  .gamegrid{grid-template-columns:minmax(0,1fr)}
+  .lvcols{grid-template-columns:minmax(0,1fr);gap:8px}
+  .lvcol{display:grid;grid-template-columns:130px minmax(0,1fr);align-items:start;gap:10px}
+  .lvcol .chip{justify-self:start}
   /* las ventanas salen como hoja desde abajo */
   .pop,.pop.ancho{position:fixed;left:0!important;right:0;bottom:0;top:auto!important;width:auto;max-width:none;max-height:85vh;border-width:var(--border-width) 0 0;padding:16px 14px 20px}
   .opts{max-height:none;flex:1;min-height:0}
