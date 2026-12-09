@@ -16,16 +16,16 @@ function tone(name) { return [1, 2, 3].map((i) => "fill:var(--" + name + "-" + i
 
 const RIG = {
   board: { boxes: [[10, 6, 10, 120, 4, 102], [20, 10, 98, 80, 2, 6, "gold"]], tone: "pcb", lx: 96, ly: 200, ax: 178, ay: 177, anchor: "end" },
-  cpu: { boxes: [[24, 10, 24, 24, 6, 24]], tone: "gold", lx: 96, ly: 130, ax: 236, ay: 150, anchor: "end" },
-  cool: { boxes: [[16, 32, 16, 40, 26, 40]], tone: "metal", lx: 96, ly: 94, ax: 222, ay: 108, anchor: "end" },
+  cpu: { boxes: [[24, 10, 24, 24, 6, 24]], tone: "gold", lx: 96, ly: 124, ax: 236, ay: 150, anchor: "end" },
+  cool: { boxes: [[16, 32, 16, 40, 26, 40]], tone: "metal", lx: 96, ly: 86, ax: 222, ay: 108, anchor: "end" },
   ram: { boxes: [[66, 10, 20, 5, 28, 64], [78, 10, 20, 5, 28, 64]], tone: "dark", lx: 424, ly: 134, ax: 316, ay: 144, anchor: "start" },
-  ssd: { boxes: [[22, 10, 56, 40, 5, 16]], tone: "metal", lx: 96, ly: 160, ax: 214, ay: 163, anchor: "end" },
+  ssd: { boxes: [[22, 10, 56, 40, 5, 16]], tone: "metal", lx: 96, ly: 162, ax: 214, ay: 163, anchor: "end" },
   gpu: { boxes: [[20, 10, 106, 100, 8, 40]], tone: "dark", lx: 96, ly: 238, ax: 150, ay: 196, anchor: "end" },
   psu: { boxes: [[150, 0, 96, 58, 44, 68]], tone: "metal", lx: 424, ly: 199, ax: 308, ay: 209, anchor: "start" },
   case: { boxes: [], tone: "", lx: 200, ly: 16, ax: 256, ay: 29, anchor: "end" },
 };
 const ORDER = ["board", "cpu", "cool", "ssd", "ram", "gpu", "psu"];
-const LBL = { board: "Placa", cpu: "CPU", cool: "Disipador", ram: "RAM", ssd: "Disco", gpu: "Gráfica", psu: "Fuente", case: "Caja" };
+const LBL = { board: "Placa", cpu: "CPU", cool: "Disipador", ram: "RAM", ssd: "Disco", gpu: "GPU", psu: "Fuente", case: "Caja" };
 
 function el(t, a) {
   const e = document.createElementNS(NS, t);
@@ -85,11 +85,14 @@ export function buildRig(svg) {
     gLab.appendChild(el("line", { class: "lead", id: "ld-" + k, x1: d.lx + (d.anchor === "end" ? 4 : -4), y1: d.ly + 3, x2: d.ax, y2: d.ay }));
     const t = el("text", { class: "lbl", id: "lb-" + k, x: d.lx, y: d.ly + 6, "text-anchor": d.anchor });
     t.textContent = LBL[k]; gLab.appendChild(t);
+    // segunda línea: nombre de la pieza elegida
+    const n = el("text", { class: "lbl nm", id: "nm-" + k, x: d.lx, y: d.ly + 20, "text-anchor": d.anchor });
+    gLab.appendChild(n);
   });
 }
 
-// Muestra u oculta cada pieza y colorea su etiqueta según la compatibilidad.
-export function paintRig(sel, gpu, flags) {
+// Muestra u oculta cada pieza, escribe su nombre y lo pinta en rojo si no encaja.
+export function paintRig(sel, gpu, flags, nombres = {}) {
   const igpu = !!(gpu && gpu.id === "igpu");
   ORDER.forEach((k) => {
     let on = !!sel[k];
@@ -99,7 +102,11 @@ export function paintRig(sel, gpu, flags) {
   });
   Object.keys(RIG).forEach((k) => {
     const lb = document.getElementById("lb-" + k), f = flags[k];
-    lb.setAttribute("class", "lbl" + (f === "bad" ? " bad" : (sel[k] ? " on" : "")));
-    if (k === "gpu") lb.textContent = igpu ? "Ranura libre" : "Gráfica";
+    const nm = document.getElementById("nm-" + k);
+    const n = nombres[k] || "";
+    nm.textContent = n.length > 20 ? n.slice(0, 19) + "…" : n;
+    nm.setAttribute("class", "lbl nm" + (f === "bad" ? " bad" : ""));
+    lb.setAttribute("class", "lbl");
+    if (k === "gpu") { lb.textContent = igpu ? "Ranura libre" : "GPU"; if (igpu) nm.textContent = ""; }
   });
 }

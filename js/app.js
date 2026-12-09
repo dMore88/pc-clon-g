@@ -3,71 +3,39 @@ import { cargarDatos } from "./datos.js";
 import { fmt, digits } from "./formato.js";
 import { emptySel, cur, check, tip, scores, goalState, gameState, presetName, totals, summaryText } from "./reglas.js";
 import { buildRig, paintRig } from "./rig.js";
-import { enlaceDe, leerEnlace } from "./compartir.js";
-import { htmlImpresion } from "./imprimir.js";
+import { icono, iconoPieza, insignia } from "./iconos.js";
 
 /* ============ guardado en el navegador ============ */
-const LS = { s: "armador3.sel", p: "armador3.precios", b: "armador3.tope" };
+const LS = { s: "armador3.sel", b: "armador3.tope", viejo: "armador3.precios" };
 function load(k, f) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; } catch (e) { return f; } }
 function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* sin almacenamiento */ } }
 
-/* ============ iconos ============ */
-const CH = '<svg class="ch" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><path d="M2 4l3.5 3.5L9 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-const CHEV = '<svg class="chv" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><path d="M2 4l3.5 3.5L9 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-const INFO = '<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7.2v4M8 4.8v.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-const FLAGTXT = { ok: "Compatible", warn: "Con reservas", bad: "No compatible", none: "Sin elegir" };
+// Los estados de pieza: verde encaja, ámbar con reservas, rojo no encaja, gris sin elegir.
+const ESTADO = { ok: "ok", warn: "warn", bad: "bad", none: "neutral" };
+const FLAGTXT = { ok: "Encaja", warn: "Con reservas", bad: "No encaja con esta config.", none: "Sin elegir" };
 
 const $ = (id) => document.getElementById(id);
 function el2(t, c) { const e = document.createElement(t); if (c) e.className = c; return e; }
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
 function iniciar(D) {
   const { CATS, PRESETS, LEVELS, GAMES } = D;
   const EMPTY = emptySel(D);
   let sel = Object.assign({}, EMPTY, load(LS.s, {}));
-  // Precios: los de data/precios.csv mandan; los escritos en la app quedan solo en este navegador.
-  const fijos = D.PRECIOS;
-  const prices = load(LS.p, {});
-  const todos = () => Object.assign({}, prices, fijos);
+  const precios = D.PRECIOS; // solo los de data/precios.csv
   let budget = load(LS.b, 1500000);
-  let openp = {};
-
-  /* ---- configuración compartida por enlace ---- */
-  // Mientras se ve una configuración ajena no se guarda nada: lo de este navegador queda intacto
-  // hasta que la persona elija "Quedarme con esta".
-  const enlace = leerEnlace(D, location.hash);
-  let compartido = !!enlace;
-  function guardar(k, v) { if (!compartido) save(k, v); }
-  if (enlace) {
-    sel = Object.assign({}, EMPTY, enlace.sel);
-    Object.assign(prices, enlace.prices);
-    if (enlace.budget !== null) budget = enlace.budget;
-    $("compartido").hidden = false;
-  }
-  function quitarHash() { history.replaceState(null, "", location.pathname + location.search); }
-  $("quedarme").addEventListener("click", () => {
-    compartido = false;
-    save(LS.s, sel); save(LS.p, prices); save(LS.b, budget);
-    $("compartido").hidden = true; quitarHash();
-  });
-  $("volver").addEventListener("click", () => { quitarHash(); location.reload(); });
-  window.addEventListener("hashchange", () => { if (leerEnlace(D, location.hash)) location.reload(); });
-  const urlActual = () => location.origin + location.pathname + enlaceDe(D, sel, budget, prices);
+  // Los precios escritos a mano ya no existen: se borra lo que haya quedado guardado.
+  try { localStorage.removeItem(LS.viejo); } catch (e) { /* sin almacenamiento */ }
   const C = (k) => cur(D, sel, k);
+  const catDe = (k) => CATS.find((c) => c.k === k);
+  const precioTxt = (o) => !o.te ? "incluido" : precios[o.id] ? "$" + fmt(precios[o.id]) : "$ –";
 
-  /* ---- selectores de pieza ---- */
-  const picksEl = $("picks");
-  CATS.forEach((cat) => {
-    const w = el2("div", "pick"); w.dataset.k = cat.k;
-    let mi = "";
-    cat.piezas.forEach((o) => {
-      mi += '<button type="button" class="mi" data-id="' + o.id + '"><span class="mn">' + o.n +
-        '<span class="pw">' + o.pw + '</span></span><span class="md">' + o.mini + "</span></button>";
-    });
-    w.innerHTML = '<button type="button" class="pickbtn" aria-expanded="false">' +
-      '<span class="tx"><span class="k">' + cat.t + '</span><span class="v empty">Sin elegir</span></span>' +
-      CH + "</button>" + '<div class="menu" hidden>' + mi + "</div>";
-    picksEl.appendChild(w);
-  });
+  /* ---- íconos fijos ---- */
+  document.querySelectorAll(".ib[data-pop=escala]").forEach((b) => { b.innerHTML = icono("info-box"); });
+  $("ayuda").innerHTML = icono("question");
+  $("budgetedit").innerHTML = icono("pencil");
+  $("presetch").innerHTML = icono("chevron-down");
+  document.querySelectorAll(".pop .cerrar").forEach((b) => { b.innerHTML = icono("close"); });
 
   /* ---- marcas de nivel en los medidores ---- */
   ["cpu", "gpu"].forEach((eje) => {
@@ -87,62 +55,122 @@ function iniciar(D) {
     const box = el2("div", "chips");
     LEVELS.forEach((lv, i) => {
       if (lv.g !== grp) return;
-      const c = el2("div", "chip"); c.dataset.g = i; c.innerHTML = "<i></i>" + lv.s; box.appendChild(c);
+      const c = el2("span", "chip"); c.dataset.g = i; c.textContent = lv.s; box.appendChild(c);
     });
     if (gi === grupos.length - 1) {
       const db = el2("button", "lnk"); db.type = "button"; db.id = "gtoggle"; db.textContent = "Descripción"; box.appendChild(db);
     }
     goalsEl.appendChild(box);
   });
-  buildRig($("rig"));
-
-  /* ---- menús de pieza ---- */
-  function closeMenus(except) {
-    picksEl.querySelectorAll(".pick").forEach((p) => {
-      if (p === except) return;
-      p.querySelector(".menu").hidden = true;
-      p.querySelector(".pickbtn").setAttribute("aria-expanded", "false");
-    });
-  }
-  // Marca cada opción del menú según cómo quedaría la compatibilidad si se eligiera.
-  function refreshMenu(pk) {
-    const k = pk.dataset.k, old = sel[k];
-    pk.querySelectorAll(".mi").forEach((it) => {
-      const id = it.dataset.id;
-      const f = check(D, Object.assign({}, sel, { [k]: id })).flags[k];
-      it.classList.toggle("w", f === "warn");
-      it.classList.toggle("b", f === "bad");
-      it.classList.toggle("on", old === id);
-    });
-  }
-  picksEl.addEventListener("click", (e) => {
-    const pb = e.target.closest(".pickbtn");
-    if (pb) {
-      const pk = pb.parentNode, m = pk.querySelector(".menu"), open = !m.hidden;
-      closeMenus(pk); m.hidden = open; pb.setAttribute("aria-expanded", open ? "false" : "true");
-      if (!open) refreshMenu(pk);
-      return;
-    }
-    const it = e.target.closest(".mi");
-    if (it) {
-      const k = it.closest(".pick").dataset.k;
-      sel[k] = it.dataset.id; openp[k] = true; guardar(LS.s, sel); closeMenus(null); render();
-    }
-  });
-  document.addEventListener("click", (e) => { if (!e.target.closest(".pick")) closeMenus(null); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenus(null); });
-
   $("gtoggle").addEventListener("click", function () {
     const o = $("gdetail").classList.toggle("open");
     this.textContent = o ? "Ocultar descripción" : "Descripción";
   });
+  buildRig($("rig"));
 
-  // Al cargar un preset se abren las piezas con avisos; si no hay, la placa.
-  function openFromFlags() {
-    const ck = check(D, sel); openp = {};
-    CATS.forEach((c) => { if (ck.flags[c.k] === "warn" || ck.flags[c.k] === "bad") openp[c.k] = true; });
-    if (!Object.keys(openp).length && sel.board) openp.board = true;
+  /* ============ ventanas flotantes ============ */
+  // Una sola abierta a la vez. En pantalla ancha flotan junto a lo que las abrió;
+  // en el celular salen como hoja desde abajo (ver css/app.css).
+  let abierta = null; // { pop, btn, clave }
+  const velo = $("velo");
+  const esHoja = () => matchMedia("(max-width:699px)").matches;
+  function cerrarPop() {
+    if (!abierta) return;
+    abierta.pop.hidden = true;
+    if (abierta.btn) abierta.btn.setAttribute("aria-expanded", "false");
+    velo.hidden = true;
+    const { pop, btn } = abierta; abierta = null;
+    // si el foco estaba dentro de la ventana, vuelve al botón que la abrió
+    if (btn && pop.contains(document.activeElement)) btn.focus();
   }
+  // lado: "izq" a la izquierda del ancla; "abajo" debajo; "debajo-der" debajo y alineada a la derecha; "arriba" encima.
+  function abrirPop(pop, btn, clave, ancla, lado) {
+    cerrarPop();
+    pop.hidden = false;
+    if (btn) btn.setAttribute("aria-expanded", "true");
+    abierta = { pop, btn, clave };
+    if (esHoja()) { velo.hidden = false; pop.style.left = pop.style.top = ""; }
+    else {
+      const r = ancla.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
+      const sx = scrollX, sy = scrollY, m = 12;
+      let x, y;
+      if (lado === "izq") { x = r.left - m - w; y = r.top; }
+      else if (lado === "debajo-der") { x = r.right - w; y = r.bottom + 6; }
+      else if (lado === "arriba") { x = r.left; y = r.top - 8 - h; }
+      else { x = r.left; y = r.bottom + 8; }
+      x = Math.max(m, Math.min(x, innerWidth - w - m));
+      y = Math.max(m, Math.min(y, innerHeight - h - m));
+      pop.style.left = (x + sx) + "px"; pop.style.top = (y + sy) + "px";
+    }
+    const foco = pop.querySelector(".opt.on") || pop.querySelector(".cerrar");
+    if (foco) foco.focus({ preventScroll: true });
+  }
+  function alternar(pop, btn, clave, ancla, lado, llenar) {
+    if (abierta && abierta.clave === clave) { cerrarPop(); return; }
+    if (llenar) llenar();
+    abrirPop(pop, btn, clave, ancla, lado);
+  }
+  document.addEventListener("click", (e) => {
+    if (e.target.closest(".cerrar")) { cerrarPop(); return; }
+    if (!abierta) return;
+    if (e.target.closest(".pop") || e.target.closest("[data-pop],.tile,.pl2")) return;
+    cerrarPop();
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") { cerrarPop(); closePreset(); cancelarPresu(); } });
+  addEventListener("resize", () => { if (abierta && !esHoja()) cerrarPop(); });
+
+  // escala y ayuda
+  document.querySelectorAll(".ib[data-pop=escala]").forEach((b) => {
+    b.addEventListener("click", () => alternar($("pop-escala"), b, "escala", b.closest(".mh"), "abajo"));
+  });
+  $("ayuda").addEventListener("click", () => alternar($("pop-ayuda"), $("ayuda"), "ayuda", $("ayuda"), "arriba"));
+
+  // ficha de una pieza: se abre desde la segunda línea de su fila
+  function llenarFicha(k) {
+    const cat = catDe(k), o = C(k), ck = check(D, sel), f = ck.flags[k];
+    let h = '<div class="pop-h"><span id="pop-ficha-t">' + esc(cat.t) + " · " + FLAGTXT[f] + '</span><button type="button" class="cerrar" aria-label="Cerrar">' + icono("close") + "</button></div>";
+    h += '<div class="ficha-n">' + insignia(ESTADO[f]) + "<span>" + esc(o.n) + "</span></div>";
+    h += '<div class="fila">' + icono("dollar") + "<span>" + (o.te ? (precios[o.id] ? "$" + fmt(precios[o.id]) : "–") : "Incluido") + "</span></div>";
+    h += '<div class="fila">' + icono("info-box") + "<span>" + esc(o.sp) + "</span></div>";
+    if (o.te) h += '<div class="fila">' + icono("search") + '<span class="termino" title="Término de búsqueda en Amazon">' + esc(o.te) + "</span></div>";
+    ck.msgs[k].forEach((m) => { h += '<div class="fila ' + m.lv + '">' + icono("warning-diamond") + "<span>" + m.txt + "</span></div>"; });
+    const tp = tip(D, sel, k);
+    if (tp) h += '<div class="fila">' + icono("info-box") + "<span>" + tp + "</span></div>";
+    $("pop-ficha").innerHTML = h;
+  }
+
+  // selector de una pieza: se abre con el ícono de su fila
+  function llenarSelector(k) {
+    const cat = catDe(k);
+    let h = '<div class="pop-h"><span id="pop-sel-t">' + esc(cat.t) + ' · Elige una pieza</span><button type="button" class="cerrar" aria-label="Cerrar">' + icono("close") + '</button></div><div class="opts" role="listbox" aria-labelledby="pop-sel-t">';
+    cat.piezas.forEach((o) => {
+      const f = check(D, Object.assign({}, sel, { [k]: o.id })).flags[k];
+      const on = sel[k] === o.id;
+      const lab = f === "bad" ? "No compatible" : f === "warn" ? "Con reservas" : "";
+      h += '<button type="button" class="opt' + (on ? " on" : "") + '" role="option" aria-selected="' + on + '" data-k="' + k + '" data-id="' + o.id + '">' +
+        insignia(f === "none" ? "neutral" : ESTADO[f]) + '<span class="opt-tx"><span class="opt-1"><span class="opt-n">' + esc(o.n) + "</span>" +
+        (lab ? '<span class="opt-l">' + lab + "</span>" : "") + '<span class="opt-p">' + precioTxt(o) + '</span></span><span class="opt-m">' + esc(o.mini) + "</span></span></button>";
+    });
+    $("pop-sel").innerHTML = h + "</div>";
+  }
+  $("pop-sel").addEventListener("click", (e) => {
+    const op = e.target.closest(".opt"); if (!op) return;
+    const k = op.dataset.k;
+    sel[k] = op.dataset.id; save(LS.s, sel);
+    cerrarPop(); render();
+    const t = document.querySelector('.tile[data-k="' + k + '"]'); if (t) t.focus();
+  });
+
+  const plistEl = $("plist");
+  plistEl.addEventListener("click", (e) => {
+    const t = e.target.closest(".tile");
+    if (t) { const k = t.dataset.k; alternar($("pop-sel"), t, "sel-" + k, t, "izq", () => llenarSelector(k)); return; }
+    const l = e.target.closest(".pl2");
+    if (l && !l.classList.contains("static")) {
+      const k = l.dataset.k;
+      alternar($("pop-ficha"), l, "ficha-" + k, l, "debajo-der", () => llenarFicha(k));
+    }
+  });
 
   /* ---- presets ---- */
   const pBtn = $("presetbtn"), pMenu = $("presetmenu");
@@ -151,7 +179,7 @@ function iniciar(D) {
   pMenu.innerHTML = h;
   function closePreset() { pMenu.hidden = true; pBtn.setAttribute("aria-expanded", "false"); }
   pBtn.addEventListener("click", () => {
-    const open = !pMenu.hidden; closeMenus(null);
+    const open = !pMenu.hidden; cerrarPop();
     if (open) { closePreset(); return; }
     pMenu.hidden = false; pBtn.setAttribute("aria-expanded", "true");
   });
@@ -159,31 +187,45 @@ function iniciar(D) {
     const it = e.target.closest(".mi"); if (!it) return;
     const i = +it.dataset.p;
     sel = i < 0 ? Object.assign({}, EMPTY) : Object.assign({}, PRESETS[i].s);
-    guardar(LS.s, sel); openFromFlags(); closePreset(); render();
+    save(LS.s, sel); closePreset(); render();
   });
   document.addEventListener("click", (e) => { if (!e.target.closest("#presetdd")) closePreset(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closePreset(); });
 
-  /* ---- tope ---- */
-  const bEl = $("budget");
-  bEl.value = budget ? fmt(budget) : "";
-  bEl.addEventListener("input", () => {
-    const d = digits(bEl.value); budget = d ? parseInt(d, 10) : 0; bEl.value = d ? fmt(budget) : ""; guardar(LS.b, budget); render();
+  /* ---- presupuesto: se edita con el lápiz ---- */
+  const bEl = $("budget"), bVal = $("budgetv"), bBtn = $("budgetedit");
+  let editando = false;
+  function pintarPresu() {
+    bVal.textContent = budget ? "$" + fmt(budget) : "—";
+    bVal.hidden = editando; bEl.hidden = !editando;
+    bBtn.innerHTML = icono(editando ? "check" : "pencil");
+    bBtn.classList.toggle("on", editando);
+    bBtn.setAttribute("aria-label", editando ? "Guardar presupuesto" : "Editar presupuesto");
+  }
+  function editarPresu() {
+    editando = true; bEl.value = budget ? fmt(budget) : ""; pintarPresu(); bEl.focus(); bEl.select();
+  }
+  function guardarPresu() {
+    const d = digits(bEl.value); budget = d ? parseInt(d, 10) : 0; save(LS.b, budget);
+    editando = false; pintarPresu(); render(); bBtn.focus();
+  }
+  function cancelarPresu() { if (!editando) return; editando = false; pintarPresu(); }
+  bBtn.addEventListener("click", () => { if (editando) guardarPresu(); else editarPresu(); });
+  bEl.addEventListener("input", () => { const d = digits(bEl.value); bEl.value = d ? fmt(parseInt(d, 10)) : ""; });
+  bEl.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") { e.preventDefault(); guardarPresu(); }
+    if (e.key === "Escape") { e.stopPropagation(); cancelarPresu(); bBtn.focus(); }
   });
+  bEl.addEventListener("blur", (e) => { if (editando && e.relatedTarget !== bBtn) guardarPresu(); });
+  pintarPresu();
 
   /* ============ pintar ============ */
   function render() {
     const ck = check(D, sel), s = scores(D, sel);
     const c = C("cpu"), g = C("gpu");
 
-    CATS.forEach((cat) => {
-      const pk = picksEl.querySelector('.pick[data-k="' + cat.k + '"]'), o = C(cat.k);
-      const v = pk.querySelector(".v");
-      v.textContent = o ? o.n : "Sin elegir"; v.classList.toggle("empty", !o);
-      if (!pk.querySelector(".menu").hidden) refreshMenu(pk);
-    });
-
-    paintRig(sel, g, ck.flags);
+    const nombres = {};
+    CATS.forEach((cat) => { const o = C(cat.k); nombres[cat.k] = o ? o.n : ""; });
+    paintRig(sel, g, ck.flags, nombres);
 
     $("m-cpu").style.width = Math.min(100, s.cpu) + "%";
     $("m-gpu").style.width = Math.min(100, s.gpu) + "%";
@@ -195,6 +237,7 @@ function iniciar(D) {
     LEVELS.forEach((lv, i) => {
       const st = goalState(s, lv);
       chipEls[i].className = "chip " + st.lv;
+      chipEls[i].title = st.lbl;
       gh += '<div class="gcard"><h4>' + lv.s + '<span class="vd ' + st.lv + '">' + st.lbl + "</span></h4><p>" + lv.ex + ".</p><p>" +
         (st.by ? "<b>" + st.by + "</b> " : "") + lv.why + '</p><span class="nd">Procesador ' + lv.need.cpu + " · Gráfica " + lv.need.gpu + " · RAM " + lv.need.ram + "GB</span></div>";
     });
@@ -202,46 +245,28 @@ function iniciar(D) {
 
     let rows = "";
     CATS.forEach((cat) => {
-      const o = C(cat.k);
-      if (!o) { rows += '<div class="pitem"><div class="phead static"><span class="pk">' + cat.t + '</span><div class="pmain"><div class="pline"><i class="st"></i><span class="pn empty">Sin elegir</span></div></div></div></div>'; return; }
-      const f = ck.flags[cat.k], isOpen = !!openp[cat.k];
-      const pr = prices[o.id], needs = !!o.te, fijo = fijos[o.id];
-      const price = !needs ? '<span class="pp">incluido</span>'
-        : fijo ? '<span class="pp fijo" title="Precio de data/precios.csv">$' + fmt(fijo) + "</span>"
-        : '<label class="pp"><span class="cur">$</span><input type="text" inputmode="numeric" data-price="' + o.id +
-          '" placeholder="sin precio" aria-label="Precio de ' + o.n + '" value="' + (pr ? fmt(pr) : "") + '"></label>';
-      let h2 = '<div class="pitem' + (isOpen ? " open" : "") + '" data-k="' + cat.k + '"><div class="phead" role="button" tabindex="0" aria-expanded="' + isOpen + '">' +
-        '<span class="pk">' + cat.t + '</span><div class="pmain"><div class="pline"><i class="st ' + f + '" role="img" aria-label="' + FLAGTXT[f] + '" title="' + FLAGTXT[f] + '"></i>' +
-        '<span class="pn">' + o.n + "</span>" + price + CHEV + '</div><div class="ps">' + o.sp + '</div></div></div><div class="pbody">';
-      h2 += '<div class="alc"><b>Alcance</b>' + (o.tags || []).map((t) => '<span class="tag">' + t + "</span>").join("") + "</div>";
-      ck.msgs[cat.k].forEach((m) => { h2 += '<div class="msg ' + m.lv + '">' + m.txt + "</div>"; });
-      const tp = tip(D, sel, cat.k);
-      if (tp) h2 += '<div class="info">' + INFO + "<span>" + tp + "</span></div>";
-      if (needs) h2 += '<div class="copyrow"><code title="' + o.te + '">' + o.te + '</code><button type="button" class="cp" data-copy="' + o.te + '">Copiar</button></div>';
-      rows += h2 + "</div></div>";
+      const o = C(cat.k), f = ck.flags[cat.k], st = o ? ESTADO[f] : "neutral";
+      const tile = '<button type="button" class="tile ' + st + '" data-k="' + cat.k + '" aria-haspopup="dialog" aria-expanded="false" aria-label="Elegir ' + esc(cat.t) + " (" + (o ? FLAGTXT[f] : "sin elegir") + ')" title="' + (o ? FLAGTXT[f] : "Sin elegir") + '">' + iconoPieza(cat.k) + "</button>";
+      const linea1 = '<div class="pl1"><span class="pk">' + esc(cat.t) + '</span><span class="pn' + (o ? "" : " empty") + '">' + (o ? esc(o.n) : "Sin elegir") + "</span>" +
+        (o ? '<span class="pp num">' + precioTxt(o) + "</span>" : "") + "</div>";
+      const linea2 = o
+        ? '<button type="button" class="pl2" data-k="' + cat.k + '" aria-haspopup="dialog" aria-expanded="false" aria-label="Ver ficha de ' + esc(o.n) + '">' + icono("info-box") + '<span class="ps">' + esc(o.sp) + "</span></button>"
+        : '<span class="pl2 static"><span class="ps">Elige con el ícono</span></span>';
+      rows += '<div class="pitem" data-k="' + cat.k + '"><div class="ptx">' + linea1 + linea2 + "</div>" + tile + "</div>";
     });
-    $("plist").innerHTML = rows;
+    plistEl.innerHTML = rows;
 
-    const { total, missing } = totals(D, sel, todos());
+    const { total, missing } = totals(D, sel, precios);
     const tEl = $("total");
     tEl.textContent = total ? "$" + fmt(total) : "—";
     tEl.classList.toggle("over", budget > 0 && total > budget);
-    $("totlab").textContent = total ? (missing ? ("Faltan " + missing + " precio" + (missing > 1 ? "s" : "")) : "Total de las 8 piezas") : "Sin precios todavía";
-    const pct = budget > 0 ? Math.min(100, Math.round(total / budget * 100)) : 0;
-    const bf = $("bfill"); bf.style.width = pct + "%";
-    bf.classList.toggle("over", budget > 0 && total > budget);
-    const bn = $("bnote");
-    if (!total) bn.textContent = "";
-    else if (budget > 0 && total > budget) bn.textContent = "Te pasas por $" + fmt(total - budget) + " del tope" + (missing ? ", y aún faltan precios." : ".");
-    else if (budget > 0) bn.textContent = "Te quedan $" + fmt(budget - total) + " del tope" + (missing ? ", pero aún faltan precios." : ".");
-    else bn.textContent = "";
+    $("totlab").textContent = total && missing ? "Total · faltan " + missing : "Total";
+    tEl.title = budget > 0 && total > budget ? "Te pasas por $" + fmt(total - budget) : "";
 
-    const cols = [[], [], []];
-    GAMES.forEach((ga, i) => {
+    $("games").innerHTML = GAMES.map((ga) => {
       const st = gameState(s, ga);
-      cols[i % 3].push('<div class="grow"><span>' + ga.n + '</span><b class="' + st.lv + '">' + st.lbl + "</b></div>");
-    });
-    $("games").innerHTML = cols.map((c2) => "<div>" + c2.join("") + "</div>").join("");
+      return '<span class="g ' + st.lv + '" title="' + st.lbl + '">' + ga.n + "</span>";
+    }).join("");
 
     const pn = presetName(D, sel);
     $("presetlab").textContent = pn;
@@ -251,7 +276,7 @@ function iniciar(D) {
     });
   }
 
-  /* ---- copiar ---- */
+  /* ---- copiar configuración como texto ---- */
   function copyText(txt, done) {
     function fb() {
       const ta = document.createElement("textarea"); ta.value = txt;
@@ -261,63 +286,13 @@ function iniciar(D) {
     }
     try { navigator.clipboard.writeText(txt).then(done, fb); } catch (e) { fb(); }
   }
-
-  /* ---- lista de piezas ---- */
-  const plistEl = $("plist");
-  function togglePiece(hd) {
-    const k = hd.parentNode.dataset.k; openp[k] = !openp[k]; render();
-    const again = plistEl.querySelector('.pitem[data-k="' + k + '"] .phead'); if (again) again.focus();
-  }
-  plistEl.addEventListener("click", (e) => {
-    if (e.target.closest("input,.pp")) return;
-    const cp = e.target.closest(".cp");
-    if (cp) { copyText(cp.dataset.copy, () => { cp.textContent = "Copiado"; setTimeout(() => { cp.textContent = "Copiar"; }, 1400); }); return; }
-    const hd = e.target.closest(".phead");
-    if (hd && !hd.classList.contains("static")) togglePiece(hd);
-  });
-  plistEl.addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && e.target.closest("input[data-price]")) { e.preventDefault(); return; }
-    if (e.target.closest("input,.pp")) return;
-    if ((e.key === "Enter" || e.key === " ") && e.target.classList.contains("phead")) { e.preventDefault(); togglePiece(e.target); }
-  });
-  plistEl.addEventListener("input", (e) => {
-    const inp = e.target.closest("input[data-price]"); if (!inp) return;
-    const id = inp.dataset.price, d = digits(inp.value), pos = inp.selectionStart;
-    if (d) prices[id] = parseInt(d, 10); else delete prices[id];
-    guardar(LS.p, prices);
-    const before = inp.value.length; render();
-    const again = document.querySelector('input[data-price="' + id + '"]');
-    if (again) {
-      again.focus(); const dl = again.value.length - before;
-      try { again.setSelectionRange(pos + dl, pos + dl); } catch (err) { /* campo sin selección */ }
-    }
-  });
-
-  /* ---- copiar, compartir e imprimir ---- */
-  function avisar(txt) {
-    const tag = $("copied");
-    tag.textContent = txt; tag.hidden = false;
-    clearTimeout(avisar.t); avisar.t = setTimeout(() => { tag.hidden = true; }, 1800);
-  }
   $("copy").addEventListener("click", () => {
-    copyText(summaryText(D, sel, todos(), budget, urlActual()), () => avisar("Copiado"));
-  });
-  // En el celular abre el menú Compartir del sistema (WhatsApp, correo...). Si no existe, copia.
-  $("share").addEventListener("click", () => {
-    const texto = summaryText(D, sel, todos(), budget, urlActual());
-    if (navigator.share) {
-      navigator.share({ title: "Clon PC · " + presetName(D, sel), text: texto }).catch(() => { /* cancelado */ });
-    } else {
-      copyText(texto, () => avisar("Copiado con enlace"));
-    }
-  });
-  $("print").addEventListener("click", () => {
-    $("impresion").innerHTML = htmlImpresion(D, sel, todos(), budget, urlActual(),
-      new Date().toLocaleDateString("es-CO", { dateStyle: "long" }));
-    window.print();
+    const b = $("copy");
+    copyText(summaryText(D, sel, precios, budget), () => {
+      b.textContent = "Copiado"; clearTimeout(b.t); b.t = setTimeout(() => { b.textContent = "Copiar configuración"; }, 1600);
+    });
   });
 
-  openFromFlags();
   render();
 }
 
@@ -330,3 +305,4 @@ cargarDatos()
     p.hidden = false;
     console.error(err);
   });
+

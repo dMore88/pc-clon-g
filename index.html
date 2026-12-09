@@ -6,7 +6,7 @@
 <title>Clon PC</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/componentes.css">
@@ -15,84 +15,95 @@
 </head>
 <body>
 
-<div class="topwrap">
-<div class="shell">
-  <div class="row1">
-    <div class="brand">
-      <h1>Clon PC</h1>
-      <p>Define socket, memoria y tamaño.</p>
-    </div>
-    <div class="presetdd" id="presetdd">
-      <button type="button" class="presetbtn" id="presetbtn" aria-expanded="false" aria-haspopup="listbox"><span id="presetlab">Ninguno</span>
-        <svg class="ch" width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><path d="M2 4l3.5 3.5L9 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-      <div class="menu" id="presetmenu" hidden></div>
-    </div>
-  </div>
-  <div class="picks" id="picks"></div>
-</div>
-</div>
-
-<div class="shell">
 <p class="errordatos" id="errordatos" role="alert" hidden></p>
-<div class="aviso" id="compartido" role="status" hidden>
-  <p><b>Estás viendo una configuración compartida.</b> Lo que tenías guardado en este navegador sigue intacto.</p>
-  <div class="aviso-acc"><button type="button" class="btn sec" id="volver">Volver a la mía</button><button type="button" class="btn" id="quedarme">Quedarme con esta</button></div>
-</div>
-<div class="main">
-  <section class="card">
-    <h2>Armado</h2>
-    <div class="rigbox">
-      <svg id="rig" viewBox="0 0 620 360" role="img" aria-labelledby="rigt"><title id="rigt">Vista isométrica del equipo con las piezas elegidas</title></svg>
-      <div class="money">
-        <div><label for="budget">Tope (COP)</label><input id="budget" type="text" inputmode="numeric"></div>
-        <div class="tot"><small id="totlab">Sin precios todavía</small><b id="total">—</b></div>
-      </div>
-    </div>
+
+<div class="app">
+  <!-- zona izquierda: marca, medidores y ayuda -->
+  <aside class="zona izq">
+    <header class="marca">
+      <h1>Clon PC</h1>
+      <p>Arma tu consola de juegos personalizada</p>
+    </header>
     <div class="meters">
-      <div>
-        <div class="mh"><b>Procesador</b><span id="ml-cpu">Sin elegir</span></div>
+      <div class="meter">
+        <div class="mh"><span class="mt">Procesador <button type="button" class="ib" data-pop="escala" aria-label="Qué significa la escala" aria-expanded="false"></button></span><span id="ml-cpu">Sin elegir</span></div>
         <div class="track"><div class="fill" id="m-cpu" style="width:0%"></div></div>
         <div class="tks" id="tks-cpu"></div>
       </div>
-      <div>
-        <div class="mh"><b>Tarjeta gráfica</b><span id="ml-gpu">Sin elegir</span></div>
+      <div class="meter">
+        <div class="mh"><span class="mt">Tarjeta gráfica <button type="button" class="ib" data-pop="escala" aria-label="Qué significa la escala" aria-expanded="false"></button></span><span id="ml-gpu">Sin elegir</span></div>
         <div class="track"><div class="fill" id="m-gpu" style="width:0%"></div></div>
         <div class="tks" id="tks-gpu"></div>
       </div>
     </div>
-    <p class="hintline">Escala propia de 0 a 100, estimada para comparar piezas entre sí. No son mediciones.</p>
+    <button type="button" class="btn-ic ayuda" id="ayuda" data-pop="ayuda" aria-label="Cómo leer esto y fuentes" aria-expanded="false"></button>
+  </aside>
+
+  <!-- zona central: dinero, diagrama, niveles y lo que corre -->
+  <main class="zona centro">
+    <div class="money">
+      <div class="presu">
+        <label for="budget" id="budgetlab">Presupuesto (COP)</label>
+        <div class="presu-v" id="presu">
+          <b id="budgetv" class="num">—</b>
+          <input id="budget" type="text" inputmode="numeric" class="num" hidden aria-labelledby="budgetlab">
+          <button type="button" class="ib" id="budgetedit" aria-label="Editar presupuesto"></button>
+        </div>
+      </div>
+      <div class="tot"><span id="totlab">Total</span><b id="total" class="num">—</b></div>
+    </div>
+    <svg id="rig" viewBox="0 0 620 360" role="img" aria-labelledby="rigt"><title id="rigt">Vista isométrica del equipo con las piezas elegidas</title></svg>
     <div class="goals" id="goals"></div>
     <div class="gdetail" id="gdetail"></div>
-  </section>
+    <section class="games">
+      <h2>Con esta configuración funciona</h2>
+      <div class="gamegrid" id="games"></div>
+    </section>
+  </main>
 
-  <section class="card">
-    <h2>Configuración</h2>
+  <!-- zona derecha: configuración -->
+  <section class="zona der" aria-labelledby="cfgt">
+    <div class="cfg-head">
+      <h2 id="cfgt" title="Configuración">Config.</h2>
+      <div class="presetdd" id="presetdd">
+        <button type="button" class="presetbtn" id="presetbtn" aria-expanded="false" aria-haspopup="listbox"><span id="presetlab">Ninguno</span><span id="presetch"></span></button>
+        <div class="menu" id="presetmenu" hidden></div>
+      </div>
+    </div>
     <div class="plist" id="plist"></div>
-    <div class="bbar"><i id="bfill" style="width:0%"></i></div>
-    <p class="note-small" id="bnote"></p>
-    <div class="actions"><span class="okmsg" id="copied" role="status" hidden>Copiado</span><button type="button" class="btn sec" id="print">Imprimir o PDF</button><button type="button" class="btn sec" id="share">Compartir</button><button type="button" class="btn" id="copy">Copiar configuración</button></div>
+    <div class="actions"><button type="button" class="btn" id="copy">Copiar configuración</button></div>
   </section>
 </div>
 
-<section class="card gamesec">
-  <h2>Qué podrías correr con esta configuración</h2>
-  <div class="gamegrid" id="games"></div>
-</section>
+<!-- ventanas flotantes: se abren una a la vez -->
+<div class="velo" id="velo" hidden></div>
 
-<footer class="src">
-  <h3>Cómo leer esto</h3>
-  <p>Las columnas de potencia y alcance son mi estimación para ordenar las piezas entre sí, no pruebas medidas. Los umbrales sí vienen de requisitos publicados: RPCS3 pone al Ryzen 5 5600 con una RTX 2060 o RX 5600 XT y 16GB en su nivel recomendado, y el mod Football Life pide como recomendado un procesador tipo Ryzen 7 3700X con una gráfica tipo GTX 980. Para la Xbox Series S las fuentes no coinciden: una la ubica cerca de una RX 6600 y otra, de una GTX 1650 Super. Los vatios de fuente son los que recomienda el fabricante de cada gráfica junto a un Ryzen 5 o 7. Los nombres son genéricos, no modelos exactos de marca. Los precios que vienen de la lista de precios del proyecto se ven en cualquier dispositivo y no se editan aquí. Los que escribes a mano se guardan solo en este navegador: no pasan a otro dispositivo ni me llegan a mí. Para eso usa Copiar configuración y pégalo en el chat. Compartir e Imprimir llevan un enlace que abre esta misma configuración; la configuración va en el enlace y no se guarda en ningún servidor.</p>
-  <h3>Fuentes</h3>
-  <ul>
-    <li><a href="https://rpcs3.net/quickstart">RPCS3</a>, con sus requisitos 2026 en <a href="https://www.notebookcheck.net/Official-RPCS3-system-requirements-are-here.1268415.0.html">Notebookcheck</a> y <a href="https://www.dsogaming.com/news/playstation-3-emulator-rpcs3-gets-official-2026-pc-requirements/">DSOGaming</a></li>
-    <li><a href="https://www.pessmokepatch.com/p/requirements.html">Requisitos de Football Life</a></li>
-    <li><a href="https://dlcdnets.asus.com.cn/pub/ASUS/Accessory/Power_Supply/Manual/RECOMMENDED_PSU_TABLE.pdf">Fuentes recomendadas, ASUS</a> y <a href="https://support.nzxt.com/hc/en-us/articles/43422053619099-What-Power-Supply-do-I-need-for-my-build">NZXT</a></li>
-    <li><a href="https://www.tomshardware.com/pc-components/cpus/amd-ryzen-5-8600g-cpu-review/3">Tom's Hardware sobre la integrada del Ryzen 5 8600G</a></li>
-    <li><a href="https://www.digitalcitizen.life/ddr5-ram-prices-surge-in-2026-as-32gb-kits-reach-450-amid-global-memory-shortage/">Precios de RAM en la escasez de 2026</a> y <a href="https://www.pcgamer.com/hardware/memory/ram-and-storage-is-ridiculously-expensive-right-now-because-of-drumroll-ai-of-course-and-theres-little-reason-to-think-prices-will-drop-any-time-soon/">PC Gamer</a></li>
-    <li><a href="https://pg.asrock.com/general/news.asp?id=4723">ASRock sobre el BIOS para Ryzen 5000 en placas B450</a></li>
-  </ul>
-</footer>
+<div class="pop" id="pop-escala" role="dialog" aria-labelledby="pop-escala-t" hidden>
+  <div class="pop-h"><span id="pop-escala-t">Escala propia</span><button type="button" class="cerrar" aria-label="Cerrar"></button></div>
+  <p>Escala propia de 0 a 100, estimada para comparar piezas entre sí. No son mediciones. Las rayitas marcan el mínimo de cada nivel.</p>
 </div>
-<div class="impresion" id="impresion" aria-hidden="true"></div>
+
+<div class="pop ancho" id="pop-ayuda" role="dialog" aria-labelledby="pop-ayuda-t" hidden>
+  <div class="pop-h"><span id="pop-ayuda-t">Cómo leer esto</span><button type="button" class="cerrar" aria-label="Cerrar"></button></div>
+  <div class="pop-scroll">
+    <p>La potencia (0 a 100) y el alcance son mi estimación para ordenar las piezas entre sí, no pruebas medidas. Los umbrales sí vienen de requisitos publicados: RPCS3 pone al Ryzen 5 5600 con una RTX 2060 o RX 5600 XT y 16GB en su nivel recomendado, y el mod Football Life pide un procesador tipo Ryzen 7 3700X con una gráfica tipo GTX 980. Para la Xbox Series S las fuentes no coinciden: una la ubica cerca de una RX 6600 y otra, de una GTX 1650 Super. Los vatios de fuente son los que recomienda el fabricante de cada gráfica junto a un Ryzen 5 o 7. Los nombres son genéricos, no modelos exactos de marca.</p>
+    <p>Los precios salen de la lista de precios del proyecto; un guion indica que falta el precio. Para pasarme la configuración usa Copiar configuración y pégala en el chat.</p>
+    <h3>Fuentes</h3>
+    <ul>
+      <li><a href="https://rpcs3.net/quickstart">RPCS3</a>, con sus requisitos 2026 en <a href="https://www.notebookcheck.net/Official-RPCS3-system-requirements-are-here.1268415.0.html">Notebookcheck</a> y <a href="https://www.dsogaming.com/news/playstation-3-emulator-rpcs3-gets-official-2026-pc-requirements/">DSOGaming</a></li>
+      <li><a href="https://www.pessmokepatch.com/p/requirements.html">Requisitos de Football Life</a></li>
+      <li><a href="https://dlcdnets.asus.com.cn/pub/ASUS/Accessory/Power_Supply/Manual/RECOMMENDED_PSU_TABLE.pdf">Fuentes recomendadas, ASUS</a> y <a href="https://support.nzxt.com/hc/en-us/articles/43422053619099-What-Power-Supply-do-I-need-for-my-build">NZXT</a></li>
+      <li><a href="https://www.tomshardware.com/pc-components/cpus/amd-ryzen-5-8600g-cpu-review/3">Tom's Hardware sobre la integrada del Ryzen 5 8600G</a></li>
+      <li><a href="https://www.digitalcitizen.life/ddr5-ram-prices-surge-in-2026-as-32gb-kits-reach-450-amid-global-memory-shortage/">Precios de RAM en la escasez de 2026</a> y <a href="https://www.pcgamer.com/hardware/memory/ram-and-storage-is-ridiculously-expensive-right-now-because-of-drumroll-ai-of-course-and-theres-little-reason-to-think-prices-will-drop-any-time-soon/">PC Gamer</a></li>
+      <li><a href="https://pg.asrock.com/general/news.asp?id=4723">ASRock sobre el BIOS para Ryzen 5000 en placas B450</a></li>
+    </ul>
+    <p class="iconos-cred">Íconos: <a href="https://github.com/halfmage/pixelarticons">pixelarticons</a> (licencia MIT).</p>
+  </div>
+</div>
+
+<div class="pop" id="pop-ficha" role="dialog" aria-labelledby="pop-ficha-t" hidden></div>
+
+<div class="pop sel" id="pop-sel" role="dialog" aria-labelledby="pop-sel-t" hidden></div>
+
 </body>
 </html>

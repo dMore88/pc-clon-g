@@ -3,7 +3,7 @@
   "categorias": [
     {
       "k": "board",
-      "t": "Placa",
+      "t": "Motherboard",
       "piezas": [
         {
           "id": "b450m",
@@ -119,7 +119,7 @@
     },
     {
       "k": "cpu",
-      "t": "Procesador",
+      "t": "Chip",
       "piezas": [
         {
           "id": "r5500",
@@ -356,7 +356,7 @@
     },
     {
       "k": "ram",
-      "t": "Memoria",
+      "t": "RAM",
       "piezas": [
         {
           "id": "d4_8",
@@ -442,7 +442,7 @@
     },
     {
       "k": "gpu",
-      "t": "Gráfica",
+      "t": "GPU",
       "piezas": [
         {
           "id": "igpu",
@@ -625,7 +625,7 @@
     },
     {
       "k": "case",
-      "t": "Caja",
+      "t": "Case",
       "piezas": [
         {
           "id": "itx",

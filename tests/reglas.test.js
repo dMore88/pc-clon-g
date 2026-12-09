@@ -114,24 +114,3 @@ test("data/precios.csv tiene cada pieza que se compra, sin ids de más", () => {
   const compra = D.CATS.flatMap((c) => c.piezas.filter((o) => o.te).map((o) => o.id)).sort();
   assert.deepEqual(enCSV, compra, "corre npm run plantilla para ponerlo al día");
 });
-
-/* ============ compartir ============ */
-import { enlaceDe, leerEnlace } from "../js/compartir.js";
-
-test("enlace: ida y vuelta conserva piezas, tope y precios escritos", () => {
-  const sel = { ...D.PRESETS[1].s, ssd: null };
-  const h = enlaceDe(D, sel, 1200000, { r5600: 450000, w550: 200000, rx6600: 999 });
-  assert.equal(h, "#c=b550m.r5600.d4_16.gtx1650.-.matxc.w550.stock&t=1200000&p=r5600:450000,w550:200000");
-  assert.deepEqual(leerEnlace(D, h), { sel, budget: 1200000, prices: { r5600: 450000, w550: 200000 } });
-});
-
-test("enlace: ignora ids que no existen, precios raros y hashes ajenos", () => {
-  const r = leerEnlace(D, "#c=zzz.r5600&p=r5600:abc,b550m:100&t=-5");
-  assert.equal(r.sel.board, null);
-  assert.equal(r.sel.cpu, "r5600");
-  assert.equal(r.sel.ram, null);
-  assert.equal(r.budget, null);
-  assert.deepEqual(r.prices, {});
-  assert.equal(leerEnlace(D, ""), null);
-  assert.equal(leerEnlace(D, "#otra-cosa"), null);
-});

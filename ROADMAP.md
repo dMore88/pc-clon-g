@@ -22,10 +22,11 @@ Orden sugerido; el dueño del proyecto decide la prioridad.
 - [x] Sacar el Xbox original de Era PS2 (lo subía a 52/15 y dejaba al Ryzen 5 5600G con integrada en No alcanza). Pasó a HD exigente.
 - [ ] Recuperar un preset "sin tarjeta de video" (Ryzen 7 8700G con DDR5) si se quiere un atajo aparte.
 - [ ] Historial de versiones de una configuración (comparar dos armados).
-- [x] Vista para imprimir o compartir la lista de compra.
+- [x] ~~Vista para imprimir o compartir la lista de compra~~: quitada en el rediseño PS1; queda Copiar configuración.
 
 ## Interfaz
-- [ ] Tema visual PS1 sobre los tokens de `css/tokens.css`.
+- [x] Tema visual PS1 sobre los tokens de `css/tokens.css` (rediseño del usuario en Figma).
+- [ ] Revisar el estilo gráfico del diagrama isométrico.
 - [ ] Escala 0-100 anclada a un benchmark público citado (propuesta, sin decidir).
 
 ## Ideas descartadas por ahora

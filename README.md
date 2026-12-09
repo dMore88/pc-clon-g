@@ -6,16 +6,14 @@ Publicada en **https://dmore88.github.io/pc-clon-g/** (se actualiza sola con cad
 
 ## Cómo se usa
 
-- Elige un preset o arma pieza por pieza desde la barra superior.
-- El diagrama isométrico se va llenando; los medidores y los chips de nivel muestran hasta dónde llega.
-- En **Configuración** abre cada pieza para ver su alcance, recomendaciones y el término de búsqueda para Amazon (en inglés, botón Copiar). Escribe el precio que encuentres.
-- **Copiar configuración** deja un resumen de texto con piezas, precios, total, avisos, niveles y un enlace.
-- **Compartir** abre el menú del celular (WhatsApp, correo...) con ese resumen y el enlace; en el PC lo copia.
-- **Imprimir o PDF** arma una lista de compra de una página: piezas, términos de búsqueda, precios, compatibilidad, niveles y el enlace.
+Tres zonas en horizontal (en el celular, una columna):
 
-El enlace guarda la configuración en la URL (después de `#`), sin servidor. Quien lo abre ve tu armado con un aviso; lo que tenía guardado en su navegador no cambia hasta que elige **Quedarme con esta**.
+- **Izquierda:** medidores de procesador y gráfica. El ícono ⓘ explica la escala; el botón **?** de abajo abre "Cómo leer esto" y las fuentes.
+- **Centro:** presupuesto (se edita con el lápiz) y total, el diagrama isométrico, los chips de nivel y la lista "Con esta configuración funciona" (lo que no corre se ve apagado).
+- **Derecha:** el preset y las 8 piezas. El **ícono** de cada pieza abre el selector; su color dice el estado (verde encaja, ámbar con reservas, rojo no encaja, gris sin elegir). La **segunda línea** abre la ficha: precio, ficha técnica, término de búsqueda para Amazon (en inglés, se selecciona para copiar) y avisos.
+- **Copiar configuración** deja en el portapapeles un resumen de texto con piezas, precios, total, avisos y niveles.
 
-Los precios de `data/precios.csv` se ven en cualquier dispositivo y no se editan en la app. Los que escribas a mano en la app (solo para piezas sin precio en el CSV) se guardan solo en ese navegador.
+Los precios salen solo de `data/precios.csv`; si una pieza no tiene precio se ve un guion. El presupuesto y las piezas elegidas se guardan en el navegador.
 
 ## Abrirla en tu PC
 
@@ -32,16 +30,16 @@ y entrar a http://localhost:8080. (Sin Node: `python3 -m http.server 8080`.)
 | Ruta | Qué es |
 |---|---|
 | `index.html` | Estructura de la página. |
-| `css/tokens.css` | Colores, tipografías, radios y sombras. Un tema nuevo solo cambia este archivo. |
+| `css/tokens.css` | Tema PS1: primitivos por tono, roles, tipografía, radios y bordes (mismos nombres que en Figma). |
 | `css/base.css` | Reglas generales. |
-| `css/componentes.css` | Botones, menús, chips, medidores, avisos. |
+| `css/componentes.css` | Botones, menús, chips, medidores, fichas de pieza, insignias y ventanas flotantes. |
 | `css/app.css` | Distribución de la página y el diagrama. |
 | `js/app.js` | Interfaz: estado, eventos y pintado. |
 | `js/reglas.js` | Compatibilidad, recomendaciones, puntajes y niveles (funciones puras). |
 | `js/rig.js` | Diagrama isométrico. |
 | `js/datos.js`, `js/formato.js` | Carga de datos y formato COP. |
 | `js/precios.js` | Lectura y escritura de `precios.csv`. |
-| `js/compartir.js`, `js/imprimir.js` | Enlace para compartir y lista de compra para imprimir. |
+| `js/iconos.js` | Íconos en pixel art ([pixelarticons](https://github.com/halfmage/pixelarticons), MIT) y los de pieza y estado. |
 | `data/catalogo.json` | Piezas por categoría, con sus etiquetas de Alcance (`tags`). |
 | `data/niveles.json` | Niveles y umbrales. `marca` pone la rayita del nivel en el medidor. |
 | `data/presets.json` | Atajos que llenan las 8 piezas. |
@@ -74,7 +72,7 @@ npm test
 npm run smoke
 ```
 
-`npm test` revisa las reglas y los datos sin navegador. `npm run smoke` abre la app, recorre los presets, revisa el estado esperado de cada nivel, una combinación incompatible y que no haya errores en consola.
+`npm test` revisa las reglas y los datos sin navegador. `npm run smoke` abre la app, recorre los presets y el estado esperado de cada nivel, el selector, la ficha, las ventanas, el presupuesto, Copiar configuración, los precios del CSV, la vista de celular y que no haya errores en consola.
 
 ## Datos al día de
 

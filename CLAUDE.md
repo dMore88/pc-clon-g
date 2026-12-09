@@ -8,7 +8,7 @@ Estado actual: HTML, CSS y JS puros divididos en archivos, sin build ni framewor
 
 - Habla español (Colombia). Toda la interfaz y los textos van en español.
 - Presupuesto: 1.000.000 COP como meta, hasta 1.500.000 COP. Precios en COP, sin decimales, formato `1.500.000`.
-- Compra en Amazon de EE. UU. Por eso cada pieza trae un término de búsqueda **en inglés** para copiar y pegar (no hay enlace a Amazon). Los precios los escribe él a mano porque Claude no puede consultar tiendas.
+- Compra en Amazon de EE. UU. Por eso cada pieza trae un término de búsqueda **en inglés** para copiar y pegar (no hay enlace a Amazon). Los precios los escribe él en `data/precios.csv` porque Claude no puede consultar tiendas.
 - Uso ocasional del equipo: no pagar potencia que no va a usar.
 - Va conectado al TV por HDMI y se juega con un control de Xbox que ya tiene.
 - A futuro lejano, quiere reemplazar su Xbox Series S por este PC mejorando una pieza a la vez.
@@ -18,16 +18,17 @@ Estado actual: HTML, CSS y JS puros divididos en archivos, sin build ni framewor
 - Solo el camino "PC armado". Mini PC y tablet se evaluaron en `docs/guia-pc.md` y quedaron fuera de la app.
 - Sin columna de precio usado y sin periféricos (control, teclado, cable).
 - Nada de nombrar juegos concretos en los niveles ni en los presets. Se habla de **grupos de consolas** y de **tipos de juego por exigencia**; los juegos van como ejemplos. (La lista "Qué podrías correr" sí nombra juegos y emuladores, a propósito.)
-- Los precios viven en `data/precios.csv` (COP, los escribe el usuario; la app solo los muestra). Mientras una pieza no tenga precio en el CSV, se puede escribir a mano y queda en `localStorage`. Para pasárselos a Claude existe el botón **Copiar configuración**.
-- Compartir sin servidor: la configuración viaja en el hash de la URL (`#c=...&t=...&p=...`, ver `js/compartir.js`). Al abrir un enlace no se guarda nada hasta que la persona elige "Quedarme con esta". También hay botón Compartir (menú del sistema en el celular) e Imprimir o PDF.
+- Los precios viven solo en `data/precios.csv` (COP, los escribe el usuario; la app solo los muestra). Sin precio se ve un guion. No hay precios a mano en la app.
+- Sin Compartir, sin enlace en la URL y sin Imprimir (quitados en el rediseño PS1). Solo **Copiar configuración**, que deja texto plano en el portapapeles para pegarlo en el chat.
 - Sin indicador de "nivel" dentro de la tarjeta de configuración: los chips de nivel bajo el diagrama ya lo dicen.
-- Pocos puntos de color: selectores y menús sin puntos; el punto de estado vive solo junto al nombre de cada pieza en la configuración. En los menús las piezas problemáticas dicen "No compatible" o "Con reservas" en texto.
+- El estado de cada pieza va en el fondo de su ícono (verde encaja, ámbar con reservas, rojo no encaja, gris sin elegir). En el selector cada opción lleva su insignia y dice "No compatible" o "Con reservas" en texto.
+- El selector de pieza se abre **solo** con el ícono de la pieza; la ficha se abre y cierra desde la segunda línea de la fila. "Escala propia" y "Cómo leer esto + Fuentes" van en ventanas flotantes. En el celular las ventanas salen como hoja desde abajo.
 
 ## Modelo de datos (`data/`)
 
-`catalogo.json` tiene `categorias` (board, cpu, ram, gpu, ssd, case, psu, cool), cada una con sus `piezas`. Cada pieza lleva `id`, `n` (nombre), `mini` (descripción corta del menú), `sp` (ficha técnica), `pw` (etiqueta de potencia), `te` (término de búsqueda en inglés; vacío = no se compra), `tags` (etiquetas cortas de "Alcance") y campos propios según la categoría (socket, tipo de RAM, factor de forma, `cpu` y `gpu` en escala 0-100, vatios, largos, etc.). `niveles.json` guarda los niveles y umbrales (`marca` = en qué medidor se dibuja su rayita), `presets.json` los atajos, `juegos.json` la lista "Qué podrías correr" y `precios.csv` los precios en COP (los llena el usuario; `npm run plantilla` lo sincroniza con el catálogo sin borrar precios). Un precio del CSV se muestra fijo; las piezas sin precio en el CSV conservan el campo para escribirlo a mano, que se guarda en `localStorage`. Las reglas que usan esos campos viven en `js/reglas.js`.
+`catalogo.json` tiene `categorias` (board, cpu, ram, gpu, ssd, case, psu, cool), cada una con sus `piezas`. Cada pieza lleva `id`, `n` (nombre), `mini` (descripción corta del menú), `sp` (ficha técnica), `pw` (etiqueta de potencia), `te` (término de búsqueda en inglés; vacío = no se compra), `tags` (etiquetas cortas de "Alcance") y campos propios según la categoría (socket, tipo de RAM, factor de forma, `cpu` y `gpu` en escala 0-100, vatios, largos, etc.). `niveles.json` guarda los niveles y umbrales (`marca` = en qué medidor se dibuja su rayita), `presets.json` los atajos, `juegos.json` la lista "Qué podrías correr" y `precios.csv` los precios en COP (los llena el usuario; `npm run plantilla` lo sincroniza con el catálogo sin borrar precios). El título de cada categoría (`t`) es el que se ve en la lista: Motherboard, Chip, RAM, GPU, Disco, Case, Fuente, Disipador. Las reglas que usan esos campos viven en `js/reglas.js`.
 
-Escala 0-100: es **estimación propia** para ordenar piezas entre sí, no mediciones. Debe decirse en la interfaz (ya lo dice). La gráfica integrada de un procesador usa su campo `ig` como puntaje de gráfica cuando la gráfica elegida es "Ninguna, usar la integrada".
+Escala 0-100: es **estimación propia** para ordenar piezas entre sí, no mediciones. Debe decirse en la interfaz (ventana del ícono ⓘ junto a cada medidor). La gráfica integrada de un procesador usa su campo `ig` como puntaje de gráfica cuando la gráfica elegida es "Ninguna, usar la integrada".
 
 ## Niveles (umbrales mínimos, escala propia)
 
@@ -52,7 +53,7 @@ Socket procesador-placa; BIOS de B450 con Ryzen 5000; tipo de RAM (DDR4/DDR5) y 
 
 ## Diseño
 
-Referencia en Figma, ver `docs/figma.md`. Estilo: tarjetas claras sobre fondo beige, tipografías Archivo (títulos), Public Sans (texto) e IBM Plex Mono (datos), un solo acento azul, verde/ámbar/rojo solo para estado. Tema claro y oscuro por variables CSS. Diagrama isométrico en SVG con piezas fantasma punteadas que "caen" al elegirse.
+Referencia en Figma, ver `docs/figma.md`. Tema único PS1: fondo azul noche, tres zonas en horizontal (medidores, diagrama, configuración), tipografías Press Start 2P (títulos y cifras) y VT323 (todo lo demás), ventanas flotantes de plástico gris, íconos pixelarticons. Un solo acento azul; verde, ámbar y rojo solo para estado. Tokens en dos capas (primitivos por tono y roles), con los mismos nombres que las variables de Figma. Diagrama isométrico en SVG con piezas fantasma punteadas que "caen" al elegirse; su estilo está pendiente de revisar.
 
 ## Cómo trabajar aquí
 
@@ -61,5 +62,5 @@ Referencia en Figma, ver `docs/figma.md`. Estilo: tarjetas claras sobre fondo be
 - Colores, tipografías, radios y sombras solo como variables de `css/tokens.css`; los componentes no llevan valores sueltos.
 - Los datos del catálogo caducan (RAM y SSD están caros en 2026 por la demanda de IA). Si se agregan piezas, mantener `te` en inglés y la escala 0-100 coherente con las vecinas.
 - No inventar precios. Los precios los escribe el usuario.
-- Texto de interfaz en español, sin anglicismos innecesarios.
+- Texto de interfaz en español; se aceptan términos en inglés comunes en Colombia (MOTHERBOARD, GPU, CASE...).
 - Respuestas al usuario: concisas y en español; si pide opinión, en pocas líneas.
