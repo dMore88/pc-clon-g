@@ -1,7 +1,7 @@
 /* Distribución de la página y piezas propias de Clon PC. */
 
 /* ---- tres zonas en horizontal ---- */
-.app{display:grid;grid-template-columns:300px minmax(0,1fr) 350px;gap:50px;max-width:1600px;margin:0 auto;padding:20px;min-height:100vh;align-items:start}
+.app{display:grid;grid-template-columns:340px minmax(0,1fr) 420px;gap:40px;max-width:1600px;margin:0 auto;padding:20px;min-height:100vh;align-items:start}
 .zona{min-width:0}
 .izq{position:sticky;top:20px;height:calc(100vh - 40px);display:flex;flex-direction:column;gap:30px}
 .izq .ayuda{margin-top:auto}
@@ -9,23 +9,23 @@
 .der{display:flex;flex-direction:column;gap:10px}
 
 /* ---- marca ---- */
-.marca h1{font:var(--font-size-3xl)/1 var(--font-heading);letter-spacing:var(--letter-spacing-wider)}
+.marca h1{font:var(--font-size-heading-xl)/1 var(--font-heading);letter-spacing:var(--letter-spacing-wider)}
 .marca p{margin-top:6px;font-size:var(--font-size-sm);line-height:var(--line-height-xs-tight);letter-spacing:var(--letter-spacing-wide);color:var(--color-text-muted)}
 
 /* ---- medidores ---- */
 .meters{display:flex;flex-direction:column;gap:14px}
 .mh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px;line-height:var(--line-height-md-tight)}
 .mt{display:inline-flex;align-items:center;gap:6px;letter-spacing:var(--letter-spacing-wide)}
-.mh>span:last-child{color:var(--color-text-muted);text-align:right}
+.mh>span:last-child{color:var(--color-text-muted);text-align:right;font-size:var(--font-size-xs);white-space:nowrap}
 
 /* ---- presupuesto y total ---- */
 .money{display:flex;justify-content:flex-end;gap:20px;text-align:right}
 .money label,.tot>span{display:block;font-size:var(--font-size-sm);line-height:var(--line-height-sm-tight);color:var(--color-text-muted)}
 .presu-v{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:4px;min-height:22px}
-#budgetv,#total{display:block;font:var(--font-size-md)/1 var(--font-heading)}
+#budgetv,#total{display:block;font:var(--font-size-heading-md)/1 var(--font-heading)}
 .tot #total{margin-top:8px}
 #total.over{color:var(--color-bad)}
-#budget{width:12ch;font:var(--font-size-md)/1 var(--font-heading);text-align:right;color:var(--color-text);background:var(--color-surface-2);border:var(--border-width) solid var(--color-accent);border-radius:var(--radius-none);padding:2px 6px}
+#budget{width:12ch;font:var(--font-size-heading-md)/1 var(--font-heading);text-align:right;color:var(--color-text);background:var(--color-surface-2);border:var(--border-width) solid var(--color-accent);border-radius:var(--radius-none);padding:2px 6px}
 #budget:focus{outline:none}
 
 /* ---- diagrama isométrico ---- */
@@ -52,14 +52,14 @@
 
 /* ---- lo que corre ---- */
 .games h2{font-size:var(--font-size-md);line-height:var(--line-height-md-tight);margin-bottom:10px}
-.gamegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 20px}
+.gamegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px}
 .g{font-size:var(--font-size-xs);line-height:var(--line-height-xs);letter-spacing:var(--letter-spacing-wide)}
 .g.warn{color:var(--color-warn)}
 .g.bad{color:var(--color-line)}
 
 /* ---- configuración ---- */
 .cfg-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.cfg-head h2{font:var(--font-size-xs)/1 var(--font-heading);text-transform:uppercase;color:var(--color-text-muted)}
+.cfg-head h2{font:var(--font-size-heading-sm)/1 var(--font-heading);text-transform:uppercase;color:var(--color-text-muted)}
 .presetdd{position:relative}
 .plist{display:flex;flex-direction:column}
 .pitem{display:flex;align-items:center;gap:20px;padding:10px 0;border-bottom:1px solid var(--color-line)}
@@ -110,7 +110,7 @@
   .gamegrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:699px){
-  .marca h1{font-size:var(--font-size-2xl)}
+  .marca h1{font-size:var(--font-size-heading-lg)}
   /* en pantallas chicas el diagrama va sin etiquetas: la lista ya dice qué es cada pieza */
   .lbl,.lead{display:none}
   .goals{grid-template-columns:minmax(0,1fr);gap:6px}

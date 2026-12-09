@@ -67,8 +67,8 @@
 .badge.neutral .fondo{fill:var(--color-neutral)}.badge.neutral .glifo{fill:var(--color-neutral-soft)}
 
 /* ---- ventana flotante (plástico gris) ---- */
-.pop{position:absolute;z-index:60;width:320px;max-width:calc(100vw - 24px);display:flex;flex-direction:column;gap:8px;padding:10px;background:var(--color-surface-inverse);border:var(--border-width) solid var(--color-line-strong);color:var(--color-text-inverse);font-size:var(--font-size-sm);line-height:var(--line-height-sm)}
-.pop.ancho{width:440px}
+.pop{position:absolute;z-index:60;width:400px;max-width:calc(100vw - 24px);display:flex;flex-direction:column;gap:8px;padding:10px;background:var(--color-surface-inverse);border:var(--border-width) solid var(--color-line-strong);color:var(--color-text-inverse);font-size:var(--font-size-sm);line-height:var(--line-height-sm)}
+.pop.ancho{width:520px}
 .pop-h{display:flex;align-items:center;gap:8px;font-size:var(--font-size-xs);line-height:var(--line-height-xs-tight);letter-spacing:var(--letter-spacing-wide);text-transform:uppercase;color:var(--color-text-inverse-muted)}
 .pop-h>span{flex:1;min-width:0}
 .cerrar{display:grid;place-items:center;width:20px;height:20px;padding:0;margin:-2px -2px -2px 0;background:none;border:0;color:var(--color-text-inverse-muted);cursor:pointer}
