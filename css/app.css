@@ -14,6 +14,12 @@
   .izq{height:auto}
   .centro,.der{min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--color-line-strong) transparent}
   .der{margin-right:-12px;padding-right:12px}
+  /* el 3D va de fondo detrás de las tres columnas: solo el contenido recibe el mouse,
+     así el hover llega al diagrama en los espacios vacíos */
+  .app{position:relative;z-index:1;pointer-events:none}
+  .izq>*,.centro>*,.der{pointer-events:auto}
+  .centro>.diag{flex:1;min-height:0;pointer-events:none}
+  .app .centro .diag .d3{position:fixed;inset:0;z-index:-1;height:auto;pointer-events:auto}
 }
 
 /* ---- marca ---- */
@@ -38,6 +44,10 @@
 
 /* ---- diagrama isométrico ---- */
 #rig{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;overflow:visible}
+/* diagrama 3D (lab/diagrama.js): reemplaza al SVG cuando carga */
+.d3{display:none;position:relative}
+.diag.con3d #rig{display:none}
+.diag.con3d .d3{display:block;height:400px}
 .pt{opacity:0;transform:translate(0,-18px);transition:opacity .4s ease,transform .45s cubic-bezier(.22,.9,.3,1)}
 .pt.on{opacity:1;transform:translate(0,0)}
 .gh{transition:opacity .3s ease}
@@ -111,7 +121,7 @@
   .money{order:3;grid-column:1/-1;justify-self:start;text-align:left;gap:32px}
   .presu-v{justify-content:flex-start}
   .meters{order:4;grid-column:1/-1}
-  #rig{order:5;grid-column:1/-1}
+  .diag{order:5;grid-column:1/-1}
   .goals{order:6;grid-column:1/-1}
   .gdetail{order:7;grid-column:1/-1}
   .cfg-head{order:8;grid-column:1/-1}

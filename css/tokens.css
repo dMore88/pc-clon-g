@@ -11,6 +11,7 @@
   --green-400:#3fc493;--green-900:#0f3a33;
   --red-400:#ff6464;--red-900:#43162a;
   --amber-400:#f2b33d;--amber-900:#3d2e0e;
+  --orange-400:#ff7a1a;
   --pink-400:#ef8fcb;
 
   /* ---- roles del tema ---- */
@@ -56,4 +57,21 @@
   --dark-1:#3d4653;--dark-2:#2d3540;--dark-3:#222932;
   --gold-1:#c7a24a;--gold-2:#a8853a;--gold-3:#87692c;
   --fin:#6f7984;--fan:#1a2029;--fan-hub:#4a545f;--psu-fan:#78818c;--psu-hub:#aeb6c0;
+
+  /* ---- diagrama 3D (lab/diagrama-3d.html) ---- */
+  /* estilo realista: color base de cada material */
+  --d3-real-caja:#23272e;--d3-real-malla:#121419;--d3-real-vidrio:#b9d3ea;--d3-real-acero:#a8aeb5;
+  --d3-real-aluminio:#cdd1d6;--d3-real-pcb:#183528;--d3-real-plastico:#1b1e24;--d3-real-aspa:#2b3038;
+  --d3-real-oro:#d4af55;--d3-real-cobre:#c27a45;--d3-real-ram:#39404c;--d3-real-chip:#0f1114;
+  --d3-real-etiqueta:#d8dce1;--d3-real-acento:var(--blue-400);
+  /* estilo sin color: arcilla clara y un tono más oscuro para plásticos */
+  --d3-arcilla:#dcd8cf;--d3-arcilla-2:#b9b4aa;
+  /* borde suave del estilo ilustración */
+  --d3-borde:var(--navy-950);
+  /* reflejo sobre la tapa de vidrio */
+  --d3-brillo:var(--navy-50);
+  /* estado de pieza para probar (lab): gama alta oro, media plata, baja bronce; no compatible rojo; con reservas naranja de tránsito (contorno punteado sobre línea oscura) */
+  --d3-gama-alta:#e9c45c;--d3-gama-media:#cfd5dc;--d3-gama-baja:#b8703f;--d3-no-compatible:var(--red-400);--d3-con-reservas:var(--orange-400);
+  /* pieza vacía (fantasma): bordes punteados y caras casi transparentes */
+  --d3-fantasma:var(--navy-300);
 }

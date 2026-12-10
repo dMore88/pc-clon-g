@@ -1,0 +1,14 @@
+{
+  "estilo": "lowpoly",
+  "vista": "lateral",
+  "elevacion": 30,
+  "lado": -30,
+  "cercania": 0.7,
+  "giro": true,
+  "vueltasPorMinuto": 0.5,
+  "ventiladores": true,
+  "piso": true,
+  "cuadricula": true,
+  "separacion": 0.74,
+  "halos": { "intensidad": 1.5, "pulso": 1.7 }
+}

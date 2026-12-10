@@ -53,7 +53,7 @@ Socket procesador-placa; BIOS de B450 con Ryzen 5000; tipo de RAM (DDR4/DDR5) y 
 
 ## Diseño
 
-Referencia en Figma, ver `docs/figma.md`. Tema único PS1: fondo azul noche, tres zonas en horizontal (medidores, diagrama, configuración), tipografías Press Start 2P (títulos y cifras) y VT323 (todo lo demás), ventanas flotantes de plástico gris, íconos pixelarticons. Un solo acento azul; verde, ámbar y rojo solo para estado. Tokens en dos capas (primitivos por tono y roles), con los mismos nombres que las variables de Figma. Diagrama isométrico en SVG con piezas fantasma punteadas que "caen" al elegirse; su estilo está pendiente de revisar.
+Referencia en Figma, ver `docs/figma.md`. Tema único PS1: fondo azul noche, tres zonas en horizontal (medidores, diagrama, configuración), tipografías Press Start 2P (títulos y cifras) y VT323 (todo lo demás), ventanas flotantes de plástico gris, íconos pixelarticons. Un solo acento azul; verde, ámbar y rojo solo para estado. Tokens en dos capas (primitivos por tono y roles), con los mismos nombres que las variables de Figma. Diagrama 3D de fondo (`lab/diagrama.js`, three.js en `vendor/three/`): lo diseña el laboratorio en la rama `diagrama-3d` y la app solo lo monta y le pasa datos desde `js/diagrama3d.js` (estado y gama de cada pieza, líneas de la etiqueta y case regular o SFF). Para actualizarlo se traen de esa rama `lab/diagrama.js`, `lab/piezas-3d.js`, `lab/diagrama.config.json` y `vendor/three/`; el contrato está al inicio de `lab/diagrama.js`. Si el 3D no carga, queda el diagrama SVG de `js/rig.js`.
 
 ## Cómo trabajar aquí
 

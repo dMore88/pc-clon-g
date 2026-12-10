@@ -36,7 +36,10 @@ y entrar a http://localhost:8080. (Sin Node: `python3 -m http.server 8080`.)
 | `css/app.css` | Distribución de la página y el diagrama. |
 | `js/app.js` | Interfaz: estado, eventos y pintado. |
 | `js/reglas.js` | Compatibilidad, recomendaciones, puntajes y niveles (funciones puras). |
-| `js/rig.js` | Diagrama isométrico. |
+| `js/rig.js` | Diagrama isométrico SVG (respaldo si el 3D no carga). |
+| `js/diagrama3d.js` | Puente con el diagrama 3D: le pasa estado, gama y datos de cada pieza. |
+| `lab/diagrama.js`, `lab/piezas-3d.js`, `lab/diagrama.config.json` | Diagrama 3D, hecho en el laboratorio (rama `diagrama-3d`). |
+| `vendor/three/` | three.js (MIT), copiado sin npm. |
 | `js/datos.js`, `js/formato.js` | Carga de datos y formato COP. |
 | `js/precios.js` | Lectura y escritura de `precios.csv`. |
 | `js/iconos.js` | Íconos en pixel art ([pixelarticons](https://github.com/halfmage/pixelarticons), MIT) y los de pieza y estado. |

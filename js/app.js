@@ -3,6 +3,7 @@ import { cargarDatos } from "./datos.js";
 import { fmt, digits } from "./formato.js";
 import { emptySel, cur, check, tip, scores, goalState, gameState, presetName, totals, summaryText } from "./reglas.js";
 import { buildRig, paintRig } from "./rig.js";
+import { iniciar3D, pintar3D, pausa3D } from "./diagrama3d.js";
 import { icono, iconoPieza, insignia } from "./iconos.js";
 
 /* ============ guardado en el navegador ============ */
@@ -70,6 +71,8 @@ function iniciar(D) {
     this.textContent = o ? "Ocultar descripción" : "Descripción";
   });
   buildRig($("rig"));
+  // el 3D carga aparte; mientras tanto (o si falla) se ve el SVG
+  iniciar3D($("d3"), (si) => $("diag").classList.toggle("con3d", si));
 
   /* ============ ventanas flotantes ============ */
   // Una sola abierta a la vez. En pantalla ancha flotan junto a lo que las abrió;
@@ -80,6 +83,7 @@ function iniciar(D) {
   function cerrarPop() {
     if (!abierta) return;
     abierta.pop.hidden = true;
+    pausa3D(false);
     if (abierta.btn) abierta.btn.setAttribute("aria-expanded", "false");
     velo.hidden = true;
     const { pop, btn } = abierta; abierta = null;
@@ -92,6 +96,7 @@ function iniciar(D) {
     pop.hidden = false;
     if (btn) btn.setAttribute("aria-expanded", "true");
     abierta = { pop, btn, clave };
+    pausa3D(true);
     if (esHoja()) { velo.hidden = false; pop.style.left = pop.style.top = ""; }
     else {
       const r = ancla.getBoundingClientRect(), w = pop.offsetWidth, h = pop.offsetHeight;
@@ -231,6 +236,7 @@ function iniciar(D) {
     const nombres = {};
     CATS.forEach((cat) => { const o = C(cat.k); nombres[cat.k] = o ? o.n : ""; });
     paintRig(sel, g, ck.flags, nombres);
+    pintar3D(CATS, C, ck.flags);
 
     $("m-cpu").style.width = Math.min(100, s.cpu) + "%";
     $("m-gpu").style.width = Math.min(100, s.gpu) + "%";
