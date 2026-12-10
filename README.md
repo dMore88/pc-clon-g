@@ -40,7 +40,7 @@ y entrar a http://localhost:8080. (Sin Node: `python3 -m http.server 8080`.)
 | `js/datos.js`, `js/formato.js` | Carga de datos y formato COP. |
 | `js/precios.js` | Lectura y escritura de `precios.csv`. |
 | `js/iconos.js` | Íconos en pixel art ([pixelarticons](https://github.com/halfmage/pixelarticons), MIT) y los de pieza y estado. |
-| `data/catalogo.json` | Piezas por categoría, con sus etiquetas de Alcance (`tags`). |
+| `data/catalogo.json` | Piezas por categoría, con sus etiquetas de Alcance (`tags`) y su `gama` (baja, media, alta) para el color del diagrama 3D. |
 | `data/niveles.json` | Niveles y umbrales. `marca` pone la rayita del nivel en el medidor. |
 | `data/presets.json` | Atajos que llenan las 8 piezas. |
 | `data/juegos.json` | Emuladores y juegos de ejemplo; `nivel` dice bajo qué chip van. |

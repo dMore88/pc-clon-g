@@ -128,7 +128,7 @@ function iniciar(D) {
   document.querySelectorAll(".ib[data-pop=escala]").forEach((b) => {
     b.addEventListener("click", () => alternar($("pop-escala"), b, "escala", b.closest(".mh"), "abajo"));
   });
-  $("ayuda").addEventListener("click", () => alternar($("pop-ayuda"), $("ayuda"), "ayuda", $("ayuda"), "arriba"));
+  $("ayuda").addEventListener("click", () => alternar($("pop-ayuda"), $("ayuda"), "ayuda", $("ayuda"), "abajo"));
 
   // ficha de una pieza: se abre desde la segunda línea de su fila
   function llenarFicha(k) {

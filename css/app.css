@@ -1,10 +1,10 @@
 /* Distribución de la página y piezas propias de Clon PC. */
 
 /* ---- tres zonas en horizontal ---- */
-.app{display:grid;grid-template-columns:340px minmax(0,1fr) 350px;gap:40px;max-width:1600px;margin:0 auto;padding:20px;min-height:100vh;align-items:start}
+.app{display:grid;grid-template-columns:300px minmax(0,1fr) 350px;gap:40px;max-width:1600px;margin:0 auto;padding:20px;min-height:100vh;align-items:start}
 .zona{min-width:0}
 .izq{position:sticky;top:20px;height:calc(100vh - 40px);display:flex;flex-direction:column;gap:30px}
-.izq .ayuda{margin-top:auto}
+.izq .ayuda{align-self:start}
 .centro{display:flex;flex-direction:column;gap:30px}
 .der{display:flex;flex-direction:column;gap:20px}
 /* en escritorio la página no se desplaza: solo la columna derecha (y el centro si no cabe) */
@@ -23,11 +23,11 @@
 /* ---- medidores ---- */
 .meters{display:flex;flex-direction:column;gap:14px}
 .mh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px;line-height:var(--line-height-md-tight)}
-.mt{display:inline-flex;align-items:center;gap:6px;letter-spacing:var(--letter-spacing-wide)}
-.mh>span:last-child{color:var(--color-text-muted);text-align:right;font-size:var(--font-size-xs);white-space:nowrap}
+.mt{display:inline-flex;flex-shrink:0;white-space:nowrap;align-items:center;gap:6px;letter-spacing:var(--letter-spacing-wide)}
+.mh>span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--color-text-muted);text-align:right;font-size:var(--font-size-xs);white-space:nowrap}
 
 /* ---- presupuesto y total ---- */
-.money{display:flex;justify-content:flex-end;gap:20px;text-align:right}
+.money{align-self:flex-end;display:flex;gap:30px;padding:20px;background:var(--color-bg);border:var(--border-width) solid var(--color-line-strong);border-radius:var(--radius-sm);text-align:right}
 .money label,.tot>span{display:block;font-size:var(--font-size-sm);line-height:var(--line-height-sm-tight);color:var(--color-text-muted)}
 .presu-v{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:4px;min-height:22px}
 #budgetv,#total{display:block;font:var(--font-size-heading-md)/1 var(--font-heading)}
@@ -74,9 +74,10 @@
 .plist{display:flex;flex-direction:column}
 .pitem{display:flex;align-items:center;gap:20px;padding:20px 0;border-bottom:1px solid var(--color-line)}
 .ptx{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-end;gap:3px;text-align:right}
-.pl1{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;gap:2px 10px;line-height:var(--line-height-md-tight)}
+.pl1{display:flex;justify-content:flex-end;align-items:baseline;gap:10px;max-width:100%;white-space:nowrap;line-height:var(--line-height-md-tight)}
+.pk,.pp{flex-shrink:0}
 .pk{text-transform:uppercase;letter-spacing:var(--letter-spacing-wide);color:var(--color-text-muted)}
-.pn{letter-spacing:var(--letter-spacing-wide)}
+.pn{min-width:0;overflow:hidden;text-overflow:ellipsis;letter-spacing:var(--letter-spacing-wide)}
 .pn.empty{color:var(--color-text-muted)}
 .pl2{display:flex;align-items:center;gap:5px;max-width:min(100%,263px);padding:0;background:none;border:0;font-size:var(--font-size-sm);line-height:var(--line-height-sm-tight);text-align:right;color:var(--color-text-muted);cursor:pointer}
 .pl2 .ic{width:18px;height:18px}
@@ -107,7 +108,7 @@
   .zona{display:contents}
   .marca{order:1}
   .izq .ayuda{order:2;margin-top:0;align-self:start}
-  .money{order:3;grid-column:1/-1;justify-content:flex-start;text-align:left;gap:32px}
+  .money{order:3;grid-column:1/-1;justify-self:start;text-align:left;gap:32px}
   .presu-v{justify-content:flex-start}
   .meters{order:4;grid-column:1/-1}
   #rig{order:5;grid-column:1/-1}

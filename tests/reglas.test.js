@@ -119,3 +119,12 @@ test("cada juego de la lista va bajo un nivel que existe", () => {
   const niveles = new Set(D.LEVELS.map((l) => l.s));
   for (const g of D.GAMES) assert.ok(niveles.has(g.nivel), g.n);
 });
+
+test("cada pieza trae gama: baja, media o alta; vacía solo en cases y la integrada", () => {
+  for (const c of leer("catalogo.json").categorias) {
+    for (const p of c.piezas) {
+      const sinGama = c.k === "case" || p.id === "igpu";
+      assert.ok(sinGama ? p.gama === "" : ["baja", "media", "alta"].includes(p.gama), c.k + "/" + p.id);
+    }
+  }
+});
